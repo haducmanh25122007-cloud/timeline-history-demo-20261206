@@ -84,11 +84,17 @@ timeline/
   dist/
 ```
 
-## Công khai bản demo
+## Bản demo công khai
+
+Web: https://haducmanh25122007-cloud.github.io/timeline-history-demo-20261206/
+
+Mã nguồn: https://github.com/haducmanh25122007-cloud/timeline-history-demo-20261206
+
+Phát hành bằng GitHub Pages từ nhánh `gh-pages`. Nhánh `main` chứa mã nguồn và thư mục build. Link này không cần giữ server localhost đang chạy.
 
 Bản build là web tĩnh; có thể triển khai toàn bộ `dist` trên bất kỳ dịch vụ static hosting nào. Không đưa khóa bí mật vào mã frontend.
 
-Nếu sử dụng link Cloudflare Quick Tunnel được cung cấp kèm bản demo, link đó là **preview tạm thời** phụ thuộc tiến trình server/tunnel trên máy này. Dừng máy hoặc dừng tunnel sẽ làm link ngừng hoạt động. Đây không phải domain hosting vĩnh viễn.
+Phương án Cloudflare Quick Tunnel không được sử dụng vì môi trường chặn tiến trình đường hầm. Bản công khai cuối cùng dùng static hosting, không mở cổng vào máy tính này.
 
 ## Kiểm thử và giới hạn
 
@@ -96,4 +102,6 @@ Nếu sử dụng link Cloudflare Quick Tunnel được cung cấp kèm bản de
 
 Kiểm tra trình duyệt được ghi riêng trong `docs/verification.md` sau khi thực hiện. Không suy ra độ đúng khi chạy thật từ kiểm tra cú pháp.
 
-Chưa tạo hoặc nộp repo GitHub, bảng Trello/Jira, Figma/Canva hay video OBS có khuôn mặt/giọng sinh viên. Các minh chứng đó phải do nhóm tự thực hiện, review và giải thích được trước khi nộp. Không có thao tác nộp bài lên LMS trong công cụ phát triển hoặc ứng dụng này.
+Đã tạo repo công khai để phát hành demo. Chưa có quy trình nhánh/PR review của nhóm, bảng Trello/Jira, Figma/Canva hay video OBS có khuôn mặt/giọng sinh viên. Các minh chứng học phần phải do nhóm tự thực hiện, review và giải thích được trước khi nộp. Không có thao tác nộp bài lên LMS trong công cụ phát triển hoặc ứng dụng này.
+
+Font Lora được lưu kèm dự án theo giấy phép SIL Open Font License trong `assets/fonts/OFL.txt`. Ứng dụng không cần gọi dịch vụ font bên ngoài khi chạy.
