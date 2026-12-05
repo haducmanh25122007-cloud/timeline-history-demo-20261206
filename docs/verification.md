@@ -55,3 +55,13 @@ Bài viết, điểm, phản hồi và bản nháp thử nghiệm chỉ nằm tr
 ## Phát hành công khai
 
 Repository GitHub được tạo mới, không ghi đè dự án có sẵn. GitHub Pages báo build ban đầu `built`; bản hoàn thiện sẽ được kiểm tra trực tiếp tại URL public trước khi giao.
+
+### Kết quả kiểm tra bản public
+
+- URL đã mở và thao tác trực tiếp: https://haducmanh25122007-cloud.github.io/timeline-history-demo-20261206/
+- GitHub Pages báo: built; commit phát hành: 6309f2e6857e15cd351b6d327f7e590d9ef3d667.
+- Trang chủ render đúng, font TimelineSerif có hiệu lực, không phát hiện ảnh đã tải bị hỏng; desktop contentWidth = viewportWidth = 1585px.
+- Điều hướng sang học thử giữ đúng đường dẫn thư mục con; slider zoom đạt 1.8; tìm Tuyên ngôn và mở đúng hồ sơ sự kiện 02/09/1945.
+- Viewport public 390×844: clientWidth = scrollWidth = 375px; hàng nút hero xuống dòng và không bị cắt.
+- Console của tab public: không có bản ghi error trong lần kiểm tra.
+- Tab public được giữ mở làm sản phẩm xem thử. Không thao tác trang nộp bài LMS.
