@@ -1,0 +1,65 @@
+{
+  "base": "http://127.0.0.1:4189/",
+  "checkedAt": "2026-12-05T18:52:44.974Z",
+  "checks": [
+    {
+      "label": "home desktop",
+      "viewport": 1512,
+      "content": 1512
+    },
+    {
+      "label": "compare desktop",
+      "viewport": 1512,
+      "content": 1512
+    },
+    {
+      "label": "museum exhibit desktop",
+      "viewport": 1512,
+      "content": 1512
+    },
+    {
+      "label": "museum keyboard, graph, compare, 14s autoplay and URL reload",
+      "pass": true
+    },
+    {
+      "label": "student bookmark toggle, completion persistence and reading helper",
+      "pass": true
+    },
+    {
+      "label": "teacher desktop",
+      "viewport": 1512,
+      "content": 1512
+    },
+    {
+      "label": "teacher class-scoped CSV download and quiz period deep link",
+      "students": 3,
+      "pass": true
+    },
+    {
+      "label": "home mobile",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "exhibit mobile",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "stars mobile",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "compare mobile",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "teacher mobile",
+      "viewport": 390,
+      "content": 390
+    }
+  ],
+  "errors": []
+}

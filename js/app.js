@@ -4,6 +4,8 @@ import { routes, routeById, dashboardFor } from "./routes.js";
 import { renderStudent } from "./student.js";
 import { renderTeacher } from "./teacher.js";
 import { renderAdmin } from "./admin.js";
+import { renderMuseum } from "./museum.js";
+import { renderEditorialHome } from "./home.js";
 
 const app = document.querySelector("#app");
 const requested =
@@ -71,6 +73,7 @@ function shell() {
   const role = user?.role || "guest";
   const guestLinks = [
     "index",
+    "museum",
     "visitor-preview",
     "student-causality",
     "student-quiz",
@@ -80,7 +83,7 @@ function shell() {
   const links =
     role === "guest"
       ? guestLinks
-      : routes.filter((item) => item.role === role).map((item) => item.id);
+      : ["museum", ...routes.filter((item) => item.role === role).map((item) => item.id)];
   const subtitle = {
     guest: "HÀNH TRÌNH KHÁM PHÁ",
     student: "KHÔNG GIAN HỌC TẬP",
@@ -106,7 +109,7 @@ function shell() {
       <nav class="nav-items">${navLink("about")}${navLink("settings")}</nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note">${ui.icon("leaf", 24)}<strong>Hiểu quá khứ.<br>Viết tương lai.</strong><p>Mỗi sự kiện là một câu chuyện.<br>Mỗi khám phá là một góc nhìn mới.</p><a href="./about.html">Câu chuyện TimeLine ${ui.icon("arrow", 13)}</a></div>
-        <div class="sidebar-footer"><i></i><span>BTL-09 · Bản trải nghiệm 1.0</span></div>
+        <div class="sidebar-footer"><i></i><span>BTL-09 · Bản trải nghiệm 2.0</span></div>
       </div>
     </aside>
     <div class="app-layout">
@@ -279,96 +282,6 @@ function heading(
   return `<div class="page-heading"><div><div class="eyebrow">${e(eyebrow)}</div><h1>${e(title)}</h1><p>${e(subtitle)}</p></div>${actions}</div>`;
 }
 
-async function renderHome(root) {
-  const [periods, events, progress] = await Promise.all([
-    api.list("periods"),
-    api.list("events"),
-    api.list("progress"),
-  ]);
-  const user = api.currentUser();
-  const student = user?.role === "student" ? user : null;
-  const mine = progress.filter(
-    (item) => item.userId === (student?.id || "student-1") && item.completed,
-  );
-  const percent = events.length
-    ? Math.round((mine.length / events.length) * 100)
-    : 0;
-  const choices = ["p2", "p4", "p5"]
-    .map((id) => periods.find((item) => item.id === id))
-    .filter(Boolean);
-  const featured = choices.length === 3 ? choices : periods.slice(0, 3);
-  const eraArt = [
-    "./assets/heritage.svg",
-    "./assets/archive.svg",
-    "./assets/heritage.svg",
-  ];
-  const sampleMilestones = [1858, 1930, 1945, 1954]
-    .map((year) => events.find((item) => item.year === year))
-    .filter(Boolean);
-  const today = new Intl.DateTimeFormat("vi-VN", {
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Ho_Chi_Minh",
-  }).format(new Date());
-  root.innerHTML = `
-    <div class="page-heading home-intro"><div><h1>Mỗi ngày, một <em>khám phá mới.</em></h1><p>Đi qua những dấu mốc, kết nối những câu chuyện. Hành trình lịch sử bắt đầu từ đây.</p></div><div class="date-label">${ui.icon("calendar", 13)}${e(today)}</div></div>
-    <section class="hero-grid" aria-label="Bắt đầu hành trình">
-      <div class="hero-card">
-        <img class="hero-art" src="./assets/heritage.svg" alt="Minh họa kiến trúc cổng thành Việt Nam giữa cảnh sắc xanh rêu">
-        <span class="hero-label"><i></i>HỌC LỊCH SỬ THEO CÁCH CỦA BẠN</span>
-        <h2>Lịch sử không chỉ<br>là những <em>con số.</em></h2>
-        <p>Đó là những câu chuyện đã làm nên chúng ta.<br>Khám phá, kết nối và sống cùng những<br>thời khắc định hình đất nước.</p>
-        <div class="row"><a class="btn btn-primary" href="./visitor-preview.html">Bắt đầu khám phá ${ui.icon("arrow", 14)}</a><button class="btn btn-ghost" data-home-intro>${ui.icon("play", 16)}Cách TimeLine hoạt động</button></div>
-        <div class="hero-meta"><span>${ui.icon("timeline", 12)}${periods.length} giai đoạn lịch sử</span><span>·</span><span>${ui.icon("book", 12)}${events.length}+ dấu mốc đáng nhớ</span><span>·</span><span>${ui.icon("heart", 11)}Học để hiểu</span></div>
-        <span class="hero-year" aria-hidden="true">Việt Nam</span>
-      </div>
-      <div class="journey-card">
-        <div class="journey-head">${ui.icon("leaf", 17)}Hành trình ${student ? "của bạn" : "học tập mẫu"}</div>
-        <p>${student ? e(student.name) : "Một chút mỗi ngày, hiểu thêm lịch sử."}</p>
-        <div class="journey-ring"><svg viewBox="0 0 124 124" aria-label="${percent}% dấu mốc đã học"><circle class="ring-bg" cx="62" cy="62" r="52"/><circle class="ring-value" cx="62" cy="62" r="52" style="stroke-dashoffset:${326.7 * (1 - percent / 100)}"/></svg><div><strong>${percent}<span style="font-size:16px">%</span></strong><small>dấu mốc đã khám phá</small></div></div>
-        <div class="journey-stats"><div><strong>${mine.length.toString().padStart(2, "0")}</strong><small>sự kiện đã học</small></div><div><strong>${periods.length.toString().padStart(2, "0")}</strong><small>giai đoạn chờ bạn</small></div></div>
-        <button class="btn" data-home-continue>Tiếp tục hành trình ${ui.icon("arrow", 13)}</button>
-      </div>
-    </section>
-    <section aria-labelledby="periods-title">
-      <div class="section-heading"><div><h2 id="periods-title">Những chương sử đang chờ bạn</h2><p>Từ những bước chuyển mình đến những trang sử hào hùng.</p></div><a class="text-link" href="./visitor-preview.html">Tất cả giai đoạn ${ui.icon("arrow", 14)}</a></div>
-      <div class="period-grid">${featured
-        .map((period, index) => {
-          const count = events.filter(
-            (item) => item.periodId === period.id,
-          ).length;
-          return `<a href="./visitor-preview.html?period=${encodeURIComponent(period.id)}" class="period-card"><div class="period-image period-thumb-${index + 1}"><img src="${eraArt[index]}" alt="Tranh minh họa giai đoạn ${e(period.name)}" loading="lazy"><span class="pill">LỊCH SỬ VIỆT NAM</span><span>${e(period.startYear)} — ${e(period.endYear)}</span></div><div class="period-card-content"><h3>${e(
-            period.name
-              .replace(/^Lịch sử Việt Nam\s*/i, "")
-              .replace(/\d{4}\s*[–—-]\s*\d{4}/, "")
-              .replace(/^[\s:(–—-]+|[\s:)–—-]+$/g, "") || period.name,
-          )}</h3><p>${e(index === 0 ? "Những chuyển biến trong dòng chảy dân tộc" : index === 1 ? "Khát vọng độc lập và bước ngoặt lịch sử" : "Ý chí dân tộc và những dấu mốc vẻ vang")}</p><div class="period-card-footer"><span class="row">${ui.icon("timeline", 12)}${count} sự kiện</span><span>Khám phá ${ui.icon("arrow", 12)}</span></div></div></a>`;
-        })
-        .join("")}</div>
-    </section>
-    <div class="home-bottom">
-      <section class="card" aria-labelledby="milestone-title" style="padding:20px 23px"><div class="section-heading"><h2 id="milestone-title">Dòng chảy những dấu mốc</h2><a class="text-link" href="./visitor-preview.html">Mở trục thời gian ${ui.icon("arrow", 13)}</a></div><div class="mini-timeline">${sampleMilestones.map((item, index) => `<button class="mini-milestone ${index === 2 ? "active" : ""}" data-milestone="${e(item.id)}"><strong>${e(item.year)}</strong><i></i><span>${e(item.name)}</span></button>`).join("")}</div></section>
-      <section class="card daily-card"><div class="eyebrow">${ui.icon("sparkles", 13)}THỬ THÁCH HÔM NAY</div><h3>Bạn nhớ được bao nhiêu<br>dấu mốc lịch sử?</h3><a href="./student-quiz.html" class="text-link">Thử sức ngay ${ui.icon("arrow", 14)}</a><div class="row-between"><span>${ui.icon("clock", 11)}&nbsp; 5 phút mỗi ngày</span><span>${ui.icon("trophy", 11)}&nbsp; Học qua giải thích</span></div></section>
-    </div>
-    <footer class="quote-strip"><blockquote>“Dân ta phải biết sử ta, cho tường gốc tích nước nhà Việt Nam.” <span style="font:8px 'Segoe UI',sans-serif">— Hồ Chí Minh</span></blockquote><span class="row">Được tạo nên bằng sự tò mò ${ui.icon("leaf", 12)}</span></footer>`;
-  root.querySelector("[data-home-intro]").onclick = () => {
-    ui.modal(
-      "Một cách khác để học Lịch sử",
-      `<div class="stack"><div class="row"><span class="feature-icon">${ui.icon("timeline")}</span><div><h3>1. Đi dọc dòng thời gian</h3><p class="muted tiny">Kéo, phóng to và chọn một dấu mốc để mở bối cảnh, nhân vật và ý nghĩa.</p></div></div><div class="row"><span class="feature-icon">${ui.icon("network")}</span><div><h3>2. Hiểu vì sao sự kiện xảy ra</h3><p class="muted tiny">Truy vết mối liên hệ bằng sơ đồ nhân quả có nút và mũi tên.</p></div></div><div class="row"><span class="feature-icon">${ui.icon("sparkles")}</span><div><h3>3. Tự kiểm tra và nhớ lâu hơn</h3><p class="muted tiny">Trả lời quiz, đọc giải thích, lưu sự kiện vào sổ tay và nhận phản hồi từ giáo viên mẫu.</p></div></div></div><div class="dialog-actions"><a class="btn btn-primary" href="./visitor-preview.html">Tôi muốn khám phá ${ui.icon("arrow", 15)}</a></div>`,
-    );
-  };
-  root.querySelector("[data-home-continue]").onclick = () =>
-    student ? navigate("student-dashboard") : openRolePicker();
-  root
-    .querySelectorAll("[data-milestone]")
-    .forEach(
-      (button) =>
-        (button.onclick = () =>
-          navigate("visitor-preview", { event: button.dataset.milestone })),
-    );
-}
 
 function authArtwork() {
   return `<aside class="auth-art"><div class="eyebrow">TIMELINE · HỌC ĐỂ HIỂU</div><h2>Quá khứ mở ra<br>những góc nhìn mới.</h2><p>Học lịch sử bằng sự tò mò, qua những câu chuyện có mối liên hệ với nhau.</p><img src="./assets/heritage.svg" alt="Minh họa cổng thành Việt Nam"></aside>`;
@@ -713,7 +626,8 @@ async function render(root) {
     return;
   }
   const ctx = { root, api, ui, navigate };
-  if (page === "index") await renderHome(root);
+  if (page === "index") await renderEditorialHome(ctx);
+  else if (page === "museum") await renderMuseum(ctx);
   else if (["login", "register", "forgot-password"].includes(page))
     await renderAuth(root);
   else if (page === "profile") await renderProfile(root);
@@ -721,7 +635,9 @@ async function render(root) {
   else if (page === "notifications") await renderNotifications(root);
   else if (page === "about") renderAbout(root);
   else if (["403", "404"].includes(page)) renderAccess(root, page);
-  else if (page.startsWith("teacher-")) await renderTeacher(page, ctx);
+  else if (page.startsWith("teacher-")) {
+    await renderTeacher(page, ctx);
+  }
   else if (page.startsWith("admin-")) await renderAdmin(page, ctx);
   else await renderStudent(page, ctx);
   if (api.getMode?.() && api.getMode() !== "normal") {

@@ -1,3 +1,4 @@
+import { renderTeacherInsights } from "./insights.js";
 import { parseHistoricalDate } from './history.js';
 
 const eventFilters = { search: '', periodId: '', status: '' };
@@ -155,6 +156,7 @@ async function dashboard(ctx) {
   </div>`;
   root.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => navigate(button.dataset.go)));
   root.querySelectorAll('[data-grade]').forEach((button) => button.addEventListener('click', () => openGrade(ctx, submissions.find((item) => item.id === button.dataset.grade), assignments, users, () => dashboard(ctx))));
+  await renderTeacherInsights(ctx);
 }
 
 function openEvent(ctx, event, periods, refresh) {

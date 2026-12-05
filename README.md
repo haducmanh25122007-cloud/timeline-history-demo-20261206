@@ -4,6 +4,18 @@ Bản demo Frontend cho BTL-09, học phần CSE122. Nguyên mẫu giúp khám p
 
 **Trạng thái: bản demo để xem và chỉnh sửa. Chưa nộp lên hệ thống môn học.**
 
+## Bản nâng cấp 2.0 — 06/12/2026
+
+- Trang chủ mang phong cách triển lãm với ảnh Ngọ Môn đương đại của Lưu Ly, giấy phép CC BY-SA 3.0. Ảnh có nguồn, thông tin thay đổi và giấy phép hiển thị trên giao diện; không được dùng như ảnh bằng chứng của từng sự kiện.
+- Trang `museum.html`: Triển lãm dẫn chuyện, Chòm sao sự kiện và Đối chiếu hai hồ sơ. Có chuyển bằng bàn phím, chọn giai đoạn, trình chiếu tự động 14 giây (bật chủ động), toàn màn hình, lưu sổ tay và đánh dấu đã học.
+- Đường nối trong chòm sao lấy từ `causalityLinks`; tối đa 18 nút, không tạo quan hệ nhân quả từ việc đứng gần nhau.
+- Bàn đọc thông minh trong hồ sơ sự kiện: ý chính, bối cảnh, tự kiểm tra và các liên hệ đã biên tập. Đây là công cụ theo quy tắc từ dữ liệu hiện có, không phải chatbot hoặc AI sinh nội dung.
+- Báo cáo giáo viên theo lớp: độ phủ học liệu, tỷ lệ quiz theo tổng số câu, điểm tự luận quy đổi, bài quá hạn, gợi ý ôn và xuất CSV. Dữ liệu thiếu được phân biệt với điểm 0.
+- 27 màn hình HTML, tiếp tục dùng LocalStorage và giữ nguyên các luồng học sinh/giáo viên/quản trị trước đó.
+
+Vào **Bảo tàng số** trong menu hoặc **Bước vào triển lãm** ở trang chủ. Nguồn ảnh: `docs/image-sources.md`. Kết quả kiểm tra bản nâng cấp: `docs/upgrade-2-verification.md`.
+
+
 ## Chạy tại máy
 
 Yêu cầu Node.js 20 trở lên. Không cần npm install, không cần tài khoản hay API key.
@@ -73,6 +85,8 @@ timeline/
   js/
     app.js, ui.js, routes.js, api.js
     student.js, teacher.js, admin.js
+    home.js, museum.js, museum-model.js
+    learning-helper.js, insights.js, insights-model.js
   docs/
     screen-list.md
     architecture.md

@@ -1,3 +1,4 @@
+import { mountLearningHelper } from "./learning-helper.js";
 /*
  * TimeLine learner workspace.
  * All writes below target the browser's demonstration database only.
@@ -177,6 +178,7 @@ async function showEvent(event, ctx, allEvents = []) {
       ${event.significance ? `<section class="study-insight"><h3>${ui.icon('sparkles')} Vì sao sự kiện này quan trọng?</h3><p>${ui.escape(event.significance)}</p></section>` : ''}
       ${event.people?.length ? `<section><h3>Nhân vật liên quan</h3><div class="study-chip-row">${event.people.map((name) => chip(ui, name)).join('')}</div></section>` : ''}
       ${event.tags?.length ? `<div class="study-chip-row">${event.tags.map((tag) => chip(ui, `#${tag}`, 'subtle')).join('')}</div>` : ''}
+      <section data-learning-helper></section>
       <div class="study-detail-actions">
         <button class="btn btn-primary" data-complete>${ui.icon('check')} Đánh dấu đã học</button>
         <button class="btn btn-secondary" data-bookmark aria-pressed="false">${ui.icon('bookmark')} Lưu vào sổ tay</button>
@@ -186,6 +188,7 @@ async function showEvent(event, ctx, allEvents = []) {
       ${related.length ? `<section><h3>Khám phá tiếp cùng giai đoạn</h3><div class="study-related">${related.map((item) => `<button data-related="${ui.escape(item.id)}"><strong>${ui.escape(item.year)}</strong><span>${ui.escape(item.name)}</span>${ui.icon('arrow-right', 16)}</button>`).join('')}</div></section>` : ''}
     </article>
   `);
+  mountLearningHelper(dialog.querySelector('[data-learning-helper]'), event, ctx, allEvents);
   const complete = dialog.querySelector('[data-complete]');
   const bookmark = dialog.querySelector('[data-bookmark]');
   complete?.addEventListener('click', () => setEventCompleted(event, ctx, complete));
@@ -244,7 +247,7 @@ async function renderDashboard(ctx) {
         <p>${ui.escape(nextEvent ? `Điểm dừng tiếp theo: ${nextEvent.name}.` : 'Khám phá lịch sử Việt Nam qua từng mốc thời gian.')}</p>
         <a class="btn study-btn-cream" href="student-timeline.html${featuredPeriod ? `?period=${encodeURIComponent(featuredPeriod.id)}` : ''}">${ui.icon('play')} Tiếp tục hành trình ${ui.icon('arrow-right')}</a>
       </div>
-      <img src="./assets/heritage.svg" alt="Minh họa kiến trúc di sản Việt Nam" />
+      <img src="./assets/museum-editorial.webp" alt="Ảnh di sản đương đại minh họa không gian, không phải ảnh của sự kiện" />
       <div class="study-hero-stamp">LỊCH SỬ<br><strong>VIỆT NAM</strong><br>KHÁM PHÁ & KẾT NỐI</div>
     </section>
     <section class="grid-4 study-stats" aria-label="Thống kê học tập">
@@ -530,7 +533,8 @@ async function renderQuiz(ctx) {
   let saving = false;
   const configuredLength = Number(getStorage('timeline-demo-admin-config-v1', {}).quizLength ?? 10);
   const defaultLength = Number.isInteger(configuredLength) && configuredLength >= 3 && configuredLength <= 30 ? configuredLength : 10;
-  let quizSettings = { period: '', count: defaultLength, difficulty: '' };
+  const requestedPeriod = new URLSearchParams(location.search).get('period');
+  let quizSettings = { period: periods.some(p => p.id === requestedPeriod) ? requestedPeriod : '', count: defaultLength, difficulty: '' };
   root.innerHTML = heading(ui, 'Luyện tập chủ động', 'Một thử thách nhỏ. Một trí nhớ tốt hơn.', 'Chọn đáp án, đọc lời giải và kết nối kiến thức với các sự kiện bạn vừa khám phá.') + '<div data-quiz-stage></div>';
   const stage = root.querySelector('[data-quiz-stage]');
   function showSetup() {
@@ -737,7 +741,7 @@ async function renderGallery(ctx) {
   let period = '';
   let query = '';
   let limit = 12;
-  root.innerHTML = `${heading(ui, 'Phòng tư liệu trực quan', 'Nhìn lại những lát cắt thời gian.', 'Một bộ sưu tập sự kiện và minh họa giúp bối cảnh lịch sử trở nên gần gũi hơn.')}<div class="study-gallery-banner"><div><p class="eyebrow">BỘ SƯU TẬP HỌC LIỆU</p><h2>Lịch sử không chỉ<br>nằm trong trang sách.</h2><p>Chạm vào một hình ảnh để mở câu chuyện phía sau cột mốc.</p></div><img src="./assets/heritage.svg" alt="Minh họa kiến trúc di sản Việt Nam"/></div><div class="toolbar study-gallery-toolbar"><div class="study-search-wrap">${ui.icon('search', 18)}<input id="gallery-search" type="search" class="search-input" placeholder="Tìm trong phòng tư liệu…" aria-label="Tìm tư liệu"/></div><select id="gallery-period" aria-label="Lọc tư liệu theo giai đoạn">${periodOptions(periods)}</select><span class="muted" data-gallery-count></span></div><div class="study-gallery-grid" data-gallery-grid></div><div class="study-load-more"><button class="btn btn-secondary" data-load-more>Xem thêm câu chuyện ${ui.icon('plus', 17)}</button></div><p class="study-source-note">Hình ảnh trên website là minh họa thiết kế cho bản demo, không phải ảnh tư liệu gốc của sự kiện. Nguồn tham khảo nằm trong hồ sơ từng sự kiện.</p>`;
+  root.innerHTML = `${heading(ui, 'Phòng tư liệu trực quan', 'Nhìn lại những lát cắt thời gian.', 'Bộ sưu tập hồ sơ học tập và minh họa. Mở Bảo tàng số để đọc theo triển lãm, mạng liên hệ hoặc đối chiếu.')}<div class="study-gallery-banner"><div><p class="eyebrow">BỘ SƯU TẬP HỌC LIỆU</p><h2>Lịch sử không chỉ<br>nằm trong trang sách.</h2><p>Chạm vào một hình ảnh để mở câu chuyện phía sau cột mốc.</p></div><img src="./assets/museum-editorial.webp" alt="Ảnh di sản đương đại minh họa không gian, không phải ảnh của sự kiện"/></div><div class="toolbar study-gallery-toolbar"><div class="study-search-wrap">${ui.icon('search', 18)}<input id="gallery-search" type="search" class="search-input" placeholder="Tìm trong phòng tư liệu…" aria-label="Tìm tư liệu"/></div><select id="gallery-period" aria-label="Lọc tư liệu theo giai đoạn">${periodOptions(periods)}</select><span class="muted" data-gallery-count></span></div><div class="study-gallery-grid" data-gallery-grid></div><div class="study-load-more"><button class="btn btn-secondary" data-load-more>Xem thêm câu chuyện ${ui.icon('plus', 17)}</button></div><p class="study-source-note">Hình ảnh trên website là minh họa thiết kế cho bản demo, không phải ảnh tư liệu gốc của sự kiện. Nguồn tham khảo nằm trong hồ sơ từng sự kiện.</p>`;
   function refresh() {
     const filtered = events.filter((event) => (!period || event.periodId === period) && matchesSearch(event, query));
     const grid = root.querySelector('[data-gallery-grid]');
