@@ -1,0 +1,8 @@
+node_modules/
+.preview/
+*.log
+*.pid
+.env
+.env.*
+Thumbs.db
+.DS_Store
