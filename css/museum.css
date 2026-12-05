@@ -123,3 +123,36 @@
 .museum-exhibit-controls{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:10px;padding-block:8px}.museum-exhibit-controls>.museum-jump{order:0;min-width:0}.museum-exhibit-controls>.museum-jump select{min-height:44px;padding:9px 21px 9px 9px;font-size:10px}.museum-prev-next{gap:7px}.museum-prev-next .museum-button{width:44px;min-width:44px;min-height:44px}.museum-prev-next>span{font-size:9px;letter-spacing:0}.museum-prev-next>span i{padding-inline:2px}.museum-exhibit-controls>[data-museum-play]{display:grid;place-items:center;width:44px;height:44px;min-height:44px;overflow:hidden;font-size:0;line-height:0;padding:11px;gap:0;white-space:nowrap}.museum-exhibit-controls>[data-museum-play]>svg{width:19px;height:19px;grid-area:1/1}
 }
 .museum:fullscreen{--museum-topbar-height:0px}
+
+/* Exhibit art direction: let the archival photograph lead. */
+.museum-exhibit-controls{position:relative;top:auto;z-index:auto;background:#0c1012;backdrop-filter:none;box-shadow:none}
+.museum-console{background:#0c1012;backdrop-filter:blur(18px)}
+.museum-exhibit{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.museum-visual{min-height:640px;box-shadow:inset 0 0 0 1px #e6c79330,0 26px 70px #0004}
+.museum-visual>img{filter:saturate(.88) brightness(.98) contrast(1.04);transform:scale(1.015);transition:transform 1.2s cubic-bezier(.22,1,.36,1),filter .7s ease}
+.museum-visual:hover>img{filter:saturate(.96) brightness(1.02) contrast(1.04);transform:scale(1.045)}
+.museum-visual::before{background:linear-gradient(180deg,#07101459 0,transparent 19%,transparent 59%,#080e126b 100%),linear-gradient(0deg,#080d12d9 0,transparent 25%),radial-gradient(ellipse at 50% 43%,transparent 42%,#07100e55 100%)}
+.museum-visual::after{opacity:.22}
+.museum-visual-grid{inset:27px;z-index:1;border:0;background:linear-gradient(var(--museum-gold),var(--museum-gold)) left top/25px 1px no-repeat,linear-gradient(var(--museum-gold),var(--museum-gold)) left top/1px 25px no-repeat,linear-gradient(var(--museum-gold),var(--museum-gold)) right top/25px 1px no-repeat,linear-gradient(var(--museum-gold),var(--museum-gold)) right top/1px 25px no-repeat,linear-gradient(var(--museum-gold),var(--museum-gold)) left bottom/25px 1px no-repeat,linear-gradient(var(--museum-gold),var(--museum-gold)) left bottom/1px 25px no-repeat,linear-gradient(var(--museum-gold),var(--museum-gold)) right bottom/25px 1px no-repeat,linear-gradient(var(--museum-gold),var(--museum-gold)) right bottom/1px 25px no-repeat;filter:drop-shadow(0 0 7px #e6c79344)}
+.museum-visual-grid::before,.museum-visual-grid::after{content:none}
+.museum-room-id{top:46px}
+.museum-visual-year{left:48px;bottom:119px;font-size:clamp(76px,9vw,142px);color:#f4e7ce;text-shadow:0 3px 36px #0009;-webkit-text-stroke:.5px #fff4}
+.museum-visual-bottom{left:51px;right:51px;bottom:43px}
+.museum-exhibit-seal{left:auto;right:50px;top:48px;width:88px;height:88px;gap:7px;border-color:#f1d6a26b;background:#0b151777;backdrop-filter:blur(8px);transform:rotate(6deg)}
+.museum-exhibit-seal>span{font-size:5px}
+
+@media(max-width:1020px){
+  .museum-exhibit{grid-template-columns:1fr}
+  .museum-visual{min-height:520px}
+  .museum-visual-year{font-size:clamp(90px,14vw,150px)}
+}
+@media(max-width:680px){
+  .museum-visual{min-height:430px}
+  .museum-visual-grid{inset:19px;background-size:19px 1px,1px 19px,19px 1px,1px 19px,19px 1px,1px 19px,19px 1px,1px 19px}
+  .museum-room-id{top:35px}
+  .museum-visual-year{left:29px;bottom:107px;font-size:clamp(78px,22vw,118px)}
+  .museum-visual-bottom{left:34px;right:34px;bottom:35px}
+  .museum-exhibit-seal{right:31px;top:31px;width:69px;height:69px;gap:5px}
+  .museum-exhibit-seal>span{font-size:4px}
+  .museum-exhibit-seal>svg{width:20px;height:20px}
+}
