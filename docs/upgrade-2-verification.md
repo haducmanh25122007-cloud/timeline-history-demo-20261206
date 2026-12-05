@@ -47,3 +47,11 @@ Kiểm tra browser tùy chọn: cung cấp Playwright ở môi trường phát t
 ## Phát hành
 
 Chỉ ghi thành công công khai sau khi GitHub Pages báo dựng xong và URL được kiểm tra.
+
+### Kết quả public đã xác nhận
+
+- GitHub Pages báo built cho commit c98682205840a2d58a0455a7b209ca7264eb2d84.
+- Chrome đã mở trang chủ v2, tải ảnh thật, chuyển sang triển lãm, đổi sự kiện, mở chòm sao (12 nút ở p4), mở đối chiếu và đổi vai trò giáo viên.
+- Bộ lọc lớp trên bản public hiển thị ba học sinh lớp 11A2.
+- Public mobile 390px: scrollWidth = clientWidth = 390px; không ghi nhận lỗi JavaScript.
+- Bằng chứng máy đọc: upgrade-public-report.json. Kiểm tra lúc 01:57 ngày 06/12/2026, giờ Việt Nam.
