@@ -1,0 +1,38 @@
+{
+  "base": "https://haducmanh25122007-cloud.github.io/timeline-history-demo-20261206/",
+  "release": "ba30e7ff28a500d1650198dba7cfd1ab843027bc",
+  "checkedAt": "2026-12-05T19:28:13.404Z",
+  "style": {
+    "displayFont": "ArchiveDisplay, Georgia, serif",
+    "bodyFont": "ArchiveSans, \"Segoe UI\", sans-serif",
+    "loadedFonts": [
+      "TimelineSerif",
+      "ArchiveDisplay",
+      "ArchiveDisplay",
+      "ArchiveSans",
+      "ArchiveSans",
+      "ArchiveSans",
+      "ArchiveSans"
+    ],
+    "motion": "motion-enabled motion-entering",
+    "marqueeState": "running",
+    "visualCSS": [
+      "./css/style.css?v=3.0.0",
+      "./css/student.css?v=3.0.0",
+      "./css/manage.css?v=3.0.0",
+      "./css/editorial.css?v=3.0.0",
+      "./css/museum.css?v=3.0.0",
+      "./css/insights.css?v=3.0.0",
+      "./css/visual-system.css?v=3.0.0",
+      "./css/motion.css?v=3.0.0"
+    ]
+  },
+  "sceneRunning": 21,
+  "mobile": {
+    "viewport": 390,
+    "content": 390,
+    "toolbarTop": 202.65625
+  },
+  "errors": [],
+  "pass": true
+}

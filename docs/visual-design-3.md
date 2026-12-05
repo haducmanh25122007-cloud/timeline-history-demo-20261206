@@ -49,3 +49,7 @@ Build gắn phiên bản 3.0.0 cho CSS, entry script và các module thị giác
 Video thực được ghi từ CDP của Chrome riêng và mã hóa H.264 bằng FFmpeg đã có: 20,93 giây, 1440×900, 30fps, 2.891.460 byte. Không có lỗi page khi ghi. Cơ chế Playwright recordVideo không tạo được tệp; video giao kèm được tạo bằng đường ghi CDP riêng, không tuyên bố recorder cũ thành công.
 
 Báo cáo: motion-browser-report.json và archive-3-browser-report.json.
+
+## Xác nhận bản công khai Archive 03
+
+GitHub Pages đã built commit ba30e7ff28a500d1650198dba7cfd1ab843027bc. Chrome đã mở URL thật và xác nhận CSS phiên bản3.0.0, font ArchiveDisplay/ArchiveSans đã tải, marquee đang chạy và 21 animation trong cảnh bảo tàng ở thời điểm lấy mẫu. Mobile390px có scrollWidth=clientWidth=390px và thanh điều khiển ở y≈203px. Không ghi nhận lỗi console/page trong lượt này. Báo cáo: archive-3-public-report.json.
