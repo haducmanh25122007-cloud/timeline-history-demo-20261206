@@ -4,6 +4,14 @@ Bản demo Frontend cho BTL-09, học phần CSE122. Nguyên mẫu giúp khám p
 
 **Trạng thái: bản demo để xem và chỉnh sửa. Chưa nộp lên hệ thống môn học.**
 
+## Bản nâng cấp 3.0 — Archive 03
+
+Phản hồi về phông chữ, màu sắc và chuyển động được xử lý bằng hệ thị giác mới: Playfair Display + Be Vietnam Pro tự lưu trong dự án, nền obsidian, gold/ember/mineral mint, hero toàn khung và thanh điều hướng gọn ở không gian triển lãm.
+
+Có reveal khi cuộn, parallax ảnh, hover nghiêng thẻ, CTA magnetic, spotlight, marquee, chuyển trang curtain và chuyển cảnh ảnh/năm/nội dung trong bảo tàng. Nút chuyển động trên thanh đầu trang lưu lựa chọn; thiết bị bật giảm chuyển động được tôn trọng.
+
+Tài liệu thiết kế và kiểm chứng: `docs/visual-design-3.md`. Kiểm tra chuyển động thực: `tests/motion-browser.cjs`. Các luồng học, sổ tay, quiz, giáo viên và quản trị tiếp tục dùng cùng dữ liệu cục bộ.
+
 ## Bản nâng cấp 2.0 — 06/12/2026
 
 - Trang chủ mang phong cách triển lãm với ảnh Ngọ Môn đương đại của Lưu Ly, giấy phép CC BY-SA 3.0. Ảnh có nguồn, thông tin thay đổi và giấy phép hiển thị trên giao diện; không được dùng như ảnh bằng chứng của từng sự kiện.
@@ -118,4 +126,4 @@ Kiểm tra trình duyệt được ghi riêng trong `docs/verification.md` sau k
 
 Đã tạo repo công khai để phát hành demo. Chưa có quy trình nhánh/PR review của nhóm, bảng Trello/Jira, Figma/Canva hay video OBS có khuôn mặt/giọng sinh viên. Các minh chứng học phần phải do nhóm tự thực hiện, review và giải thích được trước khi nộp. Không có thao tác nộp bài lên LMS trong công cụ phát triển hoặc ứng dụng này.
 
-Font Lora được lưu kèm dự án theo giấy phép SIL Open Font License trong `assets/fonts/OFL.txt`. Ứng dụng không cần gọi dịch vụ font bên ngoài khi chạy.
+Playfair Display và Be Vietnam Pro được lưu kèm dự án; giấy phép nằm trong `assets/fonts/PlayfairDisplay-OFL.txt` và `assets/fonts/BeVietnamPro-OFL.txt`. Nguồn và kiểm tra glyph ở `docs/typography-sources.json`. Các tệp Lora từ bản cũ được giữ lại; giao diện 3.0 dùng cặp font mới. Ứng dụng không cần gọi dịch vụ font bên ngoài khi chạy.

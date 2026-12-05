@@ -112,9 +112,10 @@ const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.previ
       await page.screenshot({path:path.join(out,name+'-mobile.png')});
     }
     await page.setViewportSize({width:1512,height:1050});
+    const initialTheme = await page.locator('html').getAttribute('data-theme');
     await page.getByRole('button',{name:'Đổi chế độ sáng tối',exact:true}).click();
     await page.setViewportSize({width:390,height:844});
-    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),initialTheme === 'dark' ? 'light' : 'dark');
     await page.screenshot({path:path.join(out,'teacher-dark-mobile.png')});
     assert.deepEqual(errors,[],'browser runtime errors');
     const report={base,checkedAt:new Date().toISOString(),checks,errors};

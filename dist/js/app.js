@@ -4,8 +4,9 @@ import { routes, routeById, dashboardFor } from "./routes.js";
 import { renderStudent } from "./student.js";
 import { renderTeacher } from "./teacher.js";
 import { renderAdmin } from "./admin.js";
-import { renderMuseum } from "./museum.js";
-import { renderEditorialHome } from "./home.js";
+import { renderMuseum } from "./museum.js?v=3.0.0";
+import { renderEditorialHome } from "./home.js?v=3.0.0";
+import { initMotion } from "./motion.js?v=3.0.0";
 
 const app = document.querySelector("#app");
 const requested =
@@ -15,6 +16,7 @@ const requested =
     .replace(/\.html$/, "") || "index";
 const page = routeById(requested) ? requested : "404";
 const route = routeById(page);
+document.body.dataset.page = page;
 const e = ui.escape;
 const preferenceKey = "timeline-preferences-v1";
 const credentialKey = "timeline-local-credentials-v1";
@@ -24,6 +26,12 @@ try {
 } catch {
   preferences = {};
 }
+
+if (!preferences || typeof preferences !== "object" || Array.isArray(preferences)) preferences = {};
+preferences.theme = preferences.theme === "light" ? "light" : "dark";
+document.addEventListener("timeline:motion-change", (event) => {
+  preferences.reducedMotion = !!event.detail?.reducedMotion;
+});
 
 function savePreferences() {
   localStorage.setItem(preferenceKey, JSON.stringify(preferences));
@@ -65,7 +73,7 @@ function navLink(id, extra = "") {
   const item = routeById(id);
   const active =
     page === id || (id === "visitor-preview" && page === "student-timeline");
-  return `<a class="nav-item ${active ? "active" : ""}" href="./${id}.html" ${active ? 'aria-current="page"' : ""}>${ui.icon(item.icon, 17)}<span>${e(item.title)}</span>${active ? '<i class="nav-dot"></i>' : extra}</a>`;
+  return `<a class="nav-item ${active ? "active" : ""}" aria-label="${e(item.title)}" title="${e(item.title)}" href="./${id}.html" ${active ? 'aria-current="page"' : ""}>${ui.icon(item.icon, 17)}<span>${e(item.title)}</span>${active ? '<i class="nav-dot"></i>' : extra}</a>`;
 }
 
 function shell() {
@@ -99,7 +107,7 @@ function shell() {
   app.innerHTML = `
     <aside class="app-sidebar" aria-label="Điều hướng chính">
       <a class="brand" href="./index.html" aria-label="TimeLine — Trang chủ">
-        <span class="brand-symbol">${ui.icon("timeline", 35)}</span>
+        <span class="brand-symbol"><svg viewBox="0 0 44 48" fill="none" aria-hidden="true"><path d="M6 40V23a16 16 0 0 1 32 0v17M14 40V23a8 8 0 0 1 16 0v17M22 6v36" stroke="currentColor" stroke-width="1.3"/><circle cx="22" cy="31" r="3.5" fill="currentColor"/><path d="M3 42h38" stroke="currentColor" stroke-width="1.3"/></svg></span>
         <span><span class="brand-name">TimeLine<span style="color:var(--accent)">.</span></span><small class="brand-tagline">Chạm vào dòng lịch sử</small></span>
       </a>
       <hr class="sidebar-divider">
@@ -109,8 +117,9 @@ function shell() {
       <nav class="nav-items">${navLink("about")}${navLink("settings")}</nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note">${ui.icon("leaf", 24)}<strong>Hiểu quá khứ.<br>Viết tương lai.</strong><p>Mỗi sự kiện là một câu chuyện.<br>Mỗi khám phá là một góc nhìn mới.</p><a href="./about.html">Câu chuyện TimeLine ${ui.icon("arrow", 13)}</a></div>
-        <div class="sidebar-footer"><i></i><span>BTL-09 · Bản trải nghiệm 2.0</span></div>
+        <div class="sidebar-footer"><i></i><span>BTL-09 · Archive 03</span></div>
       </div>
+      <div class="rail-edition" aria-hidden="true"><span>THE LIVING ARCHIVE</span><i></i><span>ED. 03</span></div>
     </aside>
     <div class="app-layout">
       <header class="app-topbar">
@@ -118,7 +127,8 @@ function shell() {
         <div class="topbar-breadcrumb"><span>Không gian học tập</span>${ui.icon("chevron", 12)}<strong>${e(route.title)}</strong></div>
         <div class="topbar-controls">
           <form class="global-search" role="search">${ui.icon("search", 16)}<input aria-label="Tìm kiếm sự kiện toàn cục" placeholder="Tìm một dấu mốc…" maxlength="100"><kbd>/</kbd></form>
-          <button class="demo-trigger" data-demo-open title="Chọn vai trò trải nghiệm">${ui.icon("bolt", 11)}<span>Bản demo</span>${ui.icon("down", 11)}</button>
+          <button class="demo-trigger" data-demo-open aria-label="Bản demo" title="Chọn vai trò trải nghiệm">${ui.icon("bolt", 11)}<span>Bản demo</span>${ui.icon("down", 11)}</button>
+          <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" aria-label="Giảm chuyển động" title="Bật hoặc giảm chuyển động">${ui.icon("sparkles", 14)}<span data-motion-label>Chuyển động</span></button>
           <span class="topbar-separator"></span>
           <button class="btn-icon" data-theme-toggle aria-label="Đổi chế độ sáng tối">${ui.icon(preferences.theme === "dark" ? "sun" : "moon", 18)}</button>
           <a class="btn-icon notification-btn" href="./notifications.html" aria-label="Thông báo">${ui.icon("bell", 18)}</a>
@@ -661,6 +671,10 @@ async function boot() {
     loading(root);
     try {
       await render(root);
+      root.querySelectorAll(".manage-stats > *, .insights-metrics > article, .study-gallery-tile, .study-quiz-benefits > article").forEach((element, index) => {
+        if (index < 40) element.setAttribute("data-reveal", "");
+      });
+      initMotion(document);
     } catch (error) {
       root.innerHTML =
         heading(

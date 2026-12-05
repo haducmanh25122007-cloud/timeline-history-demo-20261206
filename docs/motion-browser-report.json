@@ -1,0 +1,74 @@
+{
+  "base": "http://127.0.0.1:4190/",
+  "checkedAt": "2026-12-05T19:18:23.870Z",
+  "checks": [
+    {
+      "name": "Actual scroll parallax and progress",
+      "beforePx": 3.2,
+      "afterPx": -9.25,
+      "progressTransform": "matrix(0.101323, 0, 0, 1, 0, 0)",
+      "pass": true
+    },
+    {
+      "name": "Off-screen chapter becomes visible through a running reveal",
+      "runningAnimations": 4,
+      "pass": true
+    },
+    {
+      "name": "Motion toggle suppresses transforms and marquee; preference survives theme change and reload",
+      "pass": true
+    },
+    {
+      "name": "Dynamic OS reduced motion suppresses home animation and remains authoritative",
+      "pass": true
+    },
+    {
+      "name": "Visible navigation curtain captured before source URL changes",
+      "leaving": true,
+      "sourceUrl": "http://127.0.0.1:4190/index.html",
+      "visibility": "visible",
+      "opacity": 0.518364,
+      "at": 837.3999999910593,
+      "destination": "http://127.0.0.1:4190/museum.html?period=p4&event=e37&mode=exhibit",
+      "pass": true
+    },
+    {
+      "name": "Real browser Back restores readable interactive home with no navigation curtain",
+      "pageshow": {
+        "persisted": true,
+        "at": 1354.5999999940395
+      },
+      "navigationType": "reload",
+      "pendingReveals": 0,
+      "overlayPointerEvents": "none",
+      "pass": true
+    },
+    {
+      "name": "Dynamic museum event and mode animation, with live reduced-motion cancellation",
+      "exhibit": 14,
+      "constellation": 29,
+      "comparison": 7,
+      "reducedRunning": 0,
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "video": {
+    "available": true,
+    "filename": "TimeLine-Archive03-motion.mp4",
+    "method": "Own headless Chrome CDP Page.startScreencast, JPEG frames, timestamp-duration concat and installed FFmpeg H.264 encoding",
+    "seconds": 20.933333,
+    "bytes": 2891460,
+    "codec": "h264",
+    "width": 1440,
+    "height": 900,
+    "framesPerSecond": 30,
+    "pageErrors": [],
+    "delivery": "Separate local artifact alongside the project archive."
+  },
+  "pass": true,
+  "playwrightRecorder": {
+    "available": false,
+    "reason": "Native recordVideo completed interaction but did not produce an output file."
+  }
+}

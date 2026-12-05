@@ -45,17 +45,21 @@ export async function renderMuseum(ctx) {
   const control = new AbortController();
   const signal = control.signal;
   let stageControl = new AbortController();
-  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('reduce-motion');
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = () => motionQuery.matches || document.body.classList.contains('reduce-motion');
+  let sceneKey = '';
+  let sceneDirection = 1;
+  let sceneAnimations = [];
 
   root.classList.add('museum-page');
   root.innerHTML = `
     <section class="museum" aria-label="Bảo tàng TimeLine">
       <header class="museum-heading">
-        <div><p class="museum-kicker"><span></span> TIMELINE / THE LIVING ARCHIVE</p><h1>Bước vào <em>dòng lịch sử.</em></h1><p>Đi qua từng câu chuyện. Nhìn thấy những kết nối. Tự đặt câu hỏi cho quá khứ.</p></div>
-        <button class="museum-button museum-fullscreen" data-museum-fullscreen>${ui.icon('fullscreen', 17)}<span>Toàn màn hình</span></button>
+        <div data-reveal><p class="museum-kicker"><span></span> TIMELINE / THE LIVING ARCHIVE</p><h1>Bước vào<br><em>dòng lịch sử.</em></h1><p>Đi qua từng câu chuyện. Nhìn thấy những kết nối.<br>Tự đặt câu hỏi cho quá khứ.</p></div>
+        <div class="museum-heading-aside"><span class="museum-edition" aria-hidden="true">BẢO TÀNG SỐ<br>${events.length} HỒ SƠ / ${periods.length} GIAI ĐOẠN</span><button class="museum-button museum-fullscreen" data-museum-fullscreen data-magnetic>${ui.icon('fullscreen', 17)}<span>Toàn màn hình</span></button></div>
       </header>
       <div class="museum-console">
-        <div class="museum-mode-tabs" role="tablist" aria-label="Góc nhìn bảo tàng">${MODES.map(([id, label, icon]) => `<button role="tab" id="museum-tab-${id}" aria-controls="museum-stage" data-mode="${id}">${ui.icon(icon, 17)}${label}</button>`).join('')}</div>
+        <div class="museum-mode-tabs" role="tablist" aria-label="Góc nhìn bảo tàng"><span class="museum-tab-indicator" aria-hidden="true"></span>${MODES.map(([id, label, icon], index) => `<button role="tab" id="museum-tab-${id}" aria-label="${label}" aria-controls="museum-stage" data-mode="${id}"><small aria-hidden="true">0${index + 1}</small>${ui.icon(icon, 17)}<span>${label}</span></button>`).join('')}</div>
         <label class="museum-period"><span>GIAI ĐOẠN</span><select aria-label="Giai đoạn triển lãm" data-museum-period><option value="">Toàn bộ bộ sưu tập</option>${periods.map((item) => `<option value="${e(item.id)}" ${item.id === period ? 'selected' : ''}>${e(item.name)}</option>`).join('')}</select></label>
       </div>
       <div id="museum-stage" class="museum-stage" role="tabpanel" tabindex="0"></div>
@@ -72,6 +76,48 @@ export async function renderMuseum(ctx) {
   const isComplete = (id) => progress.some((item) => item.userId === user?.id && item.eventId === id && item.completed && item.status !== 'archived');
   const isSaved = (id) => bookmarks.some((item) => item.userId === user?.id && item.eventId === id && item.status !== 'archived');
 
+  function syncTabIndicator() {
+    const consoleBar = root.querySelector('.museum-console');
+    if (consoleBar && !destroyed) museum.style.setProperty('--museum-console-height', `${Math.ceil(consoleBar.getBoundingClientRect().height)}px`);
+    const tab = root.querySelector('[data-mode][aria-selected="true"]');
+    const indicator = root.querySelector('.museum-tab-indicator');
+    if (!tab || !indicator || destroyed) return;
+    indicator.style.width = `${tab.offsetWidth}px`;
+    indicator.style.transform = `translate3d(${tab.offsetLeft}px,0,0)`;
+  }
+
+  function stopSceneAnimations() {
+    sceneAnimations.forEach((animation) => animation.cancel());
+    sceneAnimations = [];
+  }
+
+  function animateScene() {
+    const nextKey = `${mode}:${period}:${selectedId}:${compareLeft}:${compareRight}`;
+    const changed = sceneKey !== nextKey;
+    sceneKey = nextKey;
+    if (!changed || reducedMotion() || !stage.animate) return;
+    const play = (element, keyframes, options = {}) => {
+      if (!element?.animate) return;
+      sceneAnimations.push(element.animate(keyframes, { duration: 720, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards', ...options }));
+    };
+    play(stage, [{ opacity: .18 }, { opacity: 1 }], { duration: 460 });
+    play(stage.querySelector('.museum-visual img'), [{ transform: 'scale(1.075)' }, { transform: 'scale(1)' }], { duration: 1600 });
+    play(stage.querySelector('.museum-visual-year'), [{ opacity: 0, transform: `translateX(${sceneDirection * 42}px)` }, { opacity: 1, transform: 'translateX(0)' }], { duration: 1100, delay: 70 });
+    const story = stage.querySelector('.museum-story') || stage.querySelector('.museum-star-detail');
+    if (story) [...story.children].slice(0, 11).forEach((element, index) => {
+      play(element, [{ opacity: 0, transform: `translateY(${20 + index % 3 * 3}px)` }, { opacity: 1, transform: 'translateY(0)' }], { delay: 90 + index * 48, duration: 760 });
+    });
+    stage.querySelectorAll('.museum-compare-card,.museum-compare-insights>div,.museum-comparison-note').forEach((element, index) => {
+      play(element, [{ opacity: 0, transform: `translateY(${25 + index % 2 * 8}px)` }, { opacity: 1, transform: 'translateY(0)' }], { delay: Math.min(index * 85, 400), duration: 880 });
+    });
+    stage.querySelectorAll('.museum-edge').forEach((path, index) => {
+      const length = path.getTotalLength?.() || 800;
+      play(path, [{ strokeDasharray: `${length}`, strokeDashoffset: `${length}`, opacity: .1 }, { strokeDasharray: `${length}`, strokeDashoffset: '0', opacity: 1 }], { delay: index * 35 + 220, duration: 1300 });
+    });
+    stage.querySelectorAll('.museum-node').forEach((node, index) => play(node, [{ opacity: 0 }, { opacity: 1 }], { delay: index * 34, duration: 600 }));
+    stage.querySelectorAll('.museum-orbit').forEach((orbit, index) => play(orbit, [{ opacity: 0, strokeDashoffset: '120' }, { opacity: 1, strokeDashoffset: '0' }], { duration: 1800, delay: index * 100 }));
+  }
+
   function persist() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ period, event: selectedId })); } catch { /* Storage is optional for viewing. */ }
     const url = new URL(location.href);
@@ -84,7 +130,10 @@ export async function renderMuseum(ctx) {
   function updatePlayback() {
     const button = root.querySelector('[data-museum-play]');
     if (button) {
-      button.innerHTML = `${ui.icon(playing ? 'close' : 'play', 16)}${playing ? 'Dừng trình chiếu' : 'Trình chiếu tự động'}`;
+      const label = playing ? 'Dừng trình chiếu' : 'Trình chiếu tự động';
+      button.innerHTML = `${ui.icon(playing ? 'close' : 'play', 16)}${label}`;
+      button.setAttribute('aria-label', label);
+      button.title = label;
       button.setAttribute('aria-pressed', String(playing));
     }
     const indicator = root.querySelector('.museum-playback');
@@ -138,12 +187,14 @@ export async function renderMuseum(ctx) {
     const index = filtered.findIndex((item) => item.id === event.id);
     stage.innerHTML = `
       <div class="museum-exhibit">
-        <div class="museum-visual">
+        <div class="museum-visual" data-tilt>
           <img src="./assets/museum-editorial.webp" alt="Ảnh di sản đương đại: Ngọ Môn, Huế; không phải ảnh của sự kiện đang xem" fetchpriority="high">
           <div class="museum-visual-grid" aria-hidden="true"></div>
+          <div class="museum-visual-atmosphere" aria-hidden="true"></div>
+          <div class="museum-exhibit-seal" aria-hidden="true"><span>THE LIVING ARCHIVE</span>${ui.icon('timeline', 29)}<span>LOOK CLOSER / THINK DEEPER</span></div>
           <div class="museum-room-id"><span>PHÒNG ${String(periods.findIndex((item) => item.id === period) + 1 || 1).padStart(2, '0')}</span><span>${e(currentPeriod()?.name || 'Bộ sưu tập TimeLine')}</span></div>
           <div class="museum-visual-year" aria-hidden="true">${e(event.year)}</div>
-          <span class="museum-visual-note">NGỌ MÔN, HUẾ / ẢNH DI SẢN ĐƯƠNG ĐẠI</span>
+          <div class="museum-visual-bottom"><span class="museum-visual-caption">DI SẢN TRONG GÓC NHÌN HÔM NAY</span><span class="museum-visual-note">NGỌ MÔN, HUẾ / ẢNH DI SẢN ĐƯƠNG ĐẠI</span></div>
         </div>
         <article class="museum-story">
           <div class="museum-story-number"><span>HỒ SƠ ${String(index + 1).padStart(2, '0')}</span><span>${String(filtered.length).padStart(2, '0')} DẤU MỐC</span></div>
@@ -152,13 +203,14 @@ export async function renderMuseum(ctx) {
         </article>
       </div>
       <div class="museum-exhibit-controls">
-        <div class="museum-prev-next"><button class="museum-button" data-museum-prev ${index === 0 ? 'disabled' : ''} aria-label="Sự kiện trước">${ui.icon('arrow-left', 18)}</button><span><b>${String(index + 1).padStart(2, '0')}</b> / ${String(filtered.length).padStart(2, '0')}</span><button class="museum-button" data-museum-next ${index === filtered.length - 1 ? 'disabled' : ''} aria-label="Sự kiện tiếp theo">${ui.icon('arrow', 18)}</button></div>
+        <div class="museum-prev-next"><button class="museum-button" data-museum-prev data-magnetic ${index === 0 ? 'disabled' : ''} aria-label="Sự kiện trước">${ui.icon('arrow-left', 20)}</button><span><b>${String(index + 1).padStart(2, '0')}</b> <i>/</i> ${String(filtered.length).padStart(2, '0')}</span><button class="museum-button" data-museum-next data-magnetic ${index === filtered.length - 1 ? 'disabled' : ''} aria-label="Sự kiện tiếp theo">${ui.icon('arrow', 20)}</button></div>
         <label class="museum-jump"><span class="museum-sr-only">Chuyển đến sự kiện</span><select aria-label="Chuyển đến sự kiện" data-museum-jump>${eventOptions(event.id)}</select></label>
         <button class="museum-button" data-museum-play aria-pressed="${playing}" ${filtered.length < 2 ? 'disabled' : ''}></button>
       </div>
       <div class="museum-playback ${playing ? 'is-playing' : ''}" aria-hidden="true"><span></span></div>
       <div class="museum-filmstrip" aria-label="Danh mục sự kiện triển lãm">${filtered.map((item, position) => `<button class="museum-frame ${item.id === event.id ? 'is-current' : ''}" data-museum-frame="${e(item.id)}" ${item.id === event.id ? 'aria-current="true"' : ''}><small>${String(position + 1).padStart(2, '0')}</small><strong>${e(item.year)}</strong><span>${e(item.name)}</span>${isComplete(item.id) ? ui.icon('check', 13) : ''}</button>`).join('')}</div>
       <p class="museum-instruction">Dùng ← → khi đang ở trong triển lãm để đổi hồ sơ. Trình chiếu tự động: 14 giây mỗi hồ sơ, dừng khi rời tab hoặc đến cuối giai đoạn.</p>`;
+    stage.prepend(stage.querySelector('.museum-exhibit-controls'));
     on(stage.querySelector('[data-museum-prev]'), 'click', () => step(-1));
     on(stage.querySelector('[data-museum-next]'), 'click', () => step(1));
     on(stage.querySelector('[data-museum-jump]'), 'change', (event) => chooseEvent(event.target.value));
@@ -174,12 +226,16 @@ export async function renderMuseum(ctx) {
       announce('Đã bật trình chiếu. Mỗi hồ sơ được giữ trong 14 giây.');
     });
     stage.querySelectorAll('[data-museum-frame]').forEach((button) => on(button, 'click', () => chooseEvent(button.dataset.museumFrame)));
+    const strip = stage.querySelector('.museum-filmstrip');
+    const currentFrame = strip.querySelector('.is-current');
+    if (currentFrame) strip.scrollLeft = Math.max(0, currentFrame.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + currentFrame.offsetWidth / 2);
     updatePlayback();
   }
 
   function drawStars() {
     const event = selected();
-    const graph = constellation(filtered, links, event.id);
+    const nodeLimit = matchMedia('(max-width:640px)').matches ? 9 : 18;
+    const graph = constellation(filtered, links, event.id, nodeLimit);
     const positions = new Map(graph.nodes.map((node) => [node.id, node]));
     const related = graph.links.filter((link) => link.fromEventId === event.id || link.toEventId === event.id);
     const neighbors = new Set(related.flatMap((link) => [link.fromEventId, link.toEventId]));
@@ -192,9 +248,10 @@ export async function renderMuseum(ctx) {
             <rect width="760" height="480" fill="url(#museum-star-dots)"/>
             <ellipse cx="380" cy="240" rx="275" ry="170" class="museum-orbit"/><ellipse cx="380" cy="240" rx="160" ry="97" class="museum-orbit"/>
             ${graph.links.map((link) => { const a = positions.get(link.fromEventId); const b = positions.get(link.toEventId); return `<path class="museum-edge ${related.includes(link) ? 'is-connected' : ''}" d="M${a.x} ${a.y} Q380 240 ${b.x} ${b.y}" marker-end="url(#museum-arrow)"><title>${e(link.label)}</title></path>`; }).join('')}
-            ${graph.nodes.map((node) => `<g class="museum-node ${node.id === event.id ? 'is-current' : neighbors.has(node.id) ? 'is-connected' : ''}" transform="translate(${node.x} ${node.y})" role="button" tabindex="0" aria-label="${e(displayDate(node))}: ${e(node.name)}" aria-pressed="${node.id === event.id}" data-museum-node="${e(node.id)}"><title>${e(node.name)}</title><circle class="museum-node-halo" r="25"/><circle class="museum-node-dot" r="${node.id === event.id ? 9 : 5}"/><text y="${node.id === event.id ? 42 : 27}" text-anchor="middle">${e(node.year)}</text></g>`).join('')}
+            ${graph.nodes.map((node) => `<g class="museum-node ${node.id === event.id ? 'is-current' : neighbors.has(node.id) ? 'is-connected' : ''}" transform="translate(${node.x} ${node.y})" role="button" tabindex="0" aria-label="${e(displayDate(node))}: ${e(node.name)}" aria-pressed="${node.id === event.id}" data-museum-node="${e(node.id)}"><title>${e(node.name)}</title><circle class="museum-node-hit" r="${nodeLimit === 9 ? 60 : 40}"/><circle class="museum-node-halo" r="25"/><circle class="museum-node-dot" r="${node.id === event.id ? 9 : 5}"/><text y="${node.id === event.id ? 47 : 33}" text-anchor="middle">${e(node.year)}</text></g>`).join('')}
           </svg>
-          <div class="museum-star-legend"><span><i></i>Hồ sơ đang chọn</span><span><i></i>Liên hệ được biên soạn</span><span>${graph.truncated ? `Đang hiển thị tối đa 18/${filtered.length} sự kiện. Chọn hồ sơ bên dưới để đổi tâm.` : 'Mỗi nút là một hồ sơ trong giai đoạn.'}</span></div>
+          <div class="museum-node-tooltip" id="museum-node-tooltip" role="tooltip" hidden></div>
+          <div class="museum-star-legend"><span><i></i>Hồ sơ đang chọn</span><span><i></i>Liên hệ được biên soạn</span><span>${graph.truncated ? `Đang hiển thị tối đa ${nodeLimit}/${filtered.length} sự kiện. Chọn hồ sơ bên dưới để đổi tâm.` : 'Mỗi nút là một hồ sơ trong giai đoạn.'}</span></div>
           <label class="museum-jump"><span>CHỌN TÂM CHÒM SAO</span><select aria-label="Chọn sự kiện trung tâm" data-museum-center>${eventOptions(event.id)}</select></label>
         </section>
         <article class="museum-star-detail">${eventCopy(event, true)}<div class="museum-actions">${actionMarkup(event)}</div><h3 class="museum-relations-title">Những mạch liên hệ</h3><div class="museum-relations">${related.length ? related.map((link) => {
@@ -204,7 +261,26 @@ export async function renderMuseum(ctx) {
       </div>
       <p class="museum-instruction">Các đường nối lấy từ bộ sơ đồ nhân quả của học liệu; chúng gợi mở thảo luận, không khẳng định một nguyên nhân duy nhất. Vị trí nút là bố cục trực quan, không phải bản đồ địa lý.</p>`;
     on(stage.querySelector('[data-museum-center]'), 'change', (event) => chooseEvent(event.target.value));
+    const tip = stage.querySelector('.museum-node-tooltip');
+    const field = stage.querySelector('.museum-starfield');
     stage.querySelectorAll('[data-museum-node]').forEach((node) => {
+      const showTip = () => {
+        const entry = filtered.find((item) => item.id === node.dataset.museumNode);
+        if (!entry) return;
+        tip.textContent = `${displayDate(entry)} — ${entry.name}`;
+        tip.hidden = false;
+        const bounds = field.getBoundingClientRect();
+        const anchor = node.getBoundingClientRect();
+        tip.style.left = `${Math.max(12, Math.min(bounds.width - tip.offsetWidth - 12, anchor.left - bounds.left + anchor.width / 2 - tip.offsetWidth / 2))}px`;
+        const above = anchor.top - bounds.top - tip.offsetHeight - 12;
+        tip.style.top = `${above > 80 ? above : anchor.bottom - bounds.top + 12}px`;
+        node.setAttribute('aria-describedby', 'museum-node-tooltip');
+      };
+      const hideTip = () => { tip.hidden = true; node.removeAttribute('aria-describedby'); };
+      on(node, 'pointerenter', showTip);
+      on(node, 'pointerleave', hideTip);
+      on(node, 'focus', showTip);
+      on(node, 'blur', hideTip);
       on(node, 'click', () => { chooseEvent(node.dataset.museumNode); stage.querySelector('[data-museum-node].is-current')?.focus(); });
       on(node, 'keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); node.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
@@ -256,11 +332,27 @@ export async function renderMuseum(ctx) {
     }));
   }
 
+  function revealManualScene() {
+    if (mode !== 'exhibit') return;
+    const consoleHeight = root.querySelector('.museum-console').getBoundingClientRect().height;
+    const topbarHeight = parseFloat(getComputedStyle(museum).getPropertyValue('--museum-topbar-height')) || 0;
+    const viewportTop = topbarHeight + consoleHeight + 8;
+    const sceneTop = stage.getBoundingClientRect().top;
+    if (sceneTop >= viewportTop - 8) return;
+    const inFullscreen = document.fullscreenElement === museum;
+    const scrollRoot = inFullscreen ? museum : window;
+    const currentTop = inFullscreen ? museum.scrollTop : window.scrollY;
+    const containerTop = inFullscreen ? museum.getBoundingClientRect().top : 0;
+    scrollRoot.scrollTo({ top: Math.max(0, currentTop + sceneTop - containerTop - viewportTop), behavior: reducedMotion() ? 'instant' : 'smooth' });
+  }
+
   function chooseEvent(id) {
     if (!filtered.some((event) => event.id === id)) return;
+    sceneDirection = filtered.findIndex((event) => event.id === id) >= filtered.findIndex((event) => event.id === selectedId) ? 1 : -1;
     pause();
     selectedId = id;
     draw();
+    revealManualScene();
     announce(`${displayDate(selected())}. ${selected().name}`);
   }
 
@@ -272,6 +364,7 @@ export async function renderMuseum(ctx) {
 
   function draw() {
     if (destroyed) return;
+    stopSceneAnimations();
     stageControl.abort();
     stageControl = new AbortController();
     root.querySelectorAll('[data-mode]').forEach((button) => {
@@ -279,6 +372,7 @@ export async function renderMuseum(ctx) {
       button.setAttribute('aria-selected', String(active));
       button.tabIndex = active ? 0 : -1;
     });
+    syncTabIndicator();
     stage.setAttribute('aria-labelledby', `museum-tab-${mode}`);
     stage.dataset.mode = mode;
     if (!filtered.length) {
@@ -291,6 +385,7 @@ export async function renderMuseum(ctx) {
     else drawCompare();
     bindActions();
     persist();
+    animateScene();
   }
 
   on(root.querySelector('[data-museum-period]'), 'change', (event) => {
@@ -341,15 +436,25 @@ export async function renderMuseum(ctx) {
     clearTimeout(timer);
     control.abort();
     stageControl.abort();
+    stopSceneAnimations();
+    tabResizeObserver?.disconnect();
+    preferenceObserver.disconnect();
     observer.disconnect();
   }
   const observer = new MutationObserver(() => { if (!museum.isConnected) cleanup(); });
   observer.observe(root, { childList: true });
+  const tabResizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(syncTabIndicator) : null;
+  tabResizeObserver?.observe(root.querySelector('.museum-mode-tabs'));
+  tabResizeObserver?.observe(root.querySelector('.museum-console'));
+  const preferenceObserver = new MutationObserver(() => { if (reducedMotion()) stopSceneAnimations(); });
+  preferenceObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  on(motionQuery, 'change', () => { if (reducedMotion()) stopSceneAnimations(); });
   on(window, 'pagehide', (event) => {
     if (event.persisted) pause();
     else cleanup();
   });
   draw();
+  document.fonts?.ready.then(() => { if (!destroyed) syncTabIndicator(); });
   fetch('./assets/photo-credit.json').then((response) => response.ok ? response.json() : null).then((credit) => {
     if (!credit || destroyed) return;
     const source = safeSource(credit.sourceUrl);

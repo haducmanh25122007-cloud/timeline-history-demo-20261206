@@ -1,0 +1,256 @@
+{
+  "regression": {
+    "base": "http://127.0.0.1:4190/",
+    "checkedAt": "2026-12-05T19:14:49.123Z",
+    "checks": [
+      {
+        "label": "home desktop",
+        "viewport": 1512,
+        "content": 1512
+      },
+      {
+        "label": "compare desktop",
+        "viewport": 1512,
+        "content": 1512
+      },
+      {
+        "label": "museum exhibit desktop",
+        "viewport": 1512,
+        "content": 1512
+      },
+      {
+        "label": "museum keyboard, graph, compare, 14s autoplay and URL reload",
+        "pass": true
+      },
+      {
+        "label": "student bookmark toggle, completion persistence and reading helper",
+        "pass": true
+      },
+      {
+        "label": "teacher desktop",
+        "viewport": 1512,
+        "content": 1512
+      },
+      {
+        "label": "teacher class-scoped CSV download and quiz period deep link",
+        "students": 3,
+        "pass": true
+      },
+      {
+        "label": "home mobile",
+        "viewport": 390,
+        "content": 390
+      },
+      {
+        "label": "exhibit mobile",
+        "viewport": 390,
+        "content": 390
+      },
+      {
+        "label": "stars mobile",
+        "viewport": 390,
+        "content": 390
+      },
+      {
+        "label": "compare mobile",
+        "viewport": 390,
+        "content": 390
+      },
+      {
+        "label": "teacher mobile",
+        "viewport": 390,
+        "content": 390
+      }
+    ],
+    "errors": []
+  },
+  "finalVisual": {
+    "desktop": {
+      "console": {
+        "x": 150.03125,
+        "y": 83.859375,
+        "width": 1293.9375,
+        "height": 79,
+        "top": 83.859375,
+        "right": 1443.96875,
+        "bottom": 162.859375,
+        "left": 150.03125
+      },
+      "controls": {
+        "x": 150.03125,
+        "y": 188.859375,
+        "width": 1293.9375,
+        "height": 73,
+        "top": 188.859375,
+        "right": 1443.96875,
+        "bottom": 261.859375,
+        "left": 150.03125
+      },
+      "stage": {
+        "x": 82,
+        "y": 162.859375,
+        "width": 1430,
+        "height": 1207.03125,
+        "top": 162.859375,
+        "right": 1512,
+        "bottom": 1369.890625,
+        "left": 82
+      },
+      "scrollY": 416
+    },
+    "mobile": {
+      "viewport": 390,
+      "content": 390,
+      "controls": {
+        "x": 24,
+        "y": 202.65625,
+        "width": 342,
+        "height": 61,
+        "top": 202.65625,
+        "right": 366,
+        "bottom": 263.65625,
+        "left": 24
+      }
+    },
+    "guidedPreview": true,
+    "errors": []
+  },
+  "initialMotionAudit": {
+    "initial": {
+      "font": "ArchiveDisplay, Georgia, serif",
+      "bodyFont": "ArchiveSans, \"Segoe UI\", sans-serif",
+      "animations": [
+        {
+          "name": "clip-path",
+          "state": "running"
+        },
+        {
+          "name": "filter",
+          "state": "running"
+        },
+        {
+          "name": "opacity",
+          "state": "running"
+        },
+        {
+          "name": "translate",
+          "state": "running"
+        },
+        {
+          "name": "clip-path",
+          "state": "running"
+        },
+        {
+          "name": "filter",
+          "state": "running"
+        },
+        {
+          "name": "opacity",
+          "state": "running"
+        },
+        {
+          "name": "translate",
+          "state": "running"
+        },
+        {
+          "name": "clip-path",
+          "state": "running"
+        },
+        {
+          "name": "filter",
+          "state": "running"
+        },
+        {
+          "name": "opacity",
+          "state": "running"
+        },
+        {
+          "name": "translate",
+          "state": "running"
+        },
+        {
+          "name": "clip-path",
+          "state": "running"
+        },
+        {
+          "name": "filter",
+          "state": "running"
+        },
+        {
+          "name": "opacity",
+          "state": "running"
+        },
+        {
+          "name": "translate",
+          "state": "running"
+        },
+        {
+          "name": "clip-path",
+          "state": "running"
+        },
+        {
+          "name": "filter",
+          "state": "running"
+        },
+        {
+          "name": "opacity",
+          "state": "running"
+        },
+        {
+          "name": "translate",
+          "state": "running"
+        },
+        {
+          "name": "motion-shell-entry",
+          "state": "running"
+        },
+        {
+          "name": "motion-topbar-entry",
+          "state": "running"
+        },
+        {
+          "name": "motion-page-entry",
+          "state": "running"
+        },
+        {
+          "name": "ed-star-turn",
+          "state": "running"
+        },
+        {
+          "name": "ed-scroll-bob",
+          "state": "running"
+        },
+        {
+          "name": "ed-reel-travel",
+          "state": "running"
+        },
+        {
+          "name": "ed-star-turn",
+          "state": "running"
+        }
+      ],
+      "motion": "motion-enabled motion-entering"
+    },
+    "idleMutations": 0,
+    "hover": {
+      "transform": "matrix3d(0.99884, 0.000798361, -0.0481458, 4.37689e-05, 0, 0.999863, 0.0165799, -1.50726e-05, 0.0481525, -0.0165606, 0.998703, -0.000907912, 0, 0, 0, 1)",
+      "rx": "0.95deg",
+      "ry": "2.76deg"
+    },
+    "mobile": {
+      "viewport": 390,
+      "content": 390,
+      "title": {
+        "x": 27.296875,
+        "y": 284,
+        "width": 335.40625,
+        "height": 212.03125,
+        "top": 284,
+        "right": 362.703125,
+        "bottom": 496.03125,
+        "left": 27.296875
+      }
+    },
+    "errors": []
+  }
+}
