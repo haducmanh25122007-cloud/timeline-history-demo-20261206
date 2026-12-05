@@ -29,7 +29,7 @@ Vào **Bảo tàng số** trong menu hoặc **Bước vào triển lãm** ở tr
 Yêu cầu Node.js 20 trở lên. Không cần npm install, không cần tài khoản hay API key.
 
 ```powershell
-cd outputs\timeline
+cd timeline-history-demo-20261206
 npm run build
 npm test
 npm start
@@ -71,7 +71,9 @@ Không có yêu cầu HTTP nào gửi bài làm, email, mật khẩu hoặc hồ
 
 ## Dữ liệu
 
-`assets/data/seed.json` là nguồn mẫu; `db.json` là bản sao được tạo khi build để tiện dùng JSON Server nếu muốn mở rộng. Có 96 sự kiện, 8 thời kỳ, 96 câu hỏi và đủ các thực thể trong yêu cầu.
+`assets/data/seed.json` là nguồn mẫu; `db.json` là bản sao được tạo khi build để tiện dùng JSON Server nếu muốn mở rộng. Có 104 sự kiện, 8 thời kỳ và 104 câu hỏi; giai đoạn lịch sử thế giới được mở rộng lên 20 mốc từ 1776 đến 1991.
+
+Triển lãm tra cứu ảnh theo hồ sơ từ Wikimedia Commons và hiển thị chú thích nguồn/giấy phép; ảnh dự phòng được ghi rõ là đồ họa minh họa. Một đoạn phim Apollo 11 chỉ tải khi người xem chủ động phát. Trợ lý lịch sử hiện tìm trong hồ sơ cục bộ, không phải mô hình AI được huấn luyện và không tự sinh sự kiện.
 
 `js/api.js` mô phỏng độ trễ, lỗi và trạng thái rỗng; thực hiện kiểm tra tham chiếu, dữ liệu nhập và lưu cục bộ. Cấu trúc và giới hạn nằm trong một module để có thể thay bằng API thật sau này.
 
@@ -121,6 +123,18 @@ Phương án Cloudflare Quick Tunnel không được sử dụng vì môi trư�
 ## Kiểm thử và giới hạn
 
 `npm test` kiểm tra tính toàn vẹn dữ liệu, tham chiếu, repository, nhập dữ liệu và lỗi mô phỏng. `npm run build` tạo các trang HTML và báo số lượng dòng nguồn không tính thư mục dist, node_modules hay bản sao db.json.
+
+Kiểm thử trình duyệt dùng Playwright ở dependency phát triển; ứng dụng chạy thường vẫn không cần cài package. Từ thư mục dự án:
+
+```powershell
+npm ci
+npx playwright install chromium
+npm run build
+npm run test:browser
+npm run test:motion
+```
+
+Runner tự mở server cho `dist` trên một cổng loopback trống và dọn tiến trình sau khi kiểm thử. `test:browser` bao gồm các luồng học, lớp, CSV, mobile và kiểm tra ảnh/phim/trợ lý; Commons dùng fixture để kết quả không phụ thuộc mạng. `test:motion` kiểm tra chuyển động thực và giảm chuyển động. Ảnh, video và báo cáo kiểm thử lưu trong `.preview/` (không đưa lên Git). Có thể đặt `TIMELINE_BASE` để kiểm tra một bản deploy, `PLAYWRIGHT_CHANNEL=chrome` để dùng Chrome đã cài, hoặc `PLAYWRIGHT_MODULE` khi môi trường cung cấp sẵn Playwright.
 
 Kiểm tra trình duyệt được ghi riêng trong `docs/verification.md` sau khi thực hiện. Không suy ra độ đúng khi chạy thật từ kiểm tra cú pháp.
 

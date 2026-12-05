@@ -62,7 +62,7 @@ let lines = 0;
 let files = 0;
 async function count(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
-    if (["dist", "node_modules", ".git"].includes(item.name)) continue;
+    if (["dist", "node_modules", ".git", ".preview"].includes(item.name)) continue;
     const full = path.join(dir, item.name);
     if (item.isDirectory()) await count(full);
     else if (

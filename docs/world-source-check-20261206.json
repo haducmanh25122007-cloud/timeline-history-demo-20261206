@@ -1,0 +1,171 @@
+{
+  "checkedAt": "2026-12-05T21:27:14.900Z",
+  "method": "GET HTML with Node fetch; inspected title and relevant body text. No media downloaded.",
+  "limitations": [
+    "This is a source reachability and scope audit, not a complete scholarly fact check.",
+    "Unreachable, bot-blocked or timed-out sources are not classified as dead without evidence.",
+    "Berlin replacements are exhibition overviews, explicitly labelled as such."
+  ],
+  "replacements": [
+    {
+      "id": "e85",
+      "event": "Tấn công pháo đài Bastille",
+      "originalUrl": "https://www.parismuseescollections.paris.fr/en/musee-carnavalet/oeuvres/la-prise-de-la-bastille",
+      "originalStatus": 404,
+      "originalIssue": "HTTP 404",
+      "url": "https://www.carnavalet.paris.fr/en/collections/bastille-early-days-its-demolition",
+      "status": 200,
+      "title": "The Bastille, in the early days of its demolition | Musée Carnavalet - Histoire de Paris",
+      "scope": "Museum object record; contextual text explicitly mentions storming on 14 July 1789.",
+      "limitation": "HTTP status and title/content scope check only; not independent verification of every historical claim or media relevance."
+    },
+    {
+      "id": "e87",
+      "event": "Duy tân Minh Trị",
+      "originalUrl": "https://www.ndl.go.jp/modern/e/cha1/description04.html",
+      "originalStatus": 200,
+      "originalIssue": "Earlier page was narrower than event scope",
+      "url": "https://www.ndl.go.jp/modern/e/cha1/index.html",
+      "status": 200,
+      "title": "Initial Steps toward a Constitutional State : Outline | Modern Japan in archives",
+      "scope": "Institutional archive chapter overview, including Meiji Restoration and subsequent constitutional reforms.",
+      "limitation": "HTTP status and title/content scope check only; not independent verification of every historical claim or media relevance."
+    },
+    {
+      "id": "e89",
+      "event": "Cách mạng tháng Mười Nga",
+      "originalUrl": "https://www.loc.gov/exhibits/archives/russia.html",
+      "originalStatus": 404,
+      "originalIssue": "HTTP 404",
+      "url": "https://www.loc.gov/exhibits/archives/intn.html",
+      "status": 200,
+      "title": "Internal Workings of the Soviet Union - Revelations from the Russian Archives | Exhibitions - Library of Congress",
+      "scope": "Archive exhibition essay explicitly discusses Bolshevik accession in October 1917; not a single contemporary event record.",
+      "limitation": "HTTP status and title/content scope check only; not independent verification of every historical claim or media relevance."
+    },
+    {
+      "id": "e100",
+      "event": "Hội nghị Á–Phi tại Bandung",
+      "originalUrl": "https://www.cvce.eu/en/obj/final_communique_of_the_asian_african_conference_bandung_24_april_1955-en-676237bd-72f7-4f0f-8c60-b71c0b8aa769.html",
+      "originalStatus": 200,
+      "originalIssue": "Soft 404: HTTP 200 body explicitly says Page not found (Error 404).",
+      "url": "https://www.cvce.eu/en/obj/final_communique_of_the_asian_african_conference_bandung_24_april_1955-en-676237bd-72f7-471f-949a-88b6ae513585.html",
+      "status": 200,
+      "title": "Final Communiqué of the Asian-African conference of Bandung (24 April 1955) - CVCE Website",
+      "scope": "Primary-document catalogue and linked republication, with original 1955 Indonesian Foreign Ministry citation.",
+      "limitation": "HTTP status and title/content scope check only; not independent verification of every historical claim or media relevance."
+    },
+    {
+      "id": "e101",
+      "event": "Bức tường Berlin bắt đầu được dựng",
+      "originalUrl": "https://www.berliner-mauer-gedenkstaette.de/en/timeline-184.html",
+      "originalStatus": 404,
+      "originalIssue": "HTTP 404",
+      "url": "https://www.stiftung-berliner-mauer.de/en/berlin-wall-memorial/visit/exhibitions/indoor-exhibition-1961-1989-berlin-wall",
+      "status": 200,
+      "title": "Indoor Exhibition: 1961 | 1989. The Berlin Wall | Berlin Wall Foundation",
+      "scope": "Official exhibition overview covering construction and fall; exact event day not verified from this page.",
+      "limitation": "HTTP status and title/content scope check only; not independent verification of every historical claim or media relevance."
+    },
+    {
+      "id": "e102",
+      "event": "Apollo 11 đưa con người lên Mặt Trăng",
+      "originalUrl": "https://www.nasa.gov/history/alsj/a11/a11.html",
+      "originalStatus": 200,
+      "originalIssue": "Old URL redirects to broad Apollo Lunar Surface Journal and Apollo Flight Journal landing.",
+      "url": "https://www.nasa.gov/mission/apollo-11/",
+      "status": 200,
+      "title": "Apollo 11 - NASA",
+      "scope": "Official mission overview; specific Apollo 11 page replaces redirect to broad journals landing.",
+      "limitation": "HTTP status and title/content scope check only; not independent verification of every historical claim or media relevance."
+    },
+    {
+      "id": "e103",
+      "event": "Các cửa khẩu Bức tường Berlin được mở",
+      "originalUrl": "https://www.berliner-mauer-gedenkstaette.de/en/timeline-184.html",
+      "originalStatus": 404,
+      "originalIssue": "HTTP 404",
+      "url": "https://www.stiftung-berliner-mauer.de/en/berlin-wall-memorial/visit/exhibitions/indoor-exhibition-1961-1989-berlin-wall",
+      "status": 200,
+      "title": "Indoor Exhibition: 1961 | 1989. The Berlin Wall | Berlin Wall Foundation",
+      "scope": "Official exhibition overview covering construction and fall; exact opening date and crossings not verified from this page.",
+      "limitation": "HTTP status and title/content scope check only; not independent verification of every historical claim or media relevance."
+    },
+    {
+      "id": "e104",
+      "event": "Tim Berners-Lee đề xuất World Wide Web tại CERN",
+      "originalUrl": "https://home.cern/science/computing/birth-web",
+      "originalStatus": 404,
+      "originalIssue": "HTTP 404",
+      "url": "https://www.w3.org/History/1989/proposal.html",
+      "status": 200,
+      "title": "The original proposal of the WWW, HTMLized",
+      "scope": "Author-hosted historical transcription of original proposal; text explicitly identifies Tim Berners-Lee, CERN and March 1989.",
+      "limitation": "HTTP status and title/content scope check only; not independent verification of every historical claim or media relevance."
+    }
+  ],
+  "inconclusive": [
+    {
+      "id": "e86",
+      "status": null,
+      "error": "ECONNRESET from marxists.org; unchanged and not verified."
+    },
+    {
+      "id": "e88",
+      "status": 403,
+      "note": "IWM browser challenge; unchanged and not verified."
+    },
+    {
+      "id": "e90",
+      "status": 403,
+      "note": "IWM browser challenge; unchanged and not verified."
+    },
+    {
+      "id": "e92",
+      "status": null,
+      "error": "USHMM timeout; unchanged and not verified."
+    },
+    {
+      "id": "e94",
+      "status": 403,
+      "note": "Britannica browser challenge; unchanged and not verified."
+    },
+    {
+      "id": "e95",
+      "status": 202,
+      "note": "UN history endpoint returned empty response; unchanged and not verified."
+    }
+  ],
+  "otherReachable": [
+    {
+      "id": "e91",
+      "status": 200,
+      "title": "The Great Depression | Federal Reserve History"
+    },
+    {
+      "id": "e93",
+      "status": 200,
+      "title": "The San Francisco Conference | United Nations"
+    },
+    {
+      "id": "e96",
+      "status": 200,
+      "title": "Milestones in the History of U.S. Foreign Relations - Office of the Historian"
+    },
+    {
+      "id": "e97",
+      "status": 200,
+      "title": "Declaration of Independence: A Transcription | National Archives"
+    },
+    {
+      "id": "e98",
+      "status": 200,
+      "title": "The Avalon Project : The Versailles Treaty June 28, 1919"
+    },
+    {
+      "id": "e99",
+      "status": 200,
+      "title": "Universal Declaration of Human Rights | United Nations"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Nhật ký kiểm chứng bản demo — 06/12/2026 (Việt Nam)
 
+Đợt hoàn thiện media và tra cứu mới nhất được ghi trong `release-verification-20261206.md`. Các mục bên dưới là nhật ký của những phiên bản trước, bao gồm số trang, số bài kiểm thử và font tại thời điểm đó.
+
 ## Môi trường
 
 - Windows x64; Node.js v24.22.1; npm 11.19.1.
@@ -20,7 +22,7 @@
 - Editor sự kiện giữ nguyên ngày đầy đủ hoặc ngày chưa đủ độ chính xác.
 - Tất cả route, ES module import, CSS/font/ảnh và đường dẫn tương đối dưới thư mục con.
 - Không có host LMS, endpoint nộp bài hoặc thao tác ghi mạng ngoài dự kiến trong runtime.
-- Danh sách giáo viên render đủ 96 sự kiện seed.
+- Danh sách giáo viên render đủ 104 sự kiện seed.
 
 Các module JavaScript đã chạy `node --check` thành công.
 

@@ -62,9 +62,11 @@ export function initMotion(root = document) {
   let frame = 0;
   let scanFrame = 0;
   let navTimer = 0;
+  let transitionTimer = 0;
   let enterTimer = 0;
   let escapeTimer = 0;
   let navigating = false;
+  let navigationId = 0;
   let scrollDirty = true;
   let previousFrame = 0;
   let revealObserver;
@@ -121,9 +123,11 @@ export function initMotion(root = document) {
   }
 
   function clearNavigation() {
+    navigationId++;
     win.clearTimeout(navTimer);
+    win.clearTimeout(transitionTimer);
     win.clearTimeout(escapeTimer);
-    navTimer = escapeTimer = 0;
+    navTimer = transitionTimer = escapeTimer = 0;
     navigating = false;
     html.classList.remove('motion-leaving');
     viewTransition?.skipTransition?.();
@@ -314,18 +318,40 @@ export function initMotion(root = document) {
     if (!href) return;
     event.preventDefault();
     navigating = true;
-    const depart = () => html.classList.add('motion-leaving');
+    const requestId = ++navigationId;
+    let departureScheduled = false;
+    const isCurrent = () => requestId === navigationId && navigating && !destroyed && !suspended && !reduced;
+    const depart = () => { if (isCurrent()) html.classList.add('motion-leaving'); };
+    const scheduleDeparture = () => {
+      if (!isCurrent() || departureScheduled) return;
+      departureScheduled = true;
+      win.clearTimeout(transitionTimer);
+      transitionTimer = 0;
+      depart();
+      // A view-transition update may be delayed while the browser captures its
+      // old state. Only count the curtain's visible interval once it is ready.
+      navTimer = win.setTimeout(() => {
+        navTimer = 0;
+        if (!isCurrent()) return;
+        try { win.location.assign(href); }
+        catch { clearNavigation(); }
+      }, 220);
+    };
+    const fallback = () => {
+      if (!isCurrent()) return;
+      viewTransition?.skipTransition?.();
+      scheduleDeparture();
+    };
     if (typeof doc.startViewTransition === 'function') {
+      // The optional API must not trap a click if its callback/ready promise
+      // stalls. Late callbacks are guarded by the navigation request identity.
+      transitionTimer = win.setTimeout(fallback, 300);
       try {
         viewTransition = doc.startViewTransition(depart);
-        viewTransition.ready.catch(() => {});
+        viewTransition.ready.then(scheduleDeparture, fallback);
         viewTransition.finished.catch(() => {});
-      } catch { depart(); }
-    } else depart();
-    navTimer = win.setTimeout(() => {
-      try { win.location.assign(href); }
-      catch { clearNavigation(); }
-    }, 220);
+      } catch { fallback(); }
+    } else scheduleDeparture();
     // A denied or interrupted navigation must never leave a curtain over the UI.
     escapeTimer = win.setTimeout(clearNavigation, 1800);
   }

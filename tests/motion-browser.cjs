@@ -1,11 +1,11 @@
-/* Run against a separate local source server. Never controls a user browser. */
+/* Run against an isolated test server. Never controls a user browser. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.TIMELINE_BASE || 'http://127.0.0.1:4190/';
-const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../../v3-verification');
-const reportFile = path.resolve(__dirname, '../docs/motion-browser-report.json');
+const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.preview/motion-verification');
+const reportFile = path.join(out, 'motion-browser-report.json');
 const checks = [];
 const errors = [];
 const report = { base, checkedAt: new Date().toISOString(), checks, errors, video: null };
@@ -26,6 +26,7 @@ async function recordDemo(browser) {
   let video;
   try {
     context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference', timezoneId: 'Asia/Ho_Chi_Minh', recordVideo: { dir: out, size: { width: 1440, height: 900 } } });
+    await context.route('https://commons.wikimedia.org/w/api.php*', route => route.fulfill({json:{query:{search:[]}}}));
     page = await context.newPage();
     video = page.video();
   } catch (error) {
@@ -82,7 +83,7 @@ async function recordDemo(browser) {
     checks.push(...previous.checks.filter(check => check.pass && (recordOnly || !check.name.startsWith('Dynamic museum'))));
     report.previousCheckedAt = previous.checkedAt;
   }
-  const browser = await chromium.launch({ channel: 'chrome', headless: true, ignoreDefaultArgs: ['--disable-back-forward-cache'] });
+  const browser = await chromium.launch({ ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}), headless: true, ignoreDefaultArgs: ['--disable-back-forward-cache'] });
   if (recordOnly) {
     report.video = await recordDemo(browser);
     report.pass = checks.length > 0 && checks.every(check => check.pass);
@@ -92,6 +93,7 @@ async function recordDemo(browser) {
     return;
   }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference', timezoneId: 'Asia/Ho_Chi_Minh' });
+  await context.route('https://commons.wikimedia.org/w/api.php*', route => route.fulfill({json:{query:{search:[]}}}));
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -149,10 +151,16 @@ async function recordDemo(browser) {
       const observer = new MutationObserver(() => {
         if (!document.documentElement.classList.contains('motion-leaving')) return;
         observer.disconnect();
-        setTimeout(() => {
+        const capture = () => {
           const overlay = document.querySelector('.motion-transition-screen');
-          sessionStorage.setItem('motion-qa-transition', JSON.stringify({ leaving: document.documentElement.classList.contains('motion-leaving'), sourceUrl: location.href, visibility: getComputedStyle(overlay).visibility, opacity: Number(getComputedStyle(overlay).opacity), at: performance.now() }));
-        }, 80);
+          const state = { leaving: document.documentElement.classList.contains('motion-leaving'), sourceUrl: location.href, visibility: getComputedStyle(overlay).visibility, opacity: Number(getComputedStyle(overlay).opacity), at: performance.now() };
+          sessionStorage.setItem('motion-qa-transition', JSON.stringify(state));
+          // View Transition can temporarily suspend painting after its update
+          // callback. Observe a rendered curtain frame rather than sampling an
+          // arbitrary 80ms after the class mutation.
+          if (state.leaving && state.opacity === 0) requestAnimationFrame(capture);
+        };
+        requestAnimationFrame(capture);
       });
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     });
@@ -160,7 +168,7 @@ async function recordDemo(browser) {
     await page.waitForURL(/museum\.html/);
     await page.locator('#museum-stage').waitFor();
     const transition = await page.evaluate(() => JSON.parse(sessionStorage.getItem('motion-qa-transition')));
-    assert(transition?.leaving && transition.visibility === 'visible' && transition.opacity > 0);
+    assert(transition?.leaving && transition.visibility === 'visible' && transition.opacity > 0,JSON.stringify(transition));
     assert.match(transition.sourceUrl, /index\.html$/);
     checks.push({ name: 'Visible navigation curtain captured before source URL changes', ...transition, destination: page.url(), pass: true });
 

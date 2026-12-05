@@ -6,8 +6,10 @@ const base = process.env.TIMELINE_BASE || 'http://127.0.0.1:4189/';
 const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.preview/upgrade-verification');
 (async () => {
   await fs.mkdir(out, {recursive:true});
-  const browser = await chromium.launch({channel:'chrome',headless:true});
+  const browser = await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHANNEL ? {channel:process.env.PLAYWRIGHT_CHANNEL} : {})});
   const context = await browser.newContext({viewport:{width:1512,height:1050},timezoneId:'Asia/Ho_Chi_Minh',reducedMotion:'reduce',acceptDownloads:true});
+  // General workflow checks remain deterministic when the optional media provider is offline.
+  await context.route('https://commons.wikimedia.org/w/api.php*', route => route.fulfill({json:{query:{search:[]}}}));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -60,8 +62,9 @@ const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.previ
     await page.locator('.museum-exhibit').waitFor();
     assert.notEqual(new URL(page.url()).searchParams.get('event'),before);
     checks.push({label:'museum keyboard, graph, compare, 14s autoplay and URL reload',pass:true});
-    assert.doesNotMatch(await page.locator('.museum-visual-note').innerText(), /AI EDITORIAL/);
-    assert.match(await page.locator('.museum-footnote').innerText(), /Ảnh di sản đương đại/);
+    assert.match(await page.locator('[data-museum-media-label]').textContent(), /Đồ họa minh họa/);
+    assert.match(await page.locator('.museum-footnote').innerText(), /Ảnh và phim có nguồn/);
+    assert.doesNotMatch(await page.locator('[data-museum-credit]').innerText(), /Ngọ Môn/);
     await page.getByRole('button',{name:'Bản demo',exact:true}).click();
     await page.locator('[data-role="student"]').click();
     await page.locator('.study-dashboard-hero').waitFor();

@@ -1,3 +1,4 @@
+
 {
   "meta": {
     "schemaVersion": 1,
@@ -6,7 +7,7 @@
     "locale": "vi-VN",
     "isDemo": true,
     "disclaimer": "Nội dung biên soạn để minh họa tính năng. Cần đối chiếu sách giáo khoa và nguồn đáng tin cậy trước khi dùng chính thức. Tên tài khoản và kết quả học tập là hư cấu.",
-    "sourcePolicy": "Nguồn ở mỗi sự kiện là cổng tra cứu chung, không phải trích dẫn bài cụ thể. Hình minh họa không phải ảnh tư liệu gốc."
+    "sourcePolicy": "Sự kiện có liên kết tham khảo theo từng hồ sơ. Ảnh/đoạn phim được gắn nhãn nguồn và bản chất tư liệu; hình tái hiện không phải bằng chứng trực tiếp."
   },
   "users": [
     {
@@ -237,11 +238,11 @@
     },
     {
       "id": "p8",
-      "name": "Những chuyển động thế giới",
-      "startYear": 1789,
+      "name": "Lịch sử thế giới cận – hiện đại",
+      "startYear": 1776,
       "endYear": 1991,
       "color": "#85729b",
-      "description": "Cách mạng, chiến tranh và những biến đổi của thế giới hiện đại.",
+      "description": "Từ các cuộc cách mạng và phi thực dân hóa đến những biến đổi chính trị, khoa học và công nghệ cuối thế kỷ XX.",
       "grade": "11",
       "status": "active",
       "createdAt": "2026-12-06T00:00:00+07:00",
@@ -2545,13 +2546,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/heritage.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.carnavalet.paris.fr/en/collections/bastille-early-days-its-demolition",
+      "sourceLabel": "Musée Carnavalet — hồ sơ tranh về phá dỡ Bastille",
+      "sourceNote": "Hồ sơ tranh của Hubert Robert (1789) giải thích việc phá dỡ được ra lệnh sau cuộc tấn công ngày 14/07/1789. Đây là hồ sơ hiện vật và bối cảnh bảo tàng, không phải ảnh chụp hay biên bản trực tiếp của cuộc tấn công.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "The Storming of the Bastille 1789"
     },
     {
       "id": "e86",
@@ -2573,13 +2575,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/heritage.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/",
+      "sourceLabel": "Marxists Internet Archive — văn bản Tuyên ngôn",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "Communist Manifesto 1848 first edition"
     },
     {
       "id": "e87",
@@ -2600,13 +2603,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/archive.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.ndl.go.jp/modern/e/cha1/index.html",
+      "sourceLabel": "Thư viện Quốc hội Nhật Bản — lược sử nhà nước đầu thời Minh Trị",
+      "sourceNote": "Lược sử và danh mục tư liệu về bước đầu xây dựng nhà nước lập hiến, có bối cảnh Minh Trị Duy tân. Đây là tổng quan triển lãm lưu trữ, không phải một văn kiện duy nhất chứng minh toàn bộ cải cách.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "Meiji Emperor Japan 1868 historical"
     },
     {
       "id": "e88",
@@ -2627,13 +2631,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/heritage.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.iwm.org.uk/history/how-the-world-went-to-war-in-1914",
+      "sourceLabel": "Imperial War Museums — chiến tranh năm 1914",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "World War I troops 1914 archival"
     },
     {
       "id": "e89",
@@ -2654,13 +2659,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/heritage.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.loc.gov/exhibits/archives/intn.html",
+      "sourceLabel": "Library of Congress — triển lãm hồ sơ Liên Xô",
+      "sourceNote": "Bài giới thiệu triển lãm nêu việc Lenin và Bolshevik lên nắm quyền tháng 10/1917 và dẫn các hồ sơ lưu trữ. Cần phân biệt phần diễn giải của triển lãm với từng văn kiện gốc.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "October Revolution Petrograd 1917 Winter Palace"
     },
     {
       "id": "e90",
@@ -2681,13 +2687,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/archive.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.iwm.org.uk/history/how-the-first-world-war-ended",
+      "sourceLabel": "Imperial War Museums — kết thúc Chiến tranh thế giới thứ nhất",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "World War I armistice 1918 celebration"
     },
     {
       "id": "e91",
@@ -2708,13 +2715,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/heritage.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.federalreservehistory.org/essays/great-depression",
+      "sourceLabel": "Federal Reserve History — Đại khủng hoảng",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "Great Depression breadline 1930"
     },
     {
       "id": "e92",
@@ -2735,13 +2743,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/heritage.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-europe",
+      "sourceLabel": "United States Holocaust Memorial Museum — chiến tranh ở châu Âu",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "Invasion of Poland 1939 archival photograph"
     },
     {
       "id": "e93",
@@ -2762,13 +2771,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/archive.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.un.org/en/about-us/history-of-the-un/san-francisco-conference",
+      "sourceLabel": "Liên Hợp Quốc — Hội nghị San Francisco",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "United Nations Charter signing San Francisco 1945"
     },
     {
       "id": "e94",
@@ -2789,13 +2799,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/heritage.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.britannica.com/event/Chinese-Civil-War",
+      "sourceLabel": "Encyclopaedia Britannica — nội chiến Trung Quốc",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "Proclamation People Republic China 1949 Tiananmen"
     },
     {
       "id": "e95",
@@ -2816,13 +2827,14 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/heritage.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://www.un.org/dppa/decolonization/en/history",
+      "sourceLabel": "Liên Hợp Quốc — lịch sử phi thực dân hóa",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
-      "updatedAt": "2026-12-06T00:00:00+07:00"
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "African independence 1960 ceremony"
     },
     {
       "id": "e96",
@@ -2843,9 +2855,247 @@
         "Mốc tiêu biểu"
       ],
       "image": "./assets/archive.svg",
-      "source": "https://baotanglichsu.vn/vi",
-      "sourceLabel": "Bảo tàng Lịch sử Quốc gia — cổng tra cứu",
-      "sourceNote": "Tóm lược cho dữ liệu demo; liên kết là cổng tra cứu chung, không phải trích dẫn bài riêng.",
+      "source": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+      "sourceLabel": "U.S. Department of State, Office of the Historian — Liên Xô tan rã",
+      "sourceNote": "Mở trang tham khảo gắn trực tiếp với chủ đề; đối chiếu thêm tài liệu chương trình khi dùng học thuật.",
+      "status": "published",
+      "featured": false,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00",
+      "mediaQuery": "Dissolution Soviet Union 1991 Kremlin flag"
+    },
+    {
+      "id": "e97",
+      "date": "04/07/1776",
+      "year": 1776,
+      "name": "Tuyên ngôn Độc lập Hoa Kỳ được thông qua",
+      "location": "Philadelphia, Hoa Kỳ",
+      "people": [
+        "Đại hội Lục địa lần thứ hai"
+      ],
+      "description": "Ngày 4/7/1776, Đại hội Lục địa lần thứ hai thông qua Tuyên ngôn Độc lập, công bố các thuộc địa tuyên bố tách khỏi Anh.",
+      "significance": "Văn kiện nêu các nguyên tắc về quyền và chính quyền, trở thành một văn bản nền tảng của lịch sử Hoa Kỳ.",
+      "context": "Tuyên ngôn là một bước trong tiến trình độc lập; chiến tranh và việc công nhận quốc tế tiếp tục sau đó.",
+      "source": "https://www.archives.gov/founding-docs/declaration-transcript",
+      "sourceLabel": "National Archives Hoa Kỳ — bản phiên âm Tuyên ngôn",
+      "periodId": "p8",
+      "tags": [
+        "Lớp 11",
+        "Thế giới",
+        "Mốc tiêu biểu"
+      ],
+      "image": "./assets/archive.svg",
+      "mediaQuery": "Printed copy Declaration of Independence July 4 1776",
+      "mediaLabel": "Bản in lịch sử / tư liệu văn kiện",
+      "sourceNote": "Nguồn tham khảo cụ thể được liên kết trong hồ sơ. Hình ảnh có nguồn và ghi chú riêng; không mặc định là ảnh chụp trực tiếp sự kiện.",
+      "status": "published",
+      "featured": false,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "e98",
+      "date": "28/06/1919",
+      "year": 1919,
+      "name": "Hiệp ước Versailles được ký kết",
+      "location": "Versailles, Pháp",
+      "people": [
+        "Các nước Đồng minh",
+        "Đức"
+      ],
+      "description": "Hiệp ước hòa bình giữa Đức và các nước Đồng minh được ký tại Versailles sau Chiến tranh thế giới thứ nhất.",
+      "significance": "Hiệp ước góp phần định hình trật tự hậu chiến ở châu Âu; điều khoản và hệ quả của nó tiếp tục được tranh luận trong sử học.",
+      "context": "Hiệp ước có hiệu lực năm 1920. Không nên giản lược toàn bộ nguyên nhân Chiến tranh thế giới thứ hai vào một văn kiện duy nhất.",
+      "source": "https://avalon.law.yale.edu/imt/parti.asp",
+      "sourceLabel": "Yale Avalon Project — toàn văn Hiệp ước Versailles",
+      "periodId": "p8",
+      "tags": [
+        "Lớp 11",
+        "Thế giới",
+        "Mốc tiêu biểu"
+      ],
+      "image": "./assets/archive.svg",
+      "mediaQuery": "Signing Treaty of Versailles 1919 John Christen Johansen",
+      "mediaLabel": "Tranh ghi lại lễ ký kết",
+      "sourceNote": "Nguồn tham khảo cụ thể được liên kết trong hồ sơ. Hình ảnh có nguồn và ghi chú riêng; không mặc định là ảnh chụp trực tiếp sự kiện.",
+      "status": "published",
+      "featured": false,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "e99",
+      "date": "10/12/1948",
+      "year": 1948,
+      "name": "Tuyên ngôn Quốc tế Nhân quyền được thông qua",
+      "location": "Paris, Pháp",
+      "people": [
+        "Đại hội đồng Liên Hợp Quốc"
+      ],
+      "description": "Đại hội đồng Liên Hợp Quốc thông qua Tuyên ngôn Quốc tế Nhân quyền tại Paris ngày 10/12/1948.",
+      "significance": "Văn kiện nêu một chuẩn mực chung về quyền con người; bản thân tuyên ngôn không phải là một điều ước quốc tế.",
+      "context": "Đọc văn kiện gốc và phân biệt tuyên ngôn với các công ước có tính ràng buộc pháp lý.",
+      "source": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+      "sourceLabel": "Liên Hợp Quốc — Tuyên ngôn Quốc tế Nhân quyền",
+      "periodId": "p8",
+      "tags": [
+        "Lớp 11",
+        "Thế giới",
+        "Mốc tiêu biểu"
+      ],
+      "image": "./assets/archive.svg",
+      "mediaQuery": "Universal Declaration Human Rights United Nations 1948 Eleanor Roosevelt",
+      "mediaLabel": "Ảnh tư liệu / bối cảnh thông qua văn kiện",
+      "sourceNote": "Nguồn tham khảo cụ thể được liên kết trong hồ sơ. Hình ảnh có nguồn và ghi chú riêng; không mặc định là ảnh chụp trực tiếp sự kiện.",
+      "status": "published",
+      "featured": false,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "e100",
+      "date": "04/1955",
+      "year": 1955,
+      "name": "Hội nghị Á–Phi tại Bandung",
+      "location": "Bandung, Indonesia",
+      "people": [
+        "Các đoàn đại biểu Á–Phi"
+      ],
+      "description": "Hội nghị Á–Phi họp tại Bandung tháng 4/1955, trong bối cảnh phi thực dân hóa và các quốc gia mới độc lập tìm kiếm hợp tác.",
+      "significance": "Thông cáo cuối hội nghị nhấn mạnh hợp tác, chủ quyền và phản đối chủ nghĩa thực dân; đây là một dấu mốc của đoàn kết Á–Phi.",
+      "context": "Hội nghị Bandung không đồng nghĩa mọi nước tham dự có cùng quan điểm hay chính sách đối ngoại.",
+      "source": "https://www.cvce.eu/en/obj/final_communique_of_the_asian_african_conference_bandung_24_april_1955-en-676237bd-72f7-471f-949a-88b6ae513585.html",
+      "sourceLabel": "CVCE — Thông cáo cuối cùng Hội nghị Bandung (24/04/1955)",
+      "periodId": "p8",
+      "tags": [
+        "Lớp 11",
+        "Thế giới",
+        "Mốc tiêu biểu"
+      ],
+      "image": "./assets/archive.svg",
+      "mediaQuery": "Asian African Conference at Bandung April 1955",
+      "mediaLabel": "Ảnh tư liệu hội nghị, tháng 4/1955",
+      "sourceNote": "Trang CVCE giới thiệu và cung cấp bản Thông cáo cuối cùng ngày 24/04/1955, trích ấn phẩm Bộ Ngoại giao Indonesia năm 1955. Liên kết tới văn kiện; không tự suy ra quan hệ nhân quả ngoài nội dung hồ sơ.",
+      "status": "published",
+      "featured": false,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "e101",
+      "date": "13/08/1961",
+      "year": 1961,
+      "name": "Bức tường Berlin bắt đầu được dựng",
+      "location": "Berlin, Đức",
+      "people": [
+        "Cư dân Berlin",
+        "Chính quyền Đông Đức"
+      ],
+      "description": "Ngày 13/8/1961, chính quyền Đông Đức phong tỏa biên giới qua Berlin; hệ thống rào chắn sau đó được mở rộng thành Bức tường Berlin.",
+      "significance": "Bức tường trở thành biểu tượng cụ thể của sự chia cắt Đông–Tây trong Chiến tranh Lạnh.",
+      "context": "Ranh giới thay đổi qua nhiều giai đoạn; ảnh tư liệu cần được gắn đúng ngày và vị trí.",
+      "source": "https://www.stiftung-berliner-mauer.de/en/berlin-wall-memorial/visit/exhibitions/indoor-exhibition-1961-1989-berlin-wall",
+      "sourceLabel": "Berlin Wall Foundation — triển lãm 1961–1989",
+      "periodId": "p8",
+      "tags": [
+        "Lớp 11",
+        "Thế giới",
+        "Mốc tiêu biểu"
+      ],
+      "image": "./assets/archive.svg",
+      "mediaQuery": "Berlin Wall construction August 1961 Bundesarchiv Brandenburg Gate",
+      "mediaLabel": "Ảnh tư liệu Bức tường Berlin, 1961",
+      "sourceNote": "Trang giới thiệu triển lãm của Berlin Wall Foundation về việc dựng và sụp đổ Bức tường. Đây là tổng quan chủ đề, không phải văn kiện riêng xác minh ngày bắt đầu xây dựng.",
+      "status": "published",
+      "featured": false,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "e102",
+      "date": "20/07/1969",
+      "year": 1969,
+      "name": "Apollo 11 đưa con người lên Mặt Trăng",
+      "location": "Biển Tĩnh Lặng, Mặt Trăng",
+      "people": [
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "Michael Collins"
+      ],
+      "description": "Mô-đun Eagle của Apollo 11 hạ cánh xuống Mặt Trăng ngày 20/7/1969 theo giờ Hoa Kỳ; Neil Armstrong và Buzz Aldrin bước trên bề mặt Mặt Trăng.",
+      "significance": "Sứ mệnh đánh dấu lần đầu con người đặt chân lên Mặt Trăng và là một cột mốc của lịch sử khoa học, công nghệ và thám hiểm không gian.",
+      "context": "Ngày và giờ trong hồ sơ theo giờ Hoa Kỳ; các bản ghi UTC có thể ghi sang ngày 21/7.",
+      "source": "https://www.nasa.gov/mission/apollo-11/",
+      "sourceLabel": "NASA — hồ sơ nhiệm vụ Apollo 11",
+      "periodId": "p8",
+      "tags": [
+        "Lớp 11",
+        "Thế giới",
+        "Mốc tiêu biểu"
+      ],
+      "image": "./assets/archive.svg",
+      "mediaQuery": "Apollo 11 lunar module moon landing 1969 NASA",
+      "mediaLabel": "Phim ghi hình NASA, 1969",
+      "videoQuery": "Historic Apollo 11 Moon Landing Footage",
+      "sourceNote": "Hồ sơ nhiệm vụ chính thức của NASA nêu mục tiêu, phi hành đoàn, ngày phóng và hành trình Apollo 11; có liên kết tới tư liệu chuyên sâu. Ảnh/phim trong giao diện có chú thích và giấy phép riêng.",
+      "status": "published",
+      "featured": false,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "e103",
+      "date": "09/11/1989",
+      "year": 1989,
+      "name": "Các cửa khẩu Bức tường Berlin được mở",
+      "location": "Berlin, Đức",
+      "people": [
+        "Cư dân Đông và Tây Berlin"
+      ],
+      "description": "Tối 9/11/1989, sau thông báo về quy định đi lại mới, các cửa khẩu qua Berlin lần lượt được mở và người dân tràn qua hai phía.",
+      "significance": "Sự kiện trở thành biểu tượng cho làn sóng biến đổi chính trị ở châu Âu cuối thập niên 1980; tiến trình thống nhất nước Đức diễn ra sau đó.",
+      "context": "Mở cửa biên giới và thống nhất nước Đức là hai mốc liên quan nhưng không phải cùng một sự kiện.",
+      "source": "https://www.stiftung-berliner-mauer.de/en/berlin-wall-memorial/visit/exhibitions/indoor-exhibition-1961-1989-berlin-wall",
+      "sourceLabel": "Berlin Wall Foundation — triển lãm 1961–1989",
+      "periodId": "p8",
+      "tags": [
+        "Lớp 11",
+        "Thế giới",
+        "Mốc tiêu biểu"
+      ],
+      "image": "./assets/archive.svg",
+      "mediaQuery": "West and East Germans Brandenburg Gate 1989 Berlin Wall fall",
+      "mediaLabel": "Ảnh tư liệu tại Cổng Brandenburg, 1989",
+      "sourceNote": "Trang giới thiệu triển lãm của Berlin Wall Foundation về việc dựng và sụp đổ Bức tường. Đây là tổng quan chủ đề, không phải biên bản riêng xác minh thời điểm mở từng cửa khẩu.",
+      "status": "published",
+      "featured": false,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "e104",
+      "date": "03/1989",
+      "year": 1989,
+      "name": "Tim Berners-Lee đề xuất World Wide Web tại CERN",
+      "location": "CERN, Thụy Sĩ",
+      "people": [
+        "Tim Berners-Lee"
+      ],
+      "description": "Tháng 3/1989, Tim Berners-Lee gửi đề xuất về một hệ thống quản lý thông tin tại CERN; ý tưởng này phát triển thành World Wide Web.",
+      "significance": "Web giúp liên kết và truy cập tài liệu qua mạng, tạo nên một phần quan trọng của hạ tầng thông tin hiện đại.",
+      "context": "Internet và World Wide Web là hai khái niệm khác nhau; đề xuất năm 1989 không đồng nghĩa Web ra mắt công chúng ngay ngày đó.",
+      "source": "https://www.w3.org/History/1989/proposal.html",
+      "sourceLabel": "W3C — đề xuất World Wide Web gốc của Tim Berners-Lee",
+      "periodId": "p8",
+      "tags": [
+        "Lớp 11",
+        "Thế giới",
+        "Mốc tiêu biểu"
+      ],
+      "image": "./assets/archive.svg",
+      "mediaQuery": "First Web Server CERN Tim Berners Lee NeXT 1989",
+      "mediaLabel": "Ảnh tư liệu máy chủ Web đầu tiên",
+      "sourceNote": "Bản chuyển HTML của đề xuất Information Management: A Proposal do Tim Berners-Lee viết tại CERN tháng 03/1989; trang ghi việc bổ sung ngày tháng 05/1990. Đây là văn bản đề xuất được tác giả lưu lại.",
       "status": "published",
       "featured": false,
       "createdAt": "2026-12-06T00:00:00+07:00",
@@ -3037,24 +3287,32 @@
     },
     {
       "id": "tl8",
-      "title": "Những chuyển động thế giới",
+      "title": "Lịch sử thế giới cận – hiện đại",
       "periodId": "p8",
       "eventIds": [
+        "e97",
         "e85",
         "e86",
         "e87",
         "e88",
         "e89",
         "e90",
+        "e98",
         "e91",
         "e92",
         "e93",
+        "e99",
         "e94",
+        "e100",
         "e95",
+        "e101",
+        "e102",
+        "e103",
+        "e104",
         "e96"
       ],
       "status": "published",
-      "description": "Cách mạng, chiến tranh và những biến đổi của thế giới hiện đại.",
+      "description": "Từ các cuộc cách mạng và phi thực dân hóa đến những biến đổi chính trị, khoa học và công nghệ cuối thế kỷ XX.",
       "authorId": "teacher-1",
       "visibility": "public",
       "color": "#85729b",
@@ -5232,6 +5490,166 @@
       "explanation": "Đánh dấu sự thay đổi sâu sắc của trật tự thế giới cuối thế kỷ XX. Bối cảnh: Cuối năm 1991, Liên bang Xô viết tan rã và chấm dứt tồn tại. Các phương án khác thuộc những tiến trình khác.",
       "difficulty": "medium",
       "skill": "Hiểu ý nghĩa sự kiện",
+      "status": "published",
+      "points": 1,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "q97",
+      "eventId": "e97",
+      "periodId": "p8",
+      "prompt": "Ngày nào Đại hội Lục địa lần thứ hai thông qua Tuyên ngôn Độc lập?",
+      "options": [
+        "04/07/1776",
+        "28/06/1919",
+        "10/12/1948",
+        "04/1955"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tuyên ngôn được thông qua ngày 4/7/1776; đó là một bước trong tiến trình độc lập.",
+      "difficulty": "easy",
+      "skill": "Nhận biết lịch sử thế giới",
+      "status": "published",
+      "points": 1,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "q98",
+      "eventId": "e98",
+      "periodId": "p8",
+      "prompt": "Hiệp ước Versailles được ký sau cuộc chiến nào?",
+      "options": [
+        "Chiến tranh thế giới thứ nhất",
+        "Chiến tranh thế giới thứ hai",
+        "Chiến tranh Lạnh",
+        "Chiến tranh Triều Tiên"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hiệp ước được ký năm 1919 sau Chiến tranh thế giới thứ nhất.",
+      "difficulty": "easy",
+      "skill": "Nhận biết lịch sử thế giới",
+      "status": "published",
+      "points": 1,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "q99",
+      "eventId": "e99",
+      "periodId": "p8",
+      "prompt": "Tuyên ngôn Quốc tế Nhân quyền được thông qua bởi cơ quan nào?",
+      "options": [
+        "Đại hội đồng Liên Hợp Quốc",
+        "CERN",
+        "Đại hội Lục địa",
+        "Hội nghị Bandung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đại hội đồng Liên Hợp Quốc thông qua tuyên ngôn ngày 10/12/1948.",
+      "difficulty": "easy",
+      "skill": "Nhận biết lịch sử thế giới",
+      "status": "published",
+      "points": 1,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "q100",
+      "eventId": "e100",
+      "periodId": "p8",
+      "prompt": "Hội nghị Bandung gắn với hợp tác giữa khu vực nào?",
+      "options": [
+        "Châu Á và châu Phi",
+        "Châu Âu và Nam Mỹ",
+        "Bắc Mỹ và châu Âu",
+        "Châu Đại Dương và Nam Cực"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hội nghị Á–Phi tại Bandung là dấu mốc về hợp tác và phi thực dân hóa.",
+      "difficulty": "easy",
+      "skill": "Nhận biết lịch sử thế giới",
+      "status": "published",
+      "points": 1,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "q101",
+      "eventId": "e101",
+      "periodId": "p8",
+      "prompt": "Bức tường Berlin là biểu tượng của sự chia cắt nào?",
+      "options": [
+        "Đông–Tây trong Chiến tranh Lạnh",
+        "Bắc–Nam Việt Nam",
+        "Địa Trung Hải cổ đại",
+        "Các thuộc địa châu Phi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bức tường trở thành biểu tượng chia cắt Đông–Tây trong Chiến tranh Lạnh.",
+      "difficulty": "easy",
+      "skill": "Nhận biết lịch sử thế giới",
+      "status": "published",
+      "points": 1,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "q102",
+      "eventId": "e102",
+      "periodId": "p8",
+      "prompt": "Sứ mệnh Apollo 11 đưa con người đến đâu?",
+      "options": [
+        "Mặt Trăng",
+        "Sao Hỏa",
+        "Trạm vũ trụ Mir",
+        "Quỹ đạo Sao Kim"
+      ],
+      "correctIndex": 0,
+      "explanation": "Apollo 11 đưa Neil Armstrong và Buzz Aldrin đi bộ trên Mặt Trăng.",
+      "difficulty": "easy",
+      "skill": "Nhận biết lịch sử thế giới",
+      "status": "published",
+      "points": 1,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "q103",
+      "eventId": "e103",
+      "periodId": "p8",
+      "prompt": "Điều gì xảy ra tại các cửa khẩu Berlin ngày 9/11/1989?",
+      "options": [
+        "Các cửa khẩu được mở",
+        "Apollo 11 hạ cánh",
+        "Tuyên ngôn Nhân quyền được thông qua",
+        "Hiệp ước Versailles được ký"
+      ],
+      "correctIndex": 0,
+      "explanation": "Các cửa khẩu qua Berlin lần lượt mở tối 9/11/1989.",
+      "difficulty": "easy",
+      "skill": "Nhận biết lịch sử thế giới",
+      "status": "published",
+      "points": 1,
+      "createdAt": "2026-12-06T00:00:00+07:00",
+      "updatedAt": "2026-12-06T00:00:00+07:00"
+    },
+    {
+      "id": "q104",
+      "eventId": "e104",
+      "periodId": "p8",
+      "prompt": "World Wide Web bắt đầu từ đề xuất tại tổ chức nào?",
+      "options": [
+        "CERN",
+        "Liên Hợp Quốc",
+        "National Archives",
+        "Đại hội đồng Liên Hợp Quốc"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tim Berners-Lee đề xuất hệ thống quản lý thông tin tại CERN vào tháng 3/1989.",
+      "difficulty": "easy",
+      "skill": "Nhận biết lịch sử thế giới",
       "status": "published",
       "points": 1,
       "createdAt": "2026-12-06T00:00:00+07:00",
