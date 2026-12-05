@@ -43,7 +43,7 @@
 
 .manage-panel h2 {
   margin: 5px 0 10px;
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-size: 24px;
   font-weight: 500;
 }
@@ -90,7 +90,7 @@
   font-size: 34px;
   line-height: 1.1;
   font-weight: 500;
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
 }
 
 .manage-stats .stat-card > small {
@@ -362,7 +362,7 @@
 
 .manage-year {
   color: #923b39;
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-variant-numeric: tabular-nums;
   font-size: 17px;
   white-space: nowrap;
@@ -516,7 +516,7 @@
 .manage-timeline-card h2 {
   font-size: 24px;
   line-height: 1.4;
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-weight: 500;
   margin: 20px 0 12px;
 }
@@ -553,7 +553,7 @@
 
 .manage-mini-timeline strong {
   color: #923b39;
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-size: 18px;
   font-weight: 500;
 }
@@ -728,7 +728,7 @@
   align-self: start;
   padding-top: 6px;
   color: #c2af95;
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-size: 20px;
 }
 
@@ -826,7 +826,7 @@
 
 .manage-question-number {
   color: #baa283;
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-size: 23px;
 }
 
@@ -868,7 +868,7 @@
 }
 
 .manage-grading-intro h3 {
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-size: 22px;
   line-height: 1.5;
   margin: 16px 0 8px;
@@ -954,7 +954,7 @@
 }
 
 .manage-donut-total {
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-size: 33px;
   fill: #302c26;
 }
@@ -1025,7 +1025,7 @@
 
 .manage-user-summary strong {
   display: block;
-  font-family: var(--font-heading, Georgia, serif);
+  font-family: var(--font-heading, TimelineSerif, Georgia, serif);
   font-size: 30px;
   line-height: 1;
   font-weight: 500;

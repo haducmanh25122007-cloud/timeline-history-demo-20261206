@@ -74,7 +74,7 @@
 }
 
 .study-dashboard-hero h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: TimelineSerif, Georgia, 'Times New Roman', serif;
   font-size: clamp(31px, 3vw, 45px);
   font-weight: 500;
   line-height: 1.14;
@@ -125,7 +125,7 @@
 
 .study-hero-stamp strong {
   font-size: 13px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
 }
 
 .study-btn-cream {
@@ -227,7 +227,7 @@
   background: #f4eee1;
   color: #9a6b49;
   font-size: 23px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
 }
 
 .study-period-info {
@@ -359,7 +359,7 @@
 .study-quiz-promo h3 {
   position: relative;
   font-size: 28px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-weight: 500;
   line-height: 1.2;
   margin: 18px 0 12px;
@@ -379,7 +379,7 @@
 
 .study-quiz-orbit {
   position: absolute;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   top: 18px;
   right: 18px;
   font-size: 140px;
@@ -489,7 +489,7 @@
 }
 
 .study-timeline-summary h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: TimelineSerif, Georgia, 'Times New Roman', serif;
   font-size: 29px;
   font-weight: 500;
   margin: 10px 0;
@@ -518,7 +518,7 @@
 }
 
 .study-summary-seal strong {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 23px;
   line-height: 1;
   color: #695a3e;
@@ -693,7 +693,7 @@
   transform: translateX(-50%);
   font-size: 16px;
   color: #8d5038;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-weight: bold;
 }
 
@@ -835,7 +835,7 @@
 
 .study-list-year {
   color: #9b5140;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 24px;
   flex: 0 0 67px;
 }
@@ -937,7 +937,7 @@
   position: absolute;
   bottom: 14px;
   right: 17px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 30px;
   color: #6c4e31;
   text-shadow: 0 1px #fff8e7;
@@ -1005,12 +1005,12 @@
   color: #874d32;
   border: 1px solid #d7c3a1;
   padding: 9px 15px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 19px;
 }
 
 .study-event-detail > h2 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 31px;
   line-height: 1.35;
   font-weight: 500;
@@ -1226,7 +1226,7 @@
   margin-bottom: 10px;
   color: #a67f4b;
   font-size: 14px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
 }
 
 .study-graph-node strong {
@@ -1304,13 +1304,13 @@
   display: block;
   font-size: 41px;
   color: #aa7950;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   margin: 20px 0 13px;
   line-height: 1;
 }
 
 .study-cause-inspector h2 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 24px;
   line-height: 1.4;
   font-weight: 500;
@@ -1403,7 +1403,7 @@
 }
 
 .study-cause-reading h2 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-weight: 500;
   margin: 10px 0 27px;
 }
@@ -1415,7 +1415,7 @@
 .study-cause-reading .grid-3 > div > span {
   color: #b79664;
   font-size: 20px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
 }
 
 .study-cause-reading h3 {
@@ -1458,7 +1458,7 @@
 
 .study-quiz-setup-form > h2 {
   font-size: 29px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-weight: 500;
   line-height: 1.35;
   max-width: 450px;
@@ -1522,7 +1522,7 @@
   border: 1px solid #d6d6bb;
   display: grid;
   place-items: center;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 133px;
   color: #8b986d;
   transform: rotate(-10deg);
@@ -1537,7 +1537,7 @@
   border: 1px solid #d9cfb6;
   padding: 13px 17px;
   border-radius: 5px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   color: #b18a4c;
   font-size: 24px;
   transform: rotate(11deg);
@@ -1555,7 +1555,7 @@
   position: relative;
   text-align: center;
   font-size: 31px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   line-height: 1.35;
   margin: 58px 0 17px;
 }
@@ -1588,7 +1588,7 @@
 }
 
 .study-quiz-benefits article > span {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 22px;
   color: #bd9c66;
 }
@@ -1659,7 +1659,7 @@
 }
 
 .study-question-body h2 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-weight: 500;
   font-size: 27px;
   line-height: 1.5;
@@ -1889,7 +1889,7 @@
 }
 
 .study-result-hero h2 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-weight: 500;
   font-size: 31px;
   color: #586246;
@@ -1918,7 +1918,7 @@
   display: block;
   color: #9d6742;
   font-size: 36px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-weight: 500;
 }
 
@@ -2093,7 +2093,7 @@
 }
 
 .study-assignment-detail > h2 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 29px;
   line-height: 1.4;
   font-weight: 500;
@@ -2211,7 +2211,7 @@
 .study-grade-card > strong {
   color: #87975c;
   font-size: 38px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   white-space: nowrap;
 }
 
@@ -2239,7 +2239,7 @@
 }
 
 .study-gallery-banner h2 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 33px;
   font-weight: 500;
   line-height: 1.3;
@@ -2330,7 +2330,7 @@
   position: absolute;
   left: 17px;
   bottom: 14px;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   color: #7d5d36;
   font-size: 31px;
   text-shadow: 0 1px 0 #fff9de;
@@ -2406,7 +2406,7 @@
 }
 
 .study-notebook-banner h2 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 27px;
   line-height: 1.4;
   font-weight: 500;
@@ -2423,7 +2423,7 @@
 
 .study-notebook-banner strong {
   display: block;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 42px;
   font-weight: 500;
   color: #969963;
@@ -2471,7 +2471,7 @@
 .study-bookmark-card-head > span {
   font-size: 27px;
   color: #b08b54;
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
 }
 
 .study-bookmark-card-head .btn {
@@ -2541,7 +2541,7 @@
 }
 
 .study-note-card h3 {
-  font-family: Georgia, serif;
+  font-family: TimelineSerif, Georgia, serif;
   font-size: 22px;
   color: #847244;
   font-weight: 500;

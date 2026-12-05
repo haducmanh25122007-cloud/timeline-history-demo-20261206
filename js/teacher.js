@@ -1,3 +1,5 @@
+import { parseHistoricalDate } from './history.js';
+
 const eventFilters = { search: '', periodId: '', status: '' };
 const assignmentFilters = { search: '', status: '', tab: 'assignments' };
 const timelineFilters = { search: '', periodId: '' };
@@ -12,6 +14,23 @@ function heading(ui, eyebrow, title, description, actions = '') {
 
 function field(label, control, full = false) {
   return `<label class="form-field${full ? ' form-field-wide' : ''}"><span>${label}</span>${control}</label>`;
+}
+
+function localDate(daysAhead = 0) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + daysAhead * 86400000));
+}
+
+export function validateEventDate(value, year) {
+  const text = String(value ?? '').trim();
+  if (!text) return '';
+  const parsed = parseHistoricalDate(text);
+  if (!parsed.valid || /[Tt]/.test(text)) {
+    throw new Error('Mốc lịch chưa hợp lệ. Nhập DD/MM/YYYY, MM/YYYY hoặc YYYY; chỉ nhập ngày thực sự biết.');
+  }
+  if (parsed.year !== Number(year)) {
+    throw new Error('Năm trong mốc lịch phải trùng với năm diễn ra sự kiện.');
+  }
+  return text;
 }
 
 function selected(a, b) {
@@ -149,7 +168,7 @@ function openEvent(ctx, event, periods, refresh) {
     ${field('Tên sự kiện *', input(ui, 'name', value.name, 'required minlength="5" maxlength="180" placeholder="Ví dụ: Cách mạng tháng Tám"'), true)}
     ${field('Giai đoạn *', `<select name="periodId" required>${periodOptions(ui, periods, value.periodId)}</select>`)}
     ${field('Năm diễn ra *', input(ui, 'year', value.year, 'type="number" required min="-3000" max="2100" placeholder="1945"'))}
-    ${field('Ngày chính xác (nếu có)', input(ui, 'date', value.date, 'type="date"'))}
+    ${field('Mốc lịch (nếu biết ngày/tháng)', `${input(ui, 'date', value.date, 'type="text" maxlength="20" placeholder="19/08/1945, 08/1945 hoặc 1945" autocomplete="off" spellcheck="false"')}<small class="manage-form-note">Dùng DD/MM/YYYY, MM/YYYY hoặc YYYY. Có thể để trống; không tự thêm ngày/tháng chưa biết.</small>`)}
     ${field('Địa điểm', input(ui, 'location', value.location, 'maxlength="160" placeholder="Hà Nội, Việt Nam"'))}
     ${field('Mô tả sự kiện *', textarea(ui, 'description', value.description, 'required minlength="30" maxlength="5000" placeholder="Sự kiện đã diễn ra như thế nào?"'), true)}
     ${field('Bối cảnh lịch sử', textarea(ui, 'context', value.context, 'maxlength="3000" placeholder="Những điều kiện dẫn đến sự kiện…"'), true)}
@@ -164,8 +183,7 @@ function openEvent(ctx, event, periods, refresh) {
     const period = periods.find((item) => item.id === data.get('periodId'));
     if (!period) throw new Error('Giai đoạn không còn tồn tại. Hãy tải lại trang.');
     if (year < Number(period.startYear) || year > Number(period.endYear)) throw new Error(`Năm phải nằm trong giai đoạn ${period.startYear}–${period.endYear}.`);
-    const exactDate = String(data.get('date') || '');
-    if (exactDate && Number(exactDate.slice(0, 4)) !== year) throw new Error('Năm và ngày chính xác cần thuộc cùng một năm.');
+    const exactDate = validateEventDate(data.get('date'), year);
     const split = (name) => String(data.get(name) || '').split(',').map((item) => item.trim()).filter(Boolean).slice(0, 12);
     const record = {
       name: String(data.get('name')).trim(),
@@ -331,7 +349,7 @@ function linkForm(ctx, link, events, links, refresh) {
   const item = link || { fromEventId: events[0].id, toEventId: events[1].id, label: 'tạo điều kiện cho' };
   openForm(ctx, link ? 'Biên tập quan hệ nhân quả' : 'Kết nối hai sự kiện', `<div class="manage-info-strip small">${ui.icon('network')} Quan hệ nhân quả là cách diễn giải có căn cứ. Hãy nêu rõ bối cảnh và tránh suy luận chỉ từ thứ tự thời gian.</div><div class="form-grid">
     ${field('Sự kiện nguyên nhân *', `<select name="fromEventId" required>${eventOptions(ui, events, item.fromEventId)}</select>`, true)}
-    ${field('Loại quan hệ *', `<select name="label">${['tạo điều kiện cho', 'dẫn đến', 'thúc đẩy', 'là tiền đề của', 'tác động đến', 'góp phần hình thành'].map((label) => `<option${selected(label, item.label)}>${label}</option>`).join('')}</select>`, true)}
+    ${field('Loại quan hệ *', `<select name="label">${[...new Set([item.label, 'tạo điều kiện cho', 'dẫn đến', 'thúc đẩy', 'là tiền đề của', 'tác động đến', 'góp phần hình thành'].filter(Boolean))].map((label) => `<option${selected(label, item.label)}>${ui.escape(label)}</option>`).join('')}</select>`, true)}
     ${field('Sự kiện hệ quả *', `<select name="toEventId" required>${eventOptions(ui, events, item.toEventId)}</select>`, true)}
     ${field('Giải thích mối liên hệ *', textarea(ui, 'description', item.description, 'required minlength="20" maxlength="2000" placeholder="Vì sao sự kiện A góp phần dẫn tới sự kiện B?"'), true)}
   </div>${formActions(link ? 'Lưu liên kết' : 'Tạo liên kết')}`, async (data) => {
@@ -376,7 +394,7 @@ async function causalityBuild(ctx) {
 
 function assignmentForm(ctx, assignment, classes, refresh) {
   const { api, ui } = ctx;
-  const item = assignment || { status: 'published', points: 10, className: classes[0] || '11A1', dueDate: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10) };
+  const item = assignment || { status: 'published', points: 10, className: classes[0] || '11A1', dueDate: localDate(7) };
   openForm(ctx, assignment ? 'Biên tập bài tập' : 'Giao một nhiệm vụ học tập', `<div class="form-grid">
     ${field('Tên bài tập *', input(ui, 'title', item.title, 'required minlength="5" maxlength="180" placeholder="Phân tích một bước ngoặt lịch sử"'), true)}
     ${field('Đề bài & yêu cầu *', textarea(ui, 'description', item.description, 'required minlength="30" maxlength="6000" rows="6" placeholder="Nêu câu hỏi, yêu cầu lập luận và nguồn tham khảo…"'), true)}
@@ -390,7 +408,7 @@ function assignmentForm(ctx, assignment, classes, refresh) {
     const className = String(data.get('className')).trim();
     if (title.length < 5 || description.length < 30 || !className) throw new Error('Hãy nhập đầy đủ tên, lớp và đề bài có nội dung.');
     const dueDate = String(data.get('dueDate'));
-    if (!assignment && dueDate < new Date().toISOString().slice(0, 10)) throw new Error('Hạn nộp của bài mới không thể ở trong quá khứ.');
+    if (!assignment && dueDate < localDate()) throw new Error('Hạn nộp của bài mới không thể ở trong quá khứ.');
     const payload = { title, description, className, dueDate, points: 10, status: String(data.get('status')), teacherId: api.currentUser()?.id || 'teacher-1' };
     if (assignment) await api.update('assignments', assignment.id, payload);
     else await api.create('assignments', payload);
