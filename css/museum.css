@@ -156,3 +156,71 @@
   .museum-exhibit-seal>span{font-size:4px}
   .museum-exhibit-seal>svg{width:20px;height:20px}
 }
+
+/* A photograph-first room: controls stay in document flow and the image has no overlay frame. */
+.museum-console{position:relative;top:auto;z-index:2;background:#0c1012;box-shadow:none}
+.museum-exhibit-controls{position:relative;top:auto;z-index:auto;background:#0c1012;box-shadow:none}
+.museum-exhibit{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;min-height:0;background:transparent}
+.museum-visual{display:flex;flex-direction:column;gap:0;min-height:0;margin:0;overflow:visible;background:transparent;box-shadow:none;isolation:auto}
+.museum-visual::before,.museum-visual::after{display:none;content:none}
+.museum-visual-media{position:relative;isolation:isolate;width:100%;min-height:0;aspect-ratio:1.34/1;overflow:hidden;background:#11191c}
+.museum-visual-media>img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.98) contrast(1.04);transform:scale(1.025);transform-origin:center;animation:museum-documentary-drift 28s ease-in-out infinite alternate;transition:filter .7s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.museum-visual-media:hover>img{filter:saturate(1.04) contrast(1.04);transform:scale(1.075)}
+.museum-visual-media>video{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;background:#050708}
+.museum-visual-media>video[hidden]{display:none}
+@keyframes museum-documentary-drift{from{transform:scale(1.025) translate3d(0,0,0)}to{transform:scale(1.085) translate3d(-.6%,-.4%,0)}}
+.museum-media-caption{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:17px 0 0;border-top:1px solid var(--museum-line);color:#bac5bd}
+.museum-media-caption>div:first-child{min-width:0}
+.museum-media-label{display:block;color:var(--museum-gold);font-size:10px;line-height:1.7;letter-spacing:.12em;text-transform:uppercase}
+.museum-media-caption p{margin:5px 0 0;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.museum-media-caption a{display:inline-block;margin-top:4px;color:#ddc897;font-size:10px;line-height:1.6;text-decoration:underline;text-underline-offset:3px}
+.museum-media-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex-shrink:0}
+.museum-media-actions .museum-button{min-height:38px;padding:7px 10px;font-size:10px}
+.museum-media-actions [hidden]{display:none!important}
+.museum-visual-grid,.museum-visual-atmosphere,.museum-exhibit-seal,.museum-room-id,.museum-visual-year,.museum-visual-bottom{display:none!important}
+.museum-history-assistant{margin:30px var(--museum-gutter) 0;border:1px solid var(--museum-line);background:linear-gradient(125deg,#e6c79308,transparent 65%),#0e1518}
+.museum-history-assistant>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;padding:15px 20px;color:var(--museum-gold);cursor:pointer;list-style:none}
+.museum-history-assistant>summary::-webkit-details-marker{display:none}
+.museum-history-assistant>summary strong,.museum-history-assistant>summary small{display:block}
+.museum-history-assistant>summary strong{font:400 20px/1.35 var(--font-display,'ArchiveDisplay'),Georgia,serif;color:#f1e5ce}
+.museum-history-assistant>summary small{margin-top:3px;color:#91a69a;font:10px/1.6 var(--font-body,'ArchiveSans'),sans-serif}
+.museum-history-assistant-body{padding:0 20px 20px}
+.museum-history-assistant-body>p{max-width:850px;color:#95aaa0;font-size:11px;line-height:1.8}
+.museum-history-assistant-body form{display:flex;gap:9px;max-width:960px;margin:15px 0}
+.museum-history-assistant-body input{flex:1;min-width:0;min-height:46px;padding:10px 13px;border:1px solid #a6c6bd35;border-radius:2px;background:#0b1113;color:var(--museum-ink);font:inherit;font-size:12px}
+.museum-history-assistant-body input:focus-visible{outline:2px solid var(--museum-gold);outline-offset:2px}
+.museum-history-answer:empty{display:none}
+.museum-history-answer>p{color:#a9b9af;font-size:11px;line-height:1.8}
+.museum-history-answer ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;list-style:none}
+.museum-history-answer li{min-width:0;padding:16px;border:1px solid #a6c6bd27;background:#0b1113}
+.museum-history-answer li>strong{color:#f1dfbc;font-size:13px;line-height:1.7}
+.museum-history-answer li p{margin:8px 0;color:#aebbb2;font-size:11px;line-height:1.8}
+.museum-history-answer li p span{color:#dec893}
+.museum-history-answer li a,.museum-history-answer li>span{font-size:10px;color:#dfc892;overflow-wrap:anywhere}
+.museum-history-assistant[open] .museum-history-assistant-body{animation:museum-assistant-in .3s ease both}
+@keyframes museum-assistant-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.museum-visual:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;background:#050708;overflow:auto}
+.museum-visual:fullscreen .museum-visual-media{width:100%;flex:1;min-height:0;aspect-ratio:auto;background:#050708}
+.museum-visual:fullscreen .museum-visual-media>img{object-fit:contain;animation:none;transform:none}
+.museum-visual:fullscreen .museum-media-caption{width:100%;flex-shrink:0;padding:12px 24px;border:0}
+@media(max-width:1020px){
+  .museum-exhibit{grid-template-columns:1fr}
+  .museum-visual-media{aspect-ratio:1.65/1;min-height:420px}
+  .museum-story{padding:40px var(--museum-gutter)}
+}
+@media(max-width:680px){
+  .museum-console{position:relative;top:auto;backdrop-filter:none}
+  .museum-exhibit-controls{position:relative;top:auto}
+  .museum-visual-media{min-height:310px;aspect-ratio:1.18/1}
+  .museum-media-caption{flex-direction:column;gap:10px;padding:12px 24px 0}
+  .museum-media-actions{justify-content:flex-start}
+  .museum-history-assistant{margin-inline:24px}
+  .museum-history-assistant>summary{padding-inline:14px}
+  .museum-history-assistant-body{padding-inline:14px}
+  .museum-history-assistant-body form{flex-direction:column}
+  .museum-history-answer ol{grid-template-columns:1fr}
+  .museum-visual:fullscreen .museum-media-caption{height:auto;min-height:76px;padding:10px 14px}
+}
+.motion-reduced .museum-visual-media>img,.reduce-motion .museum-visual-media>img{animation:none!important;transform:none!important;transition:none!important}
+.motion-reduced .museum-history-assistant[open] .museum-history-assistant-body,.reduce-motion .museum-history-assistant[open] .museum-history-assistant-body{animation:none!important}
+@media(prefers-reduced-motion:reduce){.museum-visual-media>img{animation:none!important;transform:none!important;transition:none!important}.museum-history-assistant[open] .museum-history-assistant-body{animation:none!important}}
