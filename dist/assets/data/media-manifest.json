@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "checkedAt": "2026-12-06",
   "policy": "Tư liệu tuyển chọn có nguồn/giấy phép; ảnh cùng chủ đề và ảnh chụp di sản đương đại được ghi rõ, không coi là ảnh trực tiếp của mọi sự kiện.",
   "items": [
@@ -70,8 +70,7 @@
       "dateRecorded": "circa 1947 Sources 1 : \"10. Decolonization\" in (in English) (2021) Modern World History , Minnesota : Minnesota Libraries Publishing Project, p. 460 OCLC : 1231463922 . Sources 2 : Access books via Internet Archive",
       "eventIds": [
         "e23",
-        "e37",
-        "e42"
+        "e37"
       ],
       "periodIds": [
         "p3"
@@ -527,6 +526,304 @@
       "width": 1120,
       "height": 369,
       "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "myson",
+      "url": "./assets/history-media/myson.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/My_Son_Sanctuary_Vietnam_06.jpg/1280px-My_Son_Sanctuary_Vietnam_06.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 208120,
+      "eventIds": [
+        "e132"
+      ],
+      "lessonIds": [
+        "g10-15",
+        "g10-22"
+      ],
+      "title": "My Son Sanctuary Vietnam 06.jpg",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Đền tháp Mỹ Sơn trong ảnh Philip Nalangan chụp ngày 23/4/2009. Ảnh di tích Chăm-pa còn lại, không phải hình ảnh đời sống hoặc lúc xây dựng đền tháp thời cổ – trung đại.",
+      "author": "Philip Nalangan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:My_Son_Sanctuary_Vietnam_06.jpg",
+      "dateRecorded": "2009-04-23",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "hoian",
+      "url": "./assets/history-media/hoian.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/H%E1%BB%99i_An%2C_Ancient_Town%2C_2020-01_CN-10.jpg/1280px-H%E1%BB%99i_An%2C_Ancient_Town%2C_2020-01_CN-10.jpg",
+      "width": 1280,
+      "height": 838,
+      "bytes": 310566,
+      "eventIds": [
+        "e84"
+      ],
+      "lessonIds": [
+        "g10-04"
+      ],
+      "title": "Hội An, Ancient Town, 2020-01 CN-10.jpg",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Đường Trần Phú trong khu phố cổ Hội An, ảnh Steffen Schmitz chụp ngày 22/1/2020. Ảnh nhận diện di sản; không chụp buổi ghi danh UNESCO năm 1999.",
+      "author": "Steffen Schmitz ( more photos )",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-10.jpg",
+      "dateRecorded": "2020-01-22",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "parthenon",
+      "url": "./assets/history-media/parthenon.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Parthenon_from_south.jpg/1280px-Parthenon_from_south.jpg",
+      "width": 682,
+      "height": 1024,
+      "bytes": 68936,
+      "eventIds": [
+        "e108"
+      ],
+      "lessonIds": [
+        "g10-08"
+      ],
+      "title": "Parthenon from south.jpg",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Đền Parthenon nhìn từ phía nam, Athens, ảnh Thermos chụp năm 2005 theo hồ sơ nguồn. Ảnh di tích đương đại, không phải ảnh thế kỷ V TCN.",
+      "author": "Thermos",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Parthenon_from_south.jpg",
+      "dateRecorded": "5 December 2005 (according to Exif data)",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "gutenberg",
+      "url": "./assets/history-media/gutenberg.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/1280px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg",
+      "width": 1280,
+      "height": 800,
+      "bytes": 177498,
+      "eventIds": [
+        "e111"
+      ],
+      "lessonIds": [
+        "g10-09"
+      ],
+      "title": "Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg",
+      "type": "image",
+      "kind": "Ảnh hiện vật đương đại",
+      "caption": "Kinh thánh Gutenberg bản Lenox trưng bày tại Thư viện Công cộng New York, ảnh NYC Wanderer (Kevin Eng), ngày 28/5/2009. Ảnh sách hiện vật, không phải ảnh xưởng in thế kỷ XV.",
+      "author": "NYC Wanderer (Kevin Eng)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg",
+      "dateRecorded": "2009-05-28 16:18:51",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "wright",
+      "url": "./assets/history-media/wright.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/1280px-First_flight2.jpg",
+      "width": 1280,
+      "height": 830,
+      "bytes": 83788,
+      "eventIds": [
+        "e116"
+      ],
+      "lessonIds": [
+        "g10-11"
+      ],
+      "title": "First flight2.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "Chuyến bay đầu tiên của Wright Flyer ngày 17/12/1903 tại Kill Devil Hills, Bắc Carolina. Orville Wright điều khiển máy bay; Wilbur đứng bên cạnh. Ảnh John T. Daniels.",
+      "author": "John T. Daniels",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+      "dateRecorded": "1903-12-17",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "uncharter",
+      "url": "./assets/history-media/uncharter.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Frank_Forde_signing_the_UN_Charter.jpg/1280px-Frank_Forde_signing_the_UN_Charter.jpg",
+      "width": 776,
+      "height": 1024,
+      "bytes": 25166,
+      "eventIds": [
+        "e93"
+      ],
+      "lessonIds": [
+        "g12-01"
+      ],
+      "title": "Frank Forde signing the UN Charter.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu cùng chủ đề",
+      "caption": "Frank Forde ký Hiến chương Liên hợp quốc thay mặt Australia ngày 26/6/1945; ảnh Department of Information, Australian Government. Ngày ký Hiến chương khác với ngày tổ chức chính thức ra đời 24/10/1945.",
+      "author": "Australian Government: Department of Information",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Frank_Forde_signing_the_UN_Charter.jpg",
+      "dateRecorded": "1945-06-26",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "sputnik",
+      "url": "./assets/history-media/sputnik.webp",
+      "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Sputnik_1_satellite_replica.png",
+      "width": 666,
+      "height": 460,
+      "bytes": 3266,
+      "eventIds": [
+        "e121"
+      ],
+      "lessonIds": [],
+      "title": "Sputnik 1 satellite replica.png",
+      "type": "image",
+      "kind": "Ảnh mô hình trưng bày",
+      "caption": "Bản sao vệ tinh Sputnik 1 tại National Air and Space Museum, ảnh Soyuz235 đề ngày 1/9/2023. Đây là mô hình trưng bày, không phải ảnh Sputnik 1 trong không gian hoặc buổi phóng năm 1957.",
+      "author": "Soyuz235",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sputnik_1_satellite_replica.png",
+      "dateRecorded": "2023-09-01",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "cuneiform",
+      "url": "./assets/history-media/cuneiform.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sumerian_Cuneiform_Clay_Tablet_%2828008156720%29.jpg/1280px-Sumerian_Cuneiform_Clay_Tablet_%2828008156720%29.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 86834,
+      "eventIds": [
+        "e105"
+      ],
+      "lessonIds": [
+        "g10-01",
+        "g10-05"
+      ],
+      "title": "Sumerian Cuneiform Clay Tablet (28008156720).jpg",
+      "type": "image",
+      "kind": "Ảnh hiện vật đương đại",
+      "caption": "Bảng đất sét chữ hình nêm Sumer trưng bày tại Louvre, ảnh Gary Todd ngày 13/7/2016. Ảnh giúp quan sát một dạng tư liệu chữ viết Lưỡng Hà; không khẳng định đây là bảng chữ viết sớm nhất.",
+      "author": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Sumerian_Cuneiform_Clay_Tablet_(28008156720).jpg",
+      "dateRecorded": "2016-07-13 18:24",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "mohenjo",
+      "url": "./assets/history-media/mohenjo.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mohenjo-daro.jpg/1280px-Mohenjo-daro.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 249372,
+      "eventIds": [
+        "e107"
+      ],
+      "lessonIds": [
+        "g10-06"
+      ],
+      "title": "Mohenjo-daro.jpg",
+      "type": "image",
+      "kind": "Ảnh di tích khảo cổ đương đại",
+      "caption": "Di tích khai quật Mohenjo-daro với Great Bath phía trước, ảnh Saqib Qayyum ngày 8/3/2014. Ảnh di tích còn lại, không phải hình ảnh đô thị đang hoạt động thời văn minh sông Ấn.",
+      "author": "Saqib Qayyum",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mohenjo-daro.jpg",
+      "dateRecorded": "2014-03-08 12:06:15",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "pacbo",
+      "url": "./assets/history-media/pacbo.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/P%C3%A1c_B%C3%B3.jpg/1280px-P%C3%A1c_B%C3%B3.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 254258,
+      "eventIds": [
+        "e42"
+      ],
+      "lessonIds": [
+        "g12-15"
+      ],
+      "title": "Pác Bó.jpg",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Suối Lê-nin trong khu di tích Pác Bó, Cao Bằng, ảnh Tycho/Shansov.net ngày 8/1/2016. Dùng để nhận diện địa điểm gắn với Hồ Chí Minh, không phải ảnh chụp ngày Người về nước năm 1941.",
+      "author": "[Tycho] talk , http://shansov.net",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%A1c_B%C3%B3.jpg",
+      "dateRecorded": "2016-01-08 15:57:18",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "yalta",
+      "url": "./assets/history-media/yalta.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Yalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg/1280px-Yalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg",
+      "width": 1244,
+      "height": 1024,
+      "bytes": 123672,
+      "eventIds": [
+        "e117"
+      ],
+      "lessonIds": [
+        "g12-02"
+      ],
+      "title": "Yalta Conference (Churchill, Roosevelt, Stalin) (B&W).jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "Winston Churchill, Franklin D. Roosevelt và Joseph Stalin tại Hội nghị Yalta, tháng 2/1945. Ảnh từ bộ sưu tập Army Signal Corps, Cục Lưu trữ Quốc gia Hoa Kỳ; không dùng ảnh để suy ra nội dung mọi quyết định tại hội nghị.",
+      "author": "US government photographer",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Yalta_Conference_(Churchill,_Roosevelt,_Stalin)_(B%26W).jpg",
+      "dateRecorded": "9 February 1945 date QS:P571,+1945-02-09T00:00:00Z/11",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "abusimbel",
+      "url": "./assets/history-media/abusimbel.webp",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Templo_de_Nefertari%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_153.jpg/1280px-Templo_de_Nefertari%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_153.jpg",
+      "width": 1280,
+      "height": 840,
+      "bytes": 252912,
+      "eventIds": [],
+      "lessonIds": [
+        "g10-03"
+      ],
+      "title": "Templo de Nefertari, Abu Simbel, Egipto, 2022-04-02, DD 153.jpg",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Đền Nefertari (đền nhỏ) tại Abu Simbel, Ai Cập, ảnh Diego Delso ngày 2/4/2022. Ảnh di sản đương đại minh họa địa điểm trong phim bảo tồn UNESCO; không phải kim tự tháp Giza.",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Templo_de_Nefertari,_Abu_Simbel,_Egipto,_2022-04-02,_DD_153.jpg",
+      "dateRecorded": "2022-04-02 08:25:16",
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
     }
   ]
 }

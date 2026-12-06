@@ -3,7 +3,7 @@
  * All mutations stay inside this browser. This module never sends submissions
  * to a school, LMS, teacher account, or a remote API.
  */
-import { upgradeCatalog } from './catalog-upgrade.js?v=4.0.0';
+import { upgradeCatalog } from './catalog-upgrade.js?v=4.3.0';
 
 const DATABASE_KEY = 'timeline-demo-database-v1';
 const SESSION_KEY = 'timeline-demo-session-v1';
@@ -244,7 +244,7 @@ async function init() {
   if (database) return clone(database);
   if (initPromise) return initPromise;
   initPromise = (async () => {
-    const response = await fetch(new URL('../assets/data/seed.json?v=4.0.0', import.meta.url), { cache: 'no-cache' });
+    const response = await fetch(new URL('../assets/data/seed.json?v=4.2.0', import.meta.url), { cache: 'no-cache' });
     if (!response.ok) fail('Không tìm thấy dữ liệu mẫu. Hãy chạy trang bằng máy chủ HTTP.', 'SEED_LOAD_ERROR');
     seedDatabase = validateDatabase(await response.json());
     const stored = safeRead(DATABASE_KEY);

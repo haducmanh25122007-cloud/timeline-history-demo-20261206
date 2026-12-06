@@ -23,7 +23,7 @@ export async function loadMediaManifest({fetcher = globalThis.fetch} = {}) {
 
 export function curatedEventMedia(event) {
   if (!event) return null;
-  const exact = items.find(item => item.id === event.mediaId || item.eventIds?.includes(event.id));
+  const exact = items.find(item => item.id === event.mediaId) || items.find(item => item.eventIds?.includes(event.id));
   const media = exact || items.find(item => item.periodIds?.includes(event.periodId));
   if (!media) return null;
   return {...media, contextual:!exact,

@@ -4,6 +4,28 @@ Bản demo Frontend cho BTL-09, học phần CSE122. Nguyên mẫu giúp khám p
 
 **Trạng thái: bản demo để xem và chỉnh sửa. Chưa nộp lên hệ thống môn học.**
 
+## Bản nâng cấp 4.3 — Chat AI cho người dùng website
+
+Nút **Hỏi AI** hỗ trợ người dùng chat nhiều lượt theo bài đang xem. Chủ website cấu hình một khóa OpenAI hoặc Gemini ở máy chủ; khách truy cập dùng chung kết nối này, không cần nhập khóa riêng. Có cấu hình triển khai cả website trên Node/Render, hoặc nối bản tĩnh GitHub Pages với một gateway HTTPS riêng.
+
+Thiết lập tại máy bằng `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-ai.ps1 -Start`: chọn nhà cung cấp, nhập khóa trong ô ẩn rồi mở địa chỉ được in ra. Tên model có thể thay theo quyền truy cập của tài khoản. Khóa hiện tại đã được cấu hình riêng trong `.env`; đã nhận được phản hồi Gemini thật. Chưa triển khai gateway công khai. Hướng dẫn: [`docs/ai-setup.md`](docs/ai-setup.md).
+
+## Bản nâng cấp 4.2 — Trợ lý AI có ngữ cảnh
+
+Thêm nút **Hỏi AI** dùng chung ở trang học, bảo tàng và trang giáo viên. Chat có hai chế độ rõ ràng: AI thật qua OpenAI/Gemini, hoặc tra cứu học liệu cục bộ khi chưa có khóa. AI nhận trích đoạn công khai liên quan và mã bài/hồ sơ đang xem, hiển thị nguồn để đối chiếu, hỗ trợ hội thoại tiếp nối, dừng và xóa hội thoại.
+
+Khóa chỉ nằm tại máy chủ trong `.env` hoặc biến môi trường, không nằm trong giao diện hay `dist`. Cần điền khóa và khởi động lại server để kích hoạt mô hình thật. Hướng dẫn: [`docs/ai-setup.md`](docs/ai-setup.md). Cấu hình triển khai công khai được bổ sung ở bản 4.3; phiên này chưa triển khai gateway công khai.
+
+## Bản nâng cấp 4.1 — Tư liệu kể chuyện
+
+- Bảo tàng mở bằng khu xem tư liệu và hồ sơ: đầu trang gọn hơn, ảnh giữ toàn khung, nút phim và phóng ảnh nằm sát ảnh. Niên đại và chương đang xem rõ hơn.
+- Trang chủ có bốn điểm khám phá bằng ảnh, đi thẳng tới hồ sơ Giza, Ba Đình 1945, Bastille và Apollo 11.
+- Thêm 12 ảnh WebP có nguồn/giấy phép; tổng 35 ảnh khoảng 4,55 MB. Chú thích phân biệt ảnh gốc, tranh, ảnh di tích đương đại và bản sao hiện vật.
+- Sáu phim tuyển chọn UNESCO/NASA về Huế, Hội An, Mỹ Sơn, Angkor, bảo tồn Abu Simbel và Apollo 11; gắn theo ID bài/sự kiện, tải trình phát sau khi nhấn phát. Phòng đọc có chuyển Ảnh/Phim, phóng ảnh và mở nguồn.
+- Sửa phím mũi tên trong trình phát làm đổi sự kiện. Chọn ảnh tường minh được ưu tiên trước ánh xạ tự động; ảnh Pác Bó dùng đúng hồ sơ. Tìm thêm trên Commons chỉ chạy khi người dùng yêu cầu; kết quả được ghi rõ cần đối chiếu.
+
+Nguồn ảnh/phim và phạm vi kiểm chứng: `docs/media-upgrade-5.md`. Thiết kế, nghiên cứu và kiểm tra tích hợp: `docs/archive-5-verification.md`.
+
 ## Bản nâng cấp 4.0 — Lịch sử THPT trên nhiều thiết bị
 
 - Mở `curriculum.html`: 59 bài đọc tự biên soạn theo các mạch chương trình lớp 10–11–12, gồm 50 mô-đun cốt lõi và 9 bài khái quát chuyên đề lựa chọn. Lọc theo lớp, Việt Nam/thế giới/Đông Nam Á/phương pháp, nội dung cốt lõi/chuyên đề; tìm không dấu; tự kiểm tra có giải thích; đánh dấu tiến độ và in bài đọc.

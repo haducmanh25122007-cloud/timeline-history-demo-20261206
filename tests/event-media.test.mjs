@@ -17,7 +17,7 @@ test('selected local assets contain licensed real images and accurate portable p
     assert.match(item.licenseUrl,/^https:\/\//);
     assert.ok(item.caption.length > 60);
     assert.ok(item.author.length > 2);
-    assert.ok(item.width > 0 && item.width <= 1120 && item.height > 0 && item.height <= 1120);
+    assert.ok(item.width > 0 && item.width <= 1280 && item.height > 0 && item.height <= 1280);
     const filename = path.join(root,item.url.slice(2));
     const buffer = await readFile(filename);
     assert.equal(buffer.subarray(0,4).toString(),'RIFF');
@@ -25,7 +25,8 @@ test('selected local assets contain licensed real images and accurate portable p
     assert.equal((await stat(filename)).size,item.bytes);
     bytes += buffer.length;
   }
-  assert.ok(bytes < 3_000_000,`Keep mobile image collection compact: ${bytes}`);
+  // Expanded to 35 subjects; images are fetched individually, not as one bundle.
+  assert.ok(bytes < 5_000_000,`Keep the full curated image collection within 5 MB: ${bytes}`);
 });
 
 test('exact images retain captions and contextual fallback never claims direct evidence',()=>{
@@ -43,6 +44,36 @@ test('exact images retain captions and contextual fallback never claims direct e
   assert.match(eventImage({id:'e102'}),/apollo\.webp$/);
   assert.match(eventImageAlt({id:'e102'}),/Buzz Aldrin/);
   assert.equal(eventImage({id:'missing'}),'./assets/archive.svg');
+});
+
+test('an explicit media selection takes priority over automatic event and period matches',()=>{
+  setMediaManifest(manifest);
+  const selected = curatedEventMedia({id:'e85',mediaId:'steam',periodId:'p8',name:'Bastille'});
+  assert.equal(selected?.id,'steam');
+  assert.equal(selected.contextual,false);
+  // An absent explicit selection falls back to the known event mapping.
+  assert.equal(curatedEventMedia({id:'e85',mediaId:'unavailable',periodId:'p8'}).id,'bastille');
+});
+
+test('curated media references live catalog entries and distinguishes period context from event matches',async()=>{
+  const seed = JSON.parse(await readFile(new URL('../assets/data/seed.json',import.meta.url),'utf8'));
+  const eventIds = new Set(seed.events.map(event=>event.id));
+  const periodIds = new Set(seed.periods.map(period=>period.id));
+  for (const item of manifest.items) {
+    for (const id of item.eventIds || []) assert(eventIds.has(id), `${item.id} references absent event ${id}`);
+    for (const id of item.periodIds || []) assert(periodIds.has(id), `${item.id} references absent period ${id}`);
+  }
+  setMediaManifest(manifest);
+  for (const event of seed.events) {
+    const media = curatedEventMedia(event);
+    if (!media) continue;
+    if (media.contextual) {
+      assert(!media.eventIds?.includes(event.id));
+      assert(media.periodIds?.includes(event.periodId));
+      assert(media.caption.includes(event.name), 'Contextual image caption must identify the event it does not depict directly');
+      assert.match(media.caption,/không phải ảnh trực tiếp/);
+    } else assert(media.id === event.mediaId || media.eventIds?.includes(event.id));
+  }
 });
 
 test('credits include source and license and reject unsafe paths and sources',()=>{

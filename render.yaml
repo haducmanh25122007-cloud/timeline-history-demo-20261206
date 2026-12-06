@@ -1,0 +1,25 @@
+# Deploy the full website and its server-only AI gateway together.
+# API keys are entered in Render, never committed or included in dist/.
+services:
+  - type: web
+    name: timeline-history-ai
+    runtime: node
+    plan: free
+    region: singapore
+    branch: codex/render-ai
+    buildCommand: node build.mjs
+    startCommand: node server.mjs --dist
+    healthCheckPath: /api/ai/status
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      # To use OpenAI: change AI_PROVIDER to openai, replace GEMINI_API_KEY
+      # with OPENAI_API_KEY, and set OPENAI_MODEL to the available model.

@@ -5,7 +5,8 @@
 - Phần AI sinh: cấu trúc dự án, HTML/CSS/JavaScript, seed JSON, đồ họa SVG, kiểm thử repository và tài liệu.
 - Phần người dùng tự sửa: chưa có bằng chứng trong phiên tạo bản demo; không gán tác giả hoặc đóng góp giả cho sinh viên.
 - Cách kiểm chứng: kiểm tra cú pháp, kiểm thử tự động dữ liệu/API, build và tương tác trình duyệt được ghi ở verification.md.
-- Tính năng mô phỏng: đăng nhập, chuyển vai trò, repository, bài làm, thông báo, biểu đồ tiến độ và tài khoản. Không có dịch vụ AI/LLM gọi ra ngoài.
+- Tính năng mô phỏng: đăng nhập, chuyển vai trò, repository, bài làm, thông báo, biểu đồ tiến độ và tài khoản.
+- Chat AI: tùy chọn kết nối OpenAI/Gemini qua gateway máy chủ, dùng câu hỏi, lịch sử hội thoại có giới hạn và học liệu công khai. Chỉ gọi nhà cung cấp sau khi người dùng gửi câu hỏi ở chế độ AI. Khóa API ở máy chủ; đã nhận phản hồi Gemini thật với khóa người dùng cung cấp. Chế độ tra cứu học liệu chạy riêng, không gọi mô hình.
 - Tính năng thật trong phạm vi frontend: DOM tương tác, zoom/cuộn, lọc, validation, CRUD, PBKDF2 cho hồ sơ tự tạo, lưu LocalStorage, xuất/nhập JSON và static hosting.
 - Học thuật: dữ liệu là bản rút gọn để dựng nguyên mẫu; cần nhóm và giáo viên kiểm chứng nguồn gốc trước khi dùng chính thức.
 - Trách nhiệm trước khi nộp: nhóm phải hiểu và làm lại được logic, hoàn thành mockup, chia việc, Git/PR review và video OBS của chính sinh viên.

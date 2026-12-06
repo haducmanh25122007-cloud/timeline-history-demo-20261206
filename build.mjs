@@ -31,6 +31,7 @@ const html = (title, page) => `<!doctype html>
   <link rel="stylesheet" href="./css/insights.css?v=${version}">
   <link rel="stylesheet" href="./css/visual-system.css?v=${version}">
   <link rel="stylesheet" href="./css/motion.css?v=${version}">
+  <link rel="stylesheet" href="./css/ai-chat.css?v=${version}">
   <script type="module" src="./js/app.js?v=${version}"></script>
 </head>
 <body data-page="${page}">

@@ -1,4 +1,4 @@
-import { catalogBaselines } from './catalog-baselines.js?v=4.0.0';
+import { catalogBaselines } from './catalog-baselines.js?v=4.3.0';
 
 const CATALOGS = ['periods', 'events', 'timelines', 'quizQuestions', 'causalityLinks'];
 const copy = value => JSON.parse(JSON.stringify(value));

@@ -3,6 +3,7 @@ import { exhibitionEvents, displayDate, constellation, comparePair, safeSource, 
 import { searchCommonsMedia } from './commons-media.js';
 import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt } from './event-media.js';
 import { groundedHistoryAnswer } from './history-assistant.js';
+import { eventVideo } from './curated-video.js';
 
 const STORAGE_KEY = 'timeline-museum-v2';
 const MODES = [
@@ -62,15 +63,15 @@ export async function renderMuseum(ctx) {
   root.innerHTML = `
     <section class="museum" aria-label="Bảo tàng TimeLine">
       <header class="museum-heading">
-        <div data-reveal><p class="museum-kicker"><span></span> TIMELINE / THE LIVING ARCHIVE</p><h1>Bước vào<br><em>dòng lịch sử.</em></h1><p>Đi qua từng câu chuyện. Nhìn thấy những kết nối.<br>Tự đặt câu hỏi cho quá khứ.</p></div>
-        <div class="museum-heading-aside"><span class="museum-edition" aria-hidden="true">BẢO TÀNG SỐ<br>${events.length} HỒ SƠ / ${periods.length} GIAI ĐOẠN</span><button class="museum-button museum-fullscreen" data-museum-fullscreen data-magnetic>${ui.icon('fullscreen', 17)}<span>Toàn màn hình</span></button></div>
+        <div><p class="museum-kicker"><span></span> TIMELINE / BẢO TÀNG SỐ</p><h1>Lịch sử, <em>ngay trước mắt.</em></h1><p>Nhìn tư liệu. Lần theo câu chuyện. Tìm góc nhìn của bạn.</p></div>
+        <div class="museum-heading-aside"><span class="museum-edition">${events.length} HỒ SƠ / ${periods.length} GIAI ĐOẠN</span><button class="museum-button museum-fullscreen" data-museum-fullscreen>${ui.icon('fullscreen', 17)}<span>Toàn màn hình</span></button></div>
       </header>
       <div class="museum-console">
         <div class="museum-mode-tabs" role="tablist" aria-label="Góc nhìn bảo tàng"><span class="museum-tab-indicator" aria-hidden="true"></span>${MODES.map(([id, label, icon], index) => `<button role="tab" id="museum-tab-${id}" aria-label="${label}" aria-controls="museum-stage" data-mode="${id}"><small aria-hidden="true">0${index + 1}</small>${ui.icon(icon, 17)}<span>${label}</span></button>`).join('')}</div>
         <label class="museum-period"><span>GIAI ĐOẠN</span><select aria-label="Giai đoạn triển lãm" data-museum-period><option value="">Toàn bộ bộ sưu tập</option>${periods.map((item) => `<option value="${e(item.id)}" ${item.id === period ? 'selected' : ''}>${e(item.name)}</option>`).join('')}</select></label>
       </div>
       <div id="museum-stage" class="museum-stage" role="tabpanel" tabindex="0"></div>
-      <details class="museum-history-assistant"><summary><span><strong>Trợ lý tra cứu lịch sử</strong><small>Hỏi theo ${events.length} hồ sơ trong bộ học liệu</small></span>${ui.icon('sparkles', 17)}</summary><div class="museum-history-assistant-body"><p>Tra cứu cục bộ theo sự kiện, bối cảnh và ý nghĩa đã biên tập. Đây chưa phải mô hình AI được huấn luyện; khi thiếu hồ sơ, trợ lý sẽ báo chưa tìm thấy.</p><form data-history-assistant-form><label class="museum-sr-only" for="museum-history-question">Câu hỏi lịch sử</label><input id="museum-history-question" name="question" maxlength="180" placeholder="Ví dụ: Apollo 11 đã mở ra điều gì?" required><button class="museum-button" type="submit">Tra cứu ${ui.icon('arrow', 15)}</button></form><div class="museum-history-answer" data-history-answer aria-live="polite"></div></div></details>
+      <details class="museum-history-assistant"><summary><span><strong>Tra cứu học liệu cục bộ</strong><small>Tìm trong ${events.length} hồ sơ · không cần khóa API</small></span>${ui.icon('search', 17)}</summary><div class="museum-history-assistant-body"><p>Phần tra cứu này lấy trích đoạn đã biên tập, không sinh câu trả lời bằng AI. Để trò chuyện và nhờ giải thích bài, mở Trợ lý TimeLine.</p><button class="museum-button" type="button" data-museum-ask-ai>${ui.icon('sparkles', 16)}Hỏi AI về hồ sơ đang xem</button><form data-history-assistant-form><label class="museum-sr-only" for="museum-history-question">Câu hỏi lịch sử</label><input id="museum-history-question" name="question" maxlength="180" placeholder="Ví dụ: Apollo 11 đã mở ra điều gì?" required><button class="museum-button" type="submit">Tra cứu ${ui.icon('arrow', 15)}</button></form><div class="museum-history-answer" data-history-answer aria-live="polite"></div></div></details>
       <footer class="museum-footnote"><span>${ui.icon('info', 14)} Ảnh và phim có nguồn, giấy phép và chú thích riêng; tranh tái hiện không phải ảnh chụp trực tiếp sự kiện.</span><a href="./student-quiz.html">Kiểm tra cách hiểu ${ui.icon('arrow', 15)}</a></footer>
       <details class="museum-credit"><summary>Nguồn ảnh & giấy phép</summary><div data-museum-credit><p>Bộ ảnh tuyển chọn được lưu cùng website; tác giả, giấy phép, nguồn và bản chất tư liệu hiển thị cạnh ảnh. Tìm thêm qua Wikimedia Commons chỉ dùng khi chưa có ảnh tuyển chọn.</p></div></details>
       <p class="museum-announcement museum-sr-only" aria-live="polite" aria-atomic="true"></p>
@@ -89,6 +90,11 @@ export async function renderMuseum(ctx) {
     output.innerHTML = `<p>${e(result.note)}</p>${result.matches.length ? `<ol>${result.matches.map(({ event, source }) => `<li><strong>${e(event.name)} · ${e(displayDate(event))}</strong><p>${e(event.description || 'Hồ sơ chưa có diễn biến.')}</p>${event.context ? `<p><span>Bối cảnh:</span> ${e(event.context)}</p>` : ''}${event.significance ? `<p><span>Ý nghĩa:</span> ${e(event.significance)}</p>` : ''}${source ? `<a href="${e(source)}" target="_blank" rel="noopener noreferrer">${e(event.sourceLabel || 'Mở nguồn tham khảo')}</a>` : '<span>Chưa có đường dẫn HTTPS trong hồ sơ này.</span>'}</li>`).join('')}</ol>` : ''}`;
   });
   const selected = () => filtered.find((event) => event.id === selectedId) || filtered[0];
+  on(root.querySelector('[data-museum-ask-ai]'), 'click', () => {
+    const event = selected();
+    if (!event) return;
+    document.dispatchEvent(new CustomEvent('timeline:ask-ai', { detail:{ question:`Giải thích bối cảnh và ý nghĩa của sự kiện “${event.name}”.`, eventId:event.id } }));
+  });
   const currentPeriod = () => periods.find((item) => item.id === period);
   const isComplete = (id) => progress.some((item) => item.userId === user?.id && item.eventId === id && item.completed && item.status !== 'archived');
   const isSaved = (id) => bookmarks.some((item) => item.userId === user?.id && item.eventId === id && item.status !== 'archived');
@@ -199,7 +205,7 @@ export async function renderMuseum(ctx) {
     return `<p class="museum-kicker">${e(event.location || 'HỒ SƠ SỰ KIỆN')} / ${e(displayDate(event))}</p><h2>${e(event.name)}</h2><p class="museum-lead">${e(event.description)}</p>${!compact && event.context ? `<section class="museum-reading"><h3>Bối cảnh</h3><p>${e(event.context)}</p></section>` : ''}${event.significance ? `<section class="museum-reading museum-insight"><h3>Điều gì đã thay đổi?</h3><p>${e(event.significance)}</p></section>` : ''}${event.people?.length ? `<div class="museum-people">${event.people.map((person) => `<span>${e(person)}</span>`).join('')}</div>` : ''}${sourceMarkup(event)}`;
   }
 
-  async function loadExhibitMedia(event) {
+  async function loadExhibitMedia(event, { search = false } = {}) {
     const requestId = ++mediaRequestId;
     const mediaSignal = stageControl.signal;
     const image = stage.querySelector('[data-museum-media]');
@@ -208,6 +214,25 @@ export async function renderMuseum(ctx) {
     const sourceLink = stage.querySelector('[data-museum-media-source]');
     const videoSource = stage.querySelector('[data-museum-video-source]');
     const videoButton = stage.querySelector('[data-museum-video-open]');
+    const externalVideo = stage.querySelector('[data-museum-video-external]');
+    const film = eventVideo(event);
+    if (film && !search) {
+      if (videoSource) {
+        videoSource.href = film.source;
+        videoSource.textContent = `${film.title} · ${film.author} · ${film.license}`;
+        videoSource.hidden = false;
+      }
+      const note = stage.querySelector('[data-museum-film-note]');
+      if (note) { note.textContent = film.caption; note.hidden = false; }
+      if (film.type === 'external') {
+        if (externalVideo) { externalVideo.href = film.source; externalVideo.hidden = false; }
+      } else if (videoButton && (film.url || film.type === 'youtube')) {
+        if (film.type === 'youtube' && /^[a-zA-Z0-9_-]{11}$/.test(film.youtubeId || '')) videoButton.dataset.youtubeId = film.youtubeId;
+        else if (film.url) videoButton.dataset.mediaUrl = film.url;
+        videoButton.textContent = 'Xem phim tư liệu';
+        videoButton.hidden = false;
+      }
+    }
     if (!image || !label || !credit) return;
     const isCurrent = () => !destroyed && !mediaSignal.aborted && requestId === mediaRequestId && selectedId === event.id && mode === 'exhibit' && image.isConnected;
     const showFallback = () => {
@@ -245,10 +270,11 @@ export async function renderMuseum(ctx) {
       image.src = curated.url;
       image.alt = curated.caption;
       image.addEventListener('error', showFallback, { once:true, signal:mediaSignal });
-      label.textContent = `${curated.kind} · ${curated.license}`;
+      label.textContent = `${curated.contextual ? 'CÙNG CHỦ ĐỀ · ' : ''}${curated.kind} · ${curated.license}`;
       credit.textContent = `${curated.caption} · ${curated.author}`;
       if (sourceLink) { sourceLink.href = curated.source; sourceLink.textContent = 'Nguồn ảnh & giấy phép'; sourceLink.hidden = false; }
-    } else if (query) {
+    }
+    if (search && query) {
       let still = mediaCache.get(`image:${event.id}`);
       if (still === undefined) {
         still = await searchCommonsMedia(query, { kind: 'image', excludeIds: [...usedMediaIds], signal:mediaSignal });
@@ -263,7 +289,7 @@ export async function renderMuseum(ctx) {
         image.addEventListener('error', showFallback, { once:true, signal:mediaSignal });
         image.src = still.url;
         image.alt = `${still.description}; tư liệu Wikimedia Commons, không mặc định là ảnh chụp trực tiếp sự kiện.`;
-        label.textContent = still.license;
+        label.textContent = `Kết quả tra cứu tự động · ${still.license}`;
         credit.textContent = `${still.title} · ${still.author}`;
         if (sourceLink) {
           sourceLink.href = still.source;
@@ -272,7 +298,7 @@ export async function renderMuseum(ctx) {
         }
       }
     }
-    if (event.videoQuery && videoButton) {
+    if (search && !film && event.videoQuery && videoButton) {
       let film = mediaCache.get(`video:${event.id}`);
       if (film === undefined) {
         film = await searchCommonsMedia(event.videoQuery, { kind: 'video', signal:mediaSignal });
@@ -282,7 +308,7 @@ export async function renderMuseum(ctx) {
       if (!isCurrent()) return;
       if (film) {
         videoButton.dataset.mediaUrl = film.url;
-        videoButton.textContent = `Phát phim tư liệu · ${film.license}`;
+        videoButton.textContent = `Phim tìm thêm · ${film.license}`;
         videoButton.hidden = false;
         if (videoSource) {
           videoSource.href = film.source;
@@ -294,6 +320,7 @@ export async function renderMuseum(ctx) {
   }
 
   function releaseExhibitVideo() {
+    stage.querySelector('[data-museum-embed]')?.remove();
     const video = stage.querySelector('[data-museum-video]');
     if (video) {
       video.pause();
@@ -302,7 +329,7 @@ export async function renderMuseum(ctx) {
       video.hidden = true;
     }
     const open = stage.querySelector('[data-museum-video-open]');
-    if (open) open.hidden = !open.dataset.mediaUrl;
+    if (open) open.hidden = !(open.dataset.mediaUrl || open.dataset.youtubeId);
     const close = stage.querySelector('[data-museum-video-close]');
     if (close) close.hidden = true;
   }
@@ -312,12 +339,14 @@ export async function renderMuseum(ctx) {
     const index = filtered.findIndex((item) => item.id === event.id);
     stage.innerHTML = `
       <div class="museum-exhibit">
-        <figure class="museum-visual" data-tilt>
+        <figure class="museum-visual">
+          <div class="museum-document-bar"><span>${ui.icon('image', 14)}<b>PHÒNG TƯ LIỆU</b></span><div class="museum-media-actions"><button class="museum-button" type="button" data-museum-video-close hidden>${ui.icon('image', 14)}Về ảnh</button><button class="museum-button" type="button" data-museum-video-open hidden>${ui.icon('play', 14)}Xem phim tư liệu</button><a class="museum-button" data-museum-video-external hidden target="_blank" rel="noopener noreferrer">${ui.icon('play', 14)}Xem phim tại nguồn ${ui.icon('external-link', 13)}</a><button class="museum-button" type="button" data-museum-media-fullscreen aria-label="Phóng ảnh toàn màn hình">${ui.icon('fullscreen', 15)}</button></div></div>
           <div class="museum-visual-media"><img src="${e(eventImage(event))}" data-museum-media alt="${e(eventImageAlt(event))}" fetchpriority="high"><video data-museum-video controls playsinline preload="none" hidden aria-label="Phim tư liệu cho ${e(event.name)}"></video></div>
-          <figcaption class="museum-media-caption"><div><span class="museum-media-label" data-museum-media-label>Đồ họa minh họa · không phải ảnh tư liệu</span><p data-museum-media-credit>${e(event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.')}</p><a data-museum-media-source hidden target="_blank" rel="noopener noreferrer"></a><a data-museum-video-source hidden target="_blank" rel="noopener noreferrer"></a></div><div class="museum-media-actions"><button class="museum-button" type="button" data-museum-media-fullscreen>Phóng ảnh ${ui.icon('fullscreen', 15)}</button><button class="museum-button" type="button" data-museum-video-open hidden>${ui.icon('play', 15)}Phát phim tư liệu</button><button class="museum-button" type="button" data-museum-video-close hidden>Đóng phim · Xem ảnh</button></div></figcaption>
+          <figcaption class="museum-media-caption"><div><span class="museum-media-label" data-museum-media-label>Đồ họa minh họa · không phải ảnh tư liệu</span><p data-museum-media-credit>${e(event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.')}</p><a data-museum-media-source hidden target="_blank" rel="noopener noreferrer"></a><p class="museum-film-note" data-museum-film-note hidden></p><a data-museum-video-source hidden target="_blank" rel="noopener noreferrer"></a><details class="museum-search-disclosure"><summary>Tra cứu thêm tư liệu</summary><p>Kết quả tự động từ Wikimedia Commons cần được đối chiếu với hồ sơ đang đọc.</p><button class="museum-button" type="button" data-museum-search-media>Tìm ảnh & phim trên Commons ${ui.icon('search', 13)}</button></details></div></figcaption>
         </figure>
         <article class="museum-story">
-          <div class="museum-story-number"><span>HỒ SƠ ${String(index + 1).padStart(2, '0')}</span><span>${String(filtered.length).padStart(2, '0')} DẤU MỐC</span></div>
+          <div class="museum-story-number"><span>${e(currentPeriod()?.name || 'BỘ SƯU TẬP MỞ')}</span><span>${String(index + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}</span></div>
+          <p class="museum-scene-year" aria-hidden="true">${e(formatHistoricalYear(event.year))}</p>
           ${eventCopy(event)}
           <div class="museum-actions">${actionMarkup(event)}<a class="museum-text-link" href="./visitor-preview.html?event=${encodeURIComponent(event.id)}">Xem trên trục thời gian ${ui.icon('arrow', 15)}</a></div>
         </article>
@@ -332,6 +361,13 @@ export async function renderMuseum(ctx) {
       <p class="museum-instruction">Dùng ← → khi đang ở trong triển lãm để đổi hồ sơ. Trình chiếu tự động: 14 giây mỗi hồ sơ, dừng khi rời tab hoặc đến cuối giai đoạn.</p>`;
     stage.prepend(stage.querySelector('.museum-exhibit-controls'));
     void loadExhibitMedia(event);
+    on(stage.querySelector('[data-museum-search-media]'), 'click', async (clickEvent) => {
+      const button = clickEvent.currentTarget;
+      button.disabled = true;
+      button.textContent = 'Đang tra cứu…';
+      try { await loadExhibitMedia(event, { search:true }); }
+      finally { if (button.isConnected) { button.disabled = false; button.textContent = 'Tra cứu lại trên Commons'; announce('Đã tra cứu. Kết quả có sẵn và nguồn được hiển thị cạnh ảnh.'); } }
+    });
     on(stage.querySelector('[data-museum-prev]'), 'click', () => step(-1));
     on(stage.querySelector('[data-museum-next]'), 'click', () => step(1));
     on(stage.querySelector('[data-museum-jump]'), 'change', (event) => chooseEvent(event.target.value));
@@ -359,10 +395,22 @@ export async function renderMuseum(ctx) {
     on(stage.querySelector('[data-museum-video-open]'), 'click', async (clickEvent) => {
       const button = clickEvent.currentTarget;
       const video = stage.querySelector('[data-museum-video]');
-      if (!video || !button.dataset.mediaUrl) return;
+      if (!video || !(button.dataset.mediaUrl || button.dataset.youtubeId)) return;
       pause();
       button.hidden = true;
       stage.querySelector('[data-museum-video-close]').hidden = false;
+      if (button.dataset.youtubeId) {
+        const iframe = document.createElement('iframe');
+        iframe.dataset.museumEmbed = '';
+        iframe.title = `Phim tư liệu: ${event.name}`;
+        iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.youtubeId}?rel=0&autoplay=1`;
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        stage.querySelector('.museum-visual-media').append(iframe);
+        announce('Đã mở phim. Nếu nguồn không cho phép nhúng, dùng liên kết nguồn phim bên dưới.');
+        return;
+      }
       video.src = button.dataset.mediaUrl;
       video.poster = stage.querySelector('[data-museum-media]')?.currentSrc || '';
       video.hidden = false;
@@ -577,7 +625,7 @@ export async function renderMuseum(ctx) {
     });
   });
   on(stage, 'keydown', (event) => {
-    if (mode !== 'exhibit' || /INPUT|SELECT|TEXTAREA|BUTTON|A/.test(event.target.tagName) || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (mode !== 'exhibit' || event.target.closest('input,select,textarea,button,a,video,audio,summary,[contenteditable="true"]') || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); step(event.key === 'ArrowLeft' ? -1 : 1); }
   });
   on(root.querySelector('[data-museum-fullscreen]'), 'click', async () => {

@@ -1,12 +1,13 @@
-import { mountLearningHelper } from "./learning-helper.js?v=4.0.0";
+import { mountLearningHelper } from "./learning-helper.js?v=4.3.0";
 /*
  * TimeLine learner workspace.
  * All writes below target the browser's demonstration database only.
  * This module does not call or submit to an LMS.
  */
 
-import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=4.0.0';
-import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=4.0.0';
+import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=4.3.0';
+import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=4.3.0';
+import { eventVideo } from './curated-video.js?v=4.3.0';
 
 const NOTES_KEY = 'timeline.study.notes.v1';
 const DRAFT_KEY = 'timeline.study.drafts.v1';
@@ -166,6 +167,7 @@ async function toggleBookmark(event, ctx, button) {
 
 async function showEvent(event, ctx, allEvents = []) {
   const { api, ui } = ctx;
+  const film = eventVideo(event);
   const related = allEvents.filter((item) => item.periodId === event.periodId && item.id !== event.id).slice(0, 3);
   const dialog = ui.modal('Hồ sơ sự kiện', `
     <article class="study-event-detail">
@@ -176,6 +178,7 @@ async function showEvent(event, ctx, allEvents = []) {
       <p class="eyebrow">${ui.escape(event.location || 'Tư liệu học tập')}</p>
       <h2>${ui.escape(event.name)}</h2>
       <p class="study-detail-lead">${ui.escape(event.description)}</p>
+      ${film ? `<section class="study-insight"><h3>${ui.icon('play',17)} Phim đi cùng hồ sơ</h3><p>${ui.escape(film.caption)}</p><div class="study-detail-actions"><a class="btn btn-secondary" href="./museum.html?event=${encodeURIComponent(event.id)}&period=${encodeURIComponent(event.periodId || 'all')}&mode=exhibit">${ui.icon('play',16)}Mở phim trong bảo tàng</a>${/^https:\/\//.test(film.source || '') ? `<a class="study-source" href="${ui.escape(film.source)}" target="_blank" rel="noopener noreferrer">Nguồn phim ${ui.icon('external-link',14)}</a>` : ''}</div></section>` : ''}
       ${event.context ? `<section><h3>Bối cảnh</h3><p>${ui.escape(event.context)}</p></section>` : ''}
       ${event.significance ? `<section class="study-insight"><h3>${ui.icon('sparkles')} Vì sao sự kiện này quan trọng?</h3><p>${ui.escape(event.significance)}</p></section>` : ''}
       ${event.people?.length ? `<section><h3>Nhân vật liên quan</h3><div class="study-chip-row">${event.people.map((name) => chip(ui, name)).join('')}</div></section>` : ''}
