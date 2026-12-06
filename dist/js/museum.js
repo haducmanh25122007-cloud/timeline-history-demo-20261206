@@ -1,9 +1,9 @@
-import { formatHistoricalYear } from './history.js?v=4.4.0';
-import { exhibitionEvents, displayDate, constellation, comparePair, safeSource, isExhibited } from './museum-model.js?v=4.4.0';
-import { searchCommonsMedia } from './commons-media.js?v=4.4.0';
-import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt } from './event-media.js?v=4.4.0';
-import { groundedHistoryAnswer } from './history-assistant.js?v=4.4.0';
-import { eventVideo } from './curated-video.js?v=4.4.0';
+import { formatHistoricalYear } from './history.js?v=4.4.1';
+import { exhibitionEvents, displayDate, constellation, comparePair, safeSource, isExhibited } from './museum-model.js?v=4.4.1';
+import { searchCommonsMedia } from './commons-media.js?v=4.4.1';
+import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt } from './event-media.js?v=4.4.1';
+import { groundedHistoryAnswer } from './history-assistant.js?v=4.4.1';
+import { eventVideo } from './curated-video.js?v=4.4.1';
 
 const STORAGE_KEY = 'timeline-museum-v2';
 const MODES = [

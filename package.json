@@ -1,6 +1,6 @@
 {
   "name": "timeline-history-lab",
-  "version": "4.4.0",
+  "version": "4.4.1",
   "private": true,
   "type": "module",
   "description": "TimeLine — Vietnamese history teaching and learning frontend demo",

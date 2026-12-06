@@ -4,14 +4,14 @@ Bản demo Frontend cho BTL-09, học phần CSE122. Nguyên mẫu giúp khám p
 
 **Trạng thái: bản demo để xem và chỉnh sửa. Chưa nộp lên hệ thống môn học.**
 
-## Bản nâng cấp 4.4 — Ôn thi tốt nghiệp THPT môn Lịch sử
+## Bản nâng cấp 4.4.1 — Ôn thi tốt nghiệp THPT môn Lịch sử
 
 - Mục **Ôn thi tốt nghiệp THPT** tại `exam-prep.html`: kho đề **2022–2026**, lọc theo năm, ghi mã đề, chương trình 2006/2018 và liên kết đề/đáp án. Đáp án chính thức và gợi ý tham khảo có nhãn riêng.
-- Làm đề thật **2026 mã 0841** bằng bốn ảnh trang đề gốc từ Báo điện tử Chính phủ và phiếu trả lời số, chấm theo PDF đáp án Bộ GD&ĐT đúng mã. Các đề 2022–2025 hiện mở tại nguồn, chưa chấm trực tiếp trên TimeLine.
+- Làm đề thật **2026 mã 0841** với đầy đủ 28 câu dạng chữ: 24 câu trắc nghiệm và 4 câu đúng/sai có tư liệu, nhận định. Đọc, chọn đáp án và in toàn bộ nội dung trực tiếp trên trang, chấm theo PDF đáp án Bộ GD&ĐT đúng mã. Các đề 2022–2025 hiện mở tại nguồn, chưa chấm trực tiếp trên TimeLine.
 - Hai bộ **tự biên soạn** có giải thích: 40 câu một đáp án theo cấu trúc 2006; 24 câu một đáp án và 4 nhóm đúng/sai theo cấu trúc 2018. Mỗi lượt 50 phút, có đánh dấu câu, xác nhận nộp, tự nộp hết giờ và xem lại đáp án.
 - Lưu bài đang làm để tiếp tục khi tải lại, giữ nguyên thời hạn; tối đa 20 lượt gần nhất trong trình duyệt. Điểm phục vụ tự luyện, không gửi lên trường hoặc đồng bộ thiết bị. Chức năng chấm điểm không cần API AI.
 
-Phạm vi, nguồn đề/khóa đáp án, cách tính điểm và giới hạn: [`docs/exam-prep.md`](docs/exam-prep.md). Dữ liệu kết hợp được tạo khi build bởi `tools/build-exam-catalog.mjs`; hai bộ tự biên soạn nằm tại `assets/data/exam-practices.json`.
+Phạm vi, nguồn đề/khóa đáp án, cách tính điểm và giới hạn: [`docs/exam-prep.md`](docs/exam-prep.md). Dữ liệu kết hợp được tạo khi build bởi `tools/build-exam-catalog.mjs`; bản chữ đề thật nằm tại `assets/data/exam-2026-0841.json`, hai bộ tự biên soạn nằm tại `assets/data/exam-practices.json`.
 
 ## Bản nâng cấp 4.3 — Chat AI cho người dùng website
 
@@ -114,7 +114,7 @@ Không có yêu cầu HTTP nào gửi bài làm, email, mật khẩu hoặc hồ
 
 `assets/data/seed.json` là nguồn mẫu; `db.json` là bản sao được tạo khi build để tiện dùng JSON Server nếu muốn mở rộng. Có 132 sự kiện, 13 thời kỳ và 132 câu hỏi. Phòng đọc `assets/data/curriculum.json` có thêm 59 bài cùng câu tự kiểm tra và giải thích; lịch sử thế giới được mở rộng từ văn minh cổ đại đến các tiến trình hiện đại.
 
-Kho ôn thi `assets/data/exams.json` có năm hồ sơ nguồn và ba bộ làm trực tiếp: một phiếu đề thật 2026 mã 0841 và hai bộ tự biên soạn. Khóa đáp án, ảnh gốc, phạm vi chấm và cách tạo dữ liệu được ghi trong [`docs/exam-prep.md`](docs/exam-prep.md).
+Kho ôn thi `assets/data/exams.json` có năm hồ sơ nguồn và ba bộ làm trực tiếp: một đề thật 2026 mã 0841 đã chép đầy đủ dạng chữ và hai bộ tự biên soạn. Khóa đáp án, ảnh gốc, phạm vi chấm và cách tạo dữ liệu được ghi trong [`docs/exam-prep.md`](docs/exam-prep.md).
 
 Triển lãm tra cứu ảnh theo hồ sơ từ Wikimedia Commons và hiển thị chú thích nguồn/giấy phép; ảnh dự phòng được ghi rõ là đồ họa minh họa. Phim chỉ tải khi người xem chủ động phát. Trợ lý có chế độ tra cứu học liệu cục bộ và chế độ chat AI qua gateway máy chủ; hai chế độ có nhãn riêng.
 

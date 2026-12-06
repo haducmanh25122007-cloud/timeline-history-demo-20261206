@@ -1,4 +1,4 @@
-/* Isolated browsers and deterministic images; never call a live AI provider. */
+/* Isolated browsers; text exams must not load images or call a live AI provider. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -13,16 +13,17 @@ const ACTIVE = 'timeline-exam-active-v1';
 const HISTORY = 'timeline-exam-history-v1';
 const checks = [], errors = [], contexts = [];
 const ok = name => { checks.push(name); console.log(`PASS ${name}`); };
-const imageFixture = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1273"><rect width="100%" height="100%" fill="white"/><text x="30" y="60" font-size="28">Deterministic exam page fixture</text></svg>';
+const examImageRequests = [];
 
 (async()=>{
   await fs.mkdir(out,{recursive:true});
   const data = JSON.parse(await fs.readFile(path.join(root,'assets/data/exams.json'),'utf8'));
   const {createExamAttempt,scorePractice} = await import(pathToFileURL(path.join(root,'js/exam-model.js')).href);
-  const official = data.practices.find(item => item.kind === 'official' && item.answerSheet);
+  const official = data.practices.find(item => item.kind === 'official');
   const authored = data.practices.find(item => item.kind === 'authored' && item.curriculum === '2018');
   const legacy = data.practices.find(item => item.kind === 'authored' && item.curriculum === '2006');
   assert(official && authored && legacy,'The shipped inventory must contain the official and both authored structures.');
+  assert(!official.answerSheet,'The official paper must use complete text, not an image answer sheet.');
   let aiPosts = 0;
   const browser = await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHANNEL ? {channel:process.env.PLAYWRIGHT_CHANNEL} : {})});
 
@@ -31,12 +32,11 @@ const imageFixture = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height
     contexts.push(context);
     await context.route('**/*',route=>{
       const request = route.request(), url = new URL(request.url());
+      if (request.resourceType() === 'image' && new URL(request.frame().url()).pathname.endsWith('/exam-prep.html')) examImageRequests.push(request.url());
       if (/\/api\/ai\/chat$/.test(url.pathname)) { aiPosts++; return route.fulfill({status:503,json:{error:{code:'TEST_BLOCKED',message:'No provider calls in exam tests.'}}}); }
       if (/\/api\/ai\/status$/.test(url.pathname)) return route.fulfill({json:{configured:false,provider:'gemini',mode:'local'}});
       if (url.origin !== origin && ['http:','https:'].includes(url.protocol)) {
-        return request.resourceType() === 'image'
-          ? route.fulfill({contentType:'image/svg+xml',body:imageFixture})
-          : route.abort('blockedbyclient');
+        return route.abort('blockedbyclient');
       }
       return route.continue();
     });
@@ -107,19 +107,30 @@ const imageFixture = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height
 
     await page.locator(`[data-exam-paper-practice="${official.id}"]`).click();
     assert.equal(await page.locator('[data-exam-choose]').count(),3);
-    assert.match(await page.locator('.exam-start-panel').innerText(),/Đọc đề gốc rồi điền phiếu trả lời/);
+    assert.match(await page.locator('.exam-start-panel').innerText(),/VĂN BẢN/);
     await page.locator('[data-exam-start]').click();
     await page.locator('[data-exam-clock]').waitFor();
     assert.equal(await page.locator('[data-exam-jump]').count(),28);
     assert.equal(await page.getByRole('group',{name:'Chọn một đáp án cho câu 1'}).count(),1);
-    assert.equal(await page.locator('[data-exam-paper-page]').count(),4);
-    for (let index=0;index<official.paperPages.length;index++) {
-      await page.locator(`[data-exam-paper-page="${index}"]`).click();
-      assert.equal(await page.locator('[data-exam-original-image]').getAttribute('src'),official.paperPages[index].url);
-      assert.equal(await page.locator('[data-exam-original-image]').getAttribute('alt'),official.paperPages[index].alt);
-      assert.equal(await page.getByRole('button',{name:`Trang ${index+1}`,exact:true}).getAttribute('aria-pressed'),'true');
+    for (let index=0;index<official.questions.length;index++) {
+      const question = official.questions[index];
+      await jump(page,index);
+      assert.equal(await page.locator('[data-exam-question-heading]').textContent(),question.prompt,`Question ${index+1} must render its complete prompt.`);
+      assert.equal(await page.locator('.exam-page img').count(),0,'The exam page must not use images for question content.');
+      assert.equal(await page.locator('[data-exam-paper-page], [data-exam-original]').count(),0);
+      assert.equal(await page.locator('.exam-explanation, .exam-statement-feedback').count(),0,'Answers and explanations stay hidden until submission.');
+      if (question.type === 'mcq') {
+        assert.deepEqual(await page.locator('.exam-option > span').allTextContents(),question.options);
+        assert(question.options.every(option=>option.length > 1),'Bare A/B/C/D option placeholders are not full text.');
+      } else {
+        assert.equal(await page.locator('.exam-passage').textContent(),question.passage,'Every quoted passage and attribution must be included.');
+        assert.deepEqual(await page.locator('.exam-statement legend').allTextContents(),question.statements.map((statement,part)=>`${String.fromCharCode(97+part)}. ${statement.text}`));
+      }
+      assert.doesNotMatch(await page.locator('[data-exam-question]').innerText(),/Phương án [A-D]|Xem mệnh đề trong đề gốc/);
     }
-    ok('Official practice opens four sourced original pages with labelled image and page controls');
+    assert.deepEqual(examImageRequests,[],'Reading all official questions must not request any exam images.');
+    await jump(page,0);
+    ok('All 28 official questions render full text, all choices and attributed passages without images or pre-submission answers');
     await fits(page,'official-active');
 
     await page.locator(`[data-exam-answer][value="${official.questions[0].answer}"]`).check();
@@ -166,6 +177,16 @@ const imageFixture = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height
     assert.equal(await page.locator('.exam-option.is-incorrect').count(),1);
     assert.equal(await page.locator('.exam-option.is-correct').count(),1);
     assert.equal(await page.locator('.exam-print-question').count(),28);
+    for (let index=0;index<official.questions.length;index++) {
+      const question = official.questions[index], printed = page.locator('.exam-print-question').nth(index);
+      assert.equal(await printed.locator('h3').textContent(),`${index+1}. ${question.prompt}`);
+      if (question.type === 'mcq') assert.deepEqual(await printed.locator('ol > li').allTextContents(),question.options,'Printed MCQ includes all four full options.');
+      else {
+        assert((await printed.textContent()).includes(question.passage),'Printed true/false includes the full passage and attribution.');
+        for (const statement of question.statements) assert((await printed.textContent()).includes(statement.text),'Printed true/false includes every full statement.');
+      }
+    }
+    assert.equal(await page.locator('[data-exam-ask-ai]').count(),0,'Official answer review must not invent AI explanations.');
     assert.equal(await page.locator('.exam-print-sheet').isVisible(),false);
     await page.emulateMedia({media:'print'});
     assert.equal(await page.locator('.exam-print-sheet').isVisible(),true);
@@ -186,7 +207,7 @@ const imageFixture = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height
     await page.locator(`[data-exam-choose="${authored.id}"]`).click();
     assert.match(await page.locator('.exam-start-panel').innerText(),/không phải đề thi chính thức/);
     await page.locator('[data-exam-start]').click();
-    assert.equal(await page.locator('[data-exam-original-image]').count(),0);
+    assert.equal(await page.locator('.exam-page img').count(),0);
     assert.equal(await page.locator('[data-exam-jump]').count(),28);
     await page.locator('[data-exam-answer][value="0"]').check();
     await page.locator('[data-exam-back-archive]').click();
@@ -265,8 +286,9 @@ const imageFixture = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height
     ok('Blocked exam storage shows a warning while in-memory answering and scoring remain usable');
 
     assert.equal(aiPosts,0,'Exam reading, answering and scoring must never call AI.');
+    assert.deepEqual(examImageRequests,[],'Archive, active and submitted exam views never request images.');
     assert.deepEqual(errors,[]);
-    const report = {checkedAt:new Date().toISOString(),base,mockedRemoteImages:true,aiPosts,checks,errors};
+    const report = {checkedAt:new Date().toISOString(),base,textMode:true,examImageRequests,aiPosts,checks,errors};
     await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
     console.log(JSON.stringify(report,null,2));
   } finally {

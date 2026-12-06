@@ -28,21 +28,30 @@ export const EXAM_SOURCES = Object.freeze({
 export async function buildExamCatalog(root) {
   const s=EXAM_SOURCES;
   const authored=JSON.parse(await readFile(path.join(root,'assets/data/exam-practices.json'),'utf8'));
+  const transcript=JSON.parse(await readFile(path.join(root,'assets/data/exam-2026-0841.json'),'utf8'));
+  const expectedIds=[...Array.from({length:24},(_,index)=>`q${index+1}`),...Array.from({length:4},(_,index)=>`tf${index+1}`)];
+  if (transcript.id!=='thpt-2026-0841' || transcript.year!==2026 || transcript.code!=='0841'
+    || JSON.stringify(transcript.questions?.map(question=>question.id))!==JSON.stringify(expectedIds)) throw new Error('Bản chữ đề 2026 không khớp mã 0841 hoặc chưa đủ câu.');
   const official={id:'thpt-2026-0841',title:'Đề tốt nghiệp 2026 · Mã 0841',year:2026,code:'0841',kind:'official',
-    curriculum:'2018',durationMinutes:50,answerSheet:true,
-    description:'Làm đề thật bằng ảnh trang đề gốc và phiếu trả lời. Đọc từng trang đề, chọn A–D hoặc Đúng/Sai trên phiếu. Chấm theo bảng đáp án chính thức của Bộ GD&ĐT, đúng mã 0841.',
+    curriculum:'2018',durationMinutes:50,
+    description:'Làm đề thật với đầy đủ câu hỏi, phương án, đoạn tư liệu và nhận định dạng văn bản. Đọc và chọn đáp án trực tiếp trên trang. Chấm theo bảng đáp án chính thức của Bộ GD&ĐT, đúng mã 0841.',
     source:{name:'Báo điện tử Chính phủ · Đề Bộ GD&ĐT',url:s.official2026},
     answerSource:{name:'Bộ GD&ĐT · PDF đáp án, trang 2, cột 0841',url:s.answers2026},
-    paperPages:s.pages0841.map((url,index)=>({url,alt:`Đề Lịch sử tốt nghiệp THPT 2026 · Mã 0841 · Trang ${index+1}/4`})),
-    questions:[
-      ...s.key0841.split(' ').map((answer,index)=>({id:`q${index+1}`,type:'mcq',prompt:`Câu ${index+1} · Phần I`,options:['A','B','C','D'],answer:'ABCD'.indexOf(answer),explanation:`Đáp án chính thức mã 0841, Phần I câu ${index+1}: ${answer}. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT.`})),
-      ...s.trueFalse0841.map((answers,index)=>({id:`tf${index+1}`,type:'true-false',prompt:`Câu ${index+1} · Phần II`,statements:[...answers].map((answer,part)=>({text:`Ý ${'abcd'[part]}) · Xem mệnh đề trong đề gốc`,answer:answer==='D',explanation:`Bảng đáp án chính thức mã 0841, Phần II câu ${index+1}, ý ${'abcd'[part]}: ${answer==='D'?'Đúng':'Sai'}.`})),explanation:'Đối chiếu PDF đáp án chính thức, trang 2, cột 0841. TimeLine chấm phiếu trả lời; không thay thế lời giải chi tiết của giáo viên.'})),
-    ]};
+    revisionAliases:transcript.revisionAliases || [],
+    questions:transcript.questions.map((question,index)=> {
+      if (index<24) {
+        const answer=s.key0841.split(' ')[index];
+        if (question.type!=='mcq') throw new Error(`Câu ${index+1} cần đủ bốn phương án.`);
+        return {...question,answer:'ABCD'.indexOf(answer),explanation:`Đáp án chính thức mã 0841, Phần I câu ${index+1}: ${answer}. Đối chiếu bảng đáp án Bộ GD&ĐT.`};
+      }
+      if (question.type!=='true-false' || !question.passage?.trim() || question.statements?.length!==4) throw new Error('Câu đúng/sai cần đầy đủ tư liệu và bốn nhận định.');
+      return {...question,statements:question.statements.map((statement,part)=>({...statement,answer:s.trueFalse0841[index-24][part]==='D'})),explanation:`Đối chiếu PDF đáp án chính thức, trang 2, cột 0841, Phần II câu ${index-23}.`};
+    })};
   const archive=(year,code,curriculum,url,answerUrl,answerKind,notes)=>({id:`thpt-${year}`,year,code,curriculum,title:`Đề thi tốt nghiệp THPT ${year} · Lịch sử`,durationMinutes:50,questionCount:curriculum==='2018'?28:40,
     format:curriculum==='2018'?'24 câu chọn một đáp án + 4 câu đúng/sai (mỗi câu 4 ý)':'40 câu trắc nghiệm, mỗi câu 4 lựa chọn',
     source:{name:url.includes('chinhphu.vn')?'Báo điện tử Chính phủ':'VnExpress',url},answerSource:{name:answerKind==='official'?'Đáp án Bộ GD&ĐT được công bố':'Gợi ý đáp án tham khảo tại VnExpress',url:answerUrl},answerKind,notes});
   const papers=[
-    {...archive(2026,'0841','2018',s.official2026,s.answers2026,'official','Đề gốc và PDF đáp án chính thức. Có phiếu trả lời 50 phút trên TimeLine.'),practiceId:official.id},
+    {...archive(2026,'0841','2018',s.official2026,s.answers2026,'official','Đầy đủ nội dung đề dạng văn bản, làm bài và chấm điểm trong 50 phút trên TimeLine.'),practiceId:official.id},
     archive(2025,'0827','2018',s.paper2025,s.answers2025,'official','Đề theo chương trình 2018. Trang đáp án chính thức có nhiều mã; chọn đúng 0827 khi đối chiếu.'),
     archive(2024,'319','2006',s.official2024,s.official2024,'official','Báo điện tử Chính phủ đăng đề mã 319 và bảng đáp án Bộ GD&ĐT. Cấu trúc cũ để tham khảo kiến thức.'),
     archive(2023,'310','2006',s.paper2023,s.answers2023,'reference','Đề gốc mã 310. Bảng trên trang báo là đáp án cập nhật/tham khảo; chưa gắn nhãn đáp án chính thức của Bộ.'),

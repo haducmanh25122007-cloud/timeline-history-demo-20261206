@@ -1,15 +1,15 @@
-import { api } from "./api.js?v=4.4.0";
-import * as ui from "./ui.js?v=4.4.0";
-import { routes, routeById, dashboardFor } from "./routes.js?v=4.4.0";
-import { renderStudent } from "./student.js?v=4.4.0";
-import { renderTeacher } from "./teacher.js?v=4.4.0";
-import { renderAdmin } from "./admin.js?v=4.4.0";
-import { renderMuseum } from "./museum.js?v=4.4.0";
-import { renderEditorialHome } from "./home.js?v=4.4.0";
-import { initMotion } from "./motion.js?v=4.4.0";
-import { renderCurriculum } from "./curriculum.js?v=4.4.0";
-import { initAiChat } from "./ai-chat.js?v=4.4.0";
-import { renderExamPrep } from "./exam-prep.js?v=4.4.0";
+import { api } from "./api.js?v=4.4.1";
+import * as ui from "./ui.js?v=4.4.1";
+import { routes, routeById, dashboardFor } from "./routes.js?v=4.4.1";
+import { renderStudent } from "./student.js?v=4.4.1";
+import { renderTeacher } from "./teacher.js?v=4.4.1";
+import { renderAdmin } from "./admin.js?v=4.4.1";
+import { renderMuseum } from "./museum.js?v=4.4.1";
+import { renderEditorialHome } from "./home.js?v=4.4.1";
+import { initMotion } from "./motion.js?v=4.4.1";
+import { renderCurriculum } from "./curriculum.js?v=4.4.1";
+import { initAiChat } from "./ai-chat.js?v=4.4.1";
+import { renderExamPrep } from "./exam-prep.js?v=4.4.1";
 
 const app = document.querySelector("#app");
 const requested =

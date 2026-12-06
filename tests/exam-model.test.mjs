@@ -119,16 +119,36 @@ test('submission is idempotent and never changes the input snapshot',() => {
   assert.deepEqual(finishExamAttempt(practice,submitted,'timeout',now+120000),submitted);
 });
 
-test('malformed exam formats and official answer sheets are refused before starting',() => {
+test('malformed exam formats and revision aliases are refused before starting',() => {
   const old = fixture('2006');
   const missing = {...old,questions:old.questions.slice(0,-1)};
   const duplicate = structuredClone(old); duplicate.questions[1].id = duplicate.questions[0].id;
   const badKey = structuredClone(old); badKey.questions[0].answer = 4;
   const unofficial = {...old,kind:'official'};
   for (const practice of [missing,duplicate,badKey,unofficial]) assert.throws(() => validatePractice(practice),TypeError);
-  const official = {...old,kind:'official',source:{url:'https://education.example.test/exam'},answerSheet:true,paperPages:[{url:'https://education.example.test/page1.jpg',alt:'Trang 1 đề gốc'}]};
+  const official = {...old,kind:'official',source:{url:'https://education.example.test/exam'}};
   assert.equal(validatePractice(official),official);
-  assert.throws(() => validatePractice({...official,paperPages:[{url:'javascript:alert(1)',alt:'Trang 1'}]}),TypeError);
+  assert.throws(() => validatePractice({...official,revisionAliases:[{from:'unknown',to:'unknown'}]}),TypeError);
+  assert.throws(() => validatePractice({...old,revisionAliases:[{from:'a',to:'b'}]}),TypeError);
+});
+
+test('a verified text conversion preserves saved answers and deadline without accepting a subsequent key change',() => {
+  const previous = {...fixture(),kind:'official',source:{url:'https://education.example.test/exam'}};
+  const saved = createExamAttempt(previous,now);
+  saved.answers[0] = 2; saved.answers[24] = [true,false,null,true]; saved.flags[8] = true;
+  const converted = structuredClone(previous);
+  converted.questions[0].prompt = 'Full question transcribed from the original paper';
+  converted.revisionAliases = [{from:practiceRevision(previous),to:practiceRevision(converted)}];
+  const restored = restoreExamAttempt(converted,saved,now+60000);
+  assert.equal(restored.revision,practiceRevision(converted));
+  assert.equal(restored.deadline,saved.deadline);
+  assert.equal(restored.startedAt,saved.startedAt);
+  assert.deepEqual(restored.answers,saved.answers);
+  assert.deepEqual(restored.flags,saved.flags);
+  const result = finishExamAttempt(previous,saved,'manual',now+30000);
+  assert.equal(restoreExamAttempt(converted,result,now+60000).submittedAt,result.submittedAt);
+  const changedKey = structuredClone(converted); changedKey.questions[0].answer = 3;
+  assert.equal(restoreExamAttempt(changedKey,saved,now+60000),null);
 });
 
 test('source links reject credentials and active protocols',() => {

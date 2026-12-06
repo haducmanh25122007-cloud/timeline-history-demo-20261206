@@ -34,8 +34,8 @@ export function validatePractice(practice) {
   }
   if (practice.curriculum === '2006' ? multiple !== 40 || groups !== 0 : multiple !== 24 || groups !== 4) throw new TypeError('Đề luyện chưa đủ câu theo cấu trúc đã chọn.');
   if (practice.kind === 'official' && (!plain(practice.source) || !safeExamSource(practice.source.url))) throw new TypeError('Đề chính thức cần liên kết nguồn để đối chiếu.');
-  if (practice.answerSheet && (practice.kind !== 'official' || !Array.isArray(practice.paperPages) || practice.paperPages.length < 1 || practice.paperPages.length > 12
-    || !practice.paperPages.every(page => plain(page) && safeExamSource(page.url) && text(page.alt)))) throw new TypeError('Phiếu trả lời cần các trang đề gốc có nguồn.');
+  if (practice.revisionAliases !== undefined && (practice.kind !== 'official' || !Array.isArray(practice.revisionAliases) || practice.revisionAliases.length > 4
+    || !practice.revisionAliases.every(alias => plain(alias) && /^[a-f0-9]{1,8}$/.test(alias.from) && /^[a-f0-9]{1,8}$/.test(alias.to)))) throw new TypeError('Thông tin chuyển đổi bản đề chưa hợp lệ.');
   return practice;
 }
 
@@ -65,15 +65,17 @@ function validAnswer(question, value) {
 export function restoreExamAttempt(practice, saved, now = Date.now()) {
   try {
     validatePractice(practice);
+    const revision = practiceRevision(practice);
+    const matchesRevision = saved?.revision === revision || practice.revisionAliases?.some(alias => alias.from === saved?.revision && alias.to === revision);
     if (!plain(saved) || saved.version !== EXAM_STORAGE_VERSION || saved.practiceId !== practice.id
-      || saved.revision !== practiceRevision(practice) || !Number.isSafeInteger(saved.startedAt) || saved.startedAt <= 0
+      || !matchesRevision || !Number.isSafeInteger(saved.startedAt) || saved.startedAt <= 0
       || saved.startedAt > now + 5000 || saved.deadline !== saved.startedAt + practice.durationMinutes * 60000
       || !Array.isArray(saved.answers) || saved.answers.length !== practice.questions.length
       || !saved.answers.every((value,index) => validAnswer(practice.questions[index],value))
       || !Array.isArray(saved.flags) || saved.flags.length !== practice.questions.length || !saved.flags.every(value => typeof value === 'boolean')
       || !(saved.submittedAt === null || Number.isSafeInteger(saved.submittedAt) && saved.submittedAt >= saved.startedAt && saved.submittedAt <= saved.deadline && saved.submittedAt <= now + 5000)
       || !(saved.submittedAt === null ? saved.reason === null : ['manual','timeout'].includes(saved.reason))) return null;
-    return {version:EXAM_STORAGE_VERSION,practiceId:practice.id,revision:saved.revision,startedAt:saved.startedAt,
+    return {version:EXAM_STORAGE_VERSION,practiceId:practice.id,revision,startedAt:saved.startedAt,
       deadline:saved.deadline,submittedAt:saved.submittedAt,reason:saved.reason,
       answers:saved.answers.map(value => Array.isArray(value) ? [...value] : value),flags:[...saved.flags]};
   } catch { return null; }

@@ -1,4 +1,4 @@
-import { compareEvents, parseHistoricalDate, historicalDateLabel } from './history.js?v=4.4.0';
+import { compareEvents, parseHistoricalDate, historicalDateLabel } from './history.js?v=4.4.1';
 
 export const isExhibited = (item) => !['archived', 'disabled', 'draft', 'cancelled'].includes(item.status);
 
