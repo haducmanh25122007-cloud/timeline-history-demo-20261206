@@ -83,7 +83,8 @@ const record=(name,detail={})=>checks.push({name,...detail});
     await page.locator('.curriculum-image-dialog[open]').waitFor();
     await page.locator('.curriculum-image-dialog img').evaluate(image=>image.decode());
     await page.locator('[data-close-image]').click();
-    assert.equal(await page.locator('.curriculum-image-dialog').count(),0);
+    // The native dialog close event removes the node in a queued browser task.
+    await page.locator('.curriculum-image-dialog').waitFor({state:'detached'});
     record('Image zoom opens a decoded local picture and closes cleanly');
 
     await page.locator('[data-lesson-media-mode="film"]').click();
