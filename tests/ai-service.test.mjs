@@ -97,9 +97,24 @@ test('timeouts and caller cancellation abort the upstream fetch with useful erro
 test('upstream diagnostics identify location failures without logging credentials or user content',async()=>{
   const records=[];
   const service=createAIService({config:configured('gemini'),buildContext,onProviderError:record=>records.push(record),fetcher:async()=>({ok:false,status:400,text:async()=>JSON.stringify({error:{status:'FAILED_PRECONDITION',message:'User location is not supported. synthetic-key-for-isolated-test private question'}})})});
-  await assert.rejects(service.chat({question:'private question'}),error=>error.code==='PROVIDER_ERROR');
+  await assert.rejects(service.chat({question:'private question'}),error=>error.code==='PROVIDER_LOCATION_UNSUPPORTED' && error.status===503 && /vùng triển khai/.test(error.message) && !/synthetic-key|private question/.test(error.message));
   assert.deepEqual(records,[{provider:'gemini',model:'gemini-3.1-flash-lite',httpStatus:400,reason:'LOCATION_UNSUPPORTED',providerStatus:'FAILED_PRECONDITION'}]);
   assert.doesNotMatch(JSON.stringify(records),/synthetic-key|private question/);
+});
+
+test('location diagnostics require an explicit unsupported location rather than an incidental region mention',async()=>{
+  for(const [message,reason,code]of [
+    ['This country is currently not supported.','LOCATION_UNSUPPORTED','PROVIDER_LOCATION_UNSUPPORTED'],
+    ['Unsupported region.','LOCATION_UNSUPPORTED','PROVIDER_LOCATION_UNSUPPORTED'],
+    ['Invalid location parameter.','REQUEST_REJECTED','PROVIDER_ERROR'],
+    ['The model is not supported; check your region setting.','REQUEST_REJECTED','PROVIDER_ERROR'],
+    ['Free tier is not available in your country. Enable billing.','BILLING_REQUIRED','PROVIDER_ERROR'],
+  ]) {
+    const records=[];
+    const service=createAIService({config:configured('gemini'),buildContext,onProviderError:record=>records.push(record),fetcher:async()=>({ok:false,status:400,text:async()=>JSON.stringify({error:{status:'FAILED_PRECONDITION',message}})})});
+    await assert.rejects(service.chat({question:'Apollo?'}),error=>error.code===code);
+    assert.equal(records[0].reason,reason,message);
+  }
 });
 
 test('.env loader is allowlisted, preserves existing env, and never evaluates values',async()=>{

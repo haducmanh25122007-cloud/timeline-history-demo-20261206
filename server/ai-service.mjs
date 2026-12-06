@@ -54,7 +54,8 @@ function outputText(provider,data) {
   return parts.filter(part=>part.type==='output_text' && typeof part.text==='string').map(part=>part.text).join('\n').trim();
 }
 
-function upstreamError(status) {
+function upstreamError(status,diagnostic) {
+  if(diagnostic?.reason==='LOCATION_UNSUPPORTED') return new AIServiceError('PROVIDER_LOCATION_UNSUPPORTED','Nhà cung cấp AI đang từ chối vị trí mạng của máy chủ. Chủ website cần kiểm tra vùng triển khai và điều kiện sử dụng API của tài khoản.',503);
   if(status===401 || status===403) return new AIServiceError('PROVIDER_AUTH','Khóa API chưa hợp lệ hoặc chưa có quyền dùng mô hình. Chủ website cần kiểm tra cấu hình máy chủ.',502);
   if(status===429) return new AIServiceError('PROVIDER_LIMIT','Nhà cung cấp AI đang giới hạn lượt gọi hoặc tài khoản chưa đủ hạn mức. Vui lòng thử lại sau.',429);
   if(status===404) return new AIServiceError('MODEL_UNAVAILABLE','Mô hình đang cấu hình chưa khả dụng. Chủ website cần kiểm tra tên mô hình và quyền truy cập.',502);
@@ -69,7 +70,7 @@ async function providerDiagnostic(response, config) {
       const error=JSON.parse(raw)?.error;
       if(/^[A-Z_]{1,80}$/.test(error?.status || ''))diagnostic.providerStatus=error.status;
       const message=String(error?.message || '');
-      if(/location|region|country/i.test(message))diagnostic.reason='LOCATION_UNSUPPORTED';
+      if(/\b(?:location|region|country)\s+(?:(?:is|are)\s+)?(?:currently\s+)?(?:not\s+(?:currently\s+)?supported|unsupported)\b|\bunsupported\s+(?:location|region|country)\b/i.test(message))diagnostic.reason='LOCATION_UNSUPPORTED';
       else if(/api.?key.*(?:invalid|not valid|not found)|invalid.*api.?key/i.test(message))diagnostic.reason='KEY_INVALID';
       else if(/billing|payment/i.test(message))diagnostic.reason='BILLING_REQUIRED';
       else if(/quota|resource.*exhausted/i.test(message))diagnostic.reason='QUOTA';
@@ -112,7 +113,7 @@ export function createAIService({config=readAIConfig(process.env),fetcher=global
       if(!response.ok) {
         const diagnostic=await providerDiagnostic(response,config);
         try {onProviderError(diagnostic);} catch {}
-        throw upstreamError(response.status);
+        throw upstreamError(response.status,diagnostic);
       }
       const raw=await response.text();
       if(raw.length>262144) throw new AIServiceError('INVALID_RESPONSE','Phản hồi AI vượt giới hạn xử lý. Vui lòng hỏi ngắn hơn.',502);

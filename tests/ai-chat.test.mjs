@@ -24,6 +24,16 @@ test('AI gateway validation rejects credentials, paths, queries, fragments and i
   }
 });
 
+test('the deployed Singapore website uses the Oregon API while local and API-site previews stay same-origin', () => {
+  for (const endpoint of ['status','chat']) {
+    assert.equal(aiApiEndpoint(endpoint,{pageUrl:'https://timeline-edu.onrender.com/curriculum.html?lesson=g10-15'}),`https://timeline-history-ai-us.onrender.com/api/ai/${endpoint}`);
+    for (const pageUrl of ['http://127.0.0.1:4182/','https://timeline-history-ai-us.onrender.com/','https://timeline-edu.onrender.com.evil.test/']) {
+      assert.equal(aiApiEndpoint(endpoint,{pageUrl}),`./api/ai/${endpoint}`);
+    }
+  }
+  assert.equal(aiApiEndpoint('chat',{baseUrl:'https://override.example.test',pageUrl:'https://timeline-edu.onrender.com/'}),'https://override.example.test/api/ai/chat');
+});
+
 test('HTTP loopback gateway is allowed only while the website is itself HTTP loopback', () => {
   for (const host of ['localhost','127.0.0.1','[::1]']) {
     assert.equal(aiApiEndpoint('chat',{baseUrl:`http://${host}:4182`,pageUrl:'http://127.0.0.1:4181/index.html'}),`http://${host}:4182/api/ai/chat`);
