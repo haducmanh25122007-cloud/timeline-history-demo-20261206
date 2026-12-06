@@ -1,11 +1,12 @@
-import { mountLearningHelper } from "./learning-helper.js";
+import { mountLearningHelper } from "./learning-helper.js?v=4.0.0";
 /*
  * TimeLine learner workspace.
  * All writes below target the browser's demonstration database only.
  * This module does not call or submit to an LMS.
  */
 
-import { compareEvents } from './history.js';
+import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=4.0.0';
+import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=4.0.0';
 
 const NOTES_KEY = 'timeline.study.notes.v1';
 const DRAFT_KEY = 'timeline.study.drafts.v1';
@@ -54,7 +55,8 @@ function matchesSearch(item, query) {
 }
 
 function dateLabel(event) {
-  if (!event.date) return String(event.year);
+  if (historicalDateLabel(event)) return historicalDateLabel(event);
+  if (!event.date || /^-\d+$/.test(event.date)) return formatHistoricalYear(event.year);
   const parts = String(event.date).split('-');
   if (parts.length === 3 && parts[0].length === 4) {
     return `${parts[2]}.${parts[1]}.${parts[0]}`;
@@ -168,7 +170,7 @@ async function showEvent(event, ctx, allEvents = []) {
   const dialog = ui.modal('Hồ sơ sự kiện', `
     <article class="study-event-detail">
       <div class="study-detail-art">
-        <img src="${ui.escape(event.image || './assets/archive.svg')}" alt="Minh họa bối cảnh lịch sử, không phải ảnh tư liệu gốc" />
+        <img src="${ui.escape(eventImage(event))}" alt="${ui.escape(eventImageAlt(event))}" />
         <span>${ui.escape(dateLabel(event))}</span>
       </div>
       <p class="eyebrow">${ui.escape(event.location || 'Tư liệu học tập')}</p>
@@ -183,7 +185,7 @@ async function showEvent(event, ctx, allEvents = []) {
         <button class="btn btn-primary" data-complete>${ui.icon('check')} Đánh dấu đã học</button>
         <button class="btn btn-secondary" data-bookmark aria-pressed="false">${ui.icon('bookmark')} Lưu vào sổ tay</button>
       </div>
-      <p class="study-source-note">Nội dung tóm lược phục vụ bản demo. Hình minh họa mang tính tái hiện.</p>
+      ${imageCreditMarkup(event, ui.escape)}
       ${event.source && /^https?:\/\//i.test(event.source) ? `<a class="study-source" href="${ui.escape(event.source)}" target="_blank" rel="noopener noreferrer">${ui.icon('external-link', 15)} Mở nguồn tham khảo</a>` : ''}
       ${related.length ? `<section><h3>Khám phá tiếp cùng giai đoạn</h3><div class="study-related">${related.map((item) => `<button data-related="${ui.escape(item.id)}"><strong>${ui.escape(item.year)}</strong><span>${ui.escape(item.name)}</span>${ui.icon('arrow-right', 16)}</button>`).join('')}</div></section>` : ''}
     </article>
@@ -264,7 +266,7 @@ async function renderDashboard(ctx) {
             const total = events.filter((event) => event.periodId === period.id).length;
             const done = events.filter((event) => event.periodId === period.id && learned.has(event.id)).length;
             const percent = total ? Math.round(done / total * 100) : 0;
-            return `<a class="card study-period-row" href="student-timeline.html?period=${encodeURIComponent(period.id)}"><span class="study-period-number">${String(index + 1).padStart(2, '0')}</span><div class="study-period-info"><div class="row"><h3>${ui.escape(period.name)}</h3>${chip(ui, `${period.startYear}–${period.endYear}`)}</div><p>${total} sự kiện <span>·</span> ${done} đã học</p><div class="study-progress-track"><span style="width:${percent}%"></span></div></div><span class="study-percent">${percent}%</span>${ui.icon('arrow-up-right')}</a>`;
+            return `<a class="card study-period-row" href="student-timeline.html?period=${encodeURIComponent(period.id)}"><span class="study-period-number">${String(index + 1).padStart(2, '0')}</span><div class="study-period-info"><div class="row"><h3>${ui.escape(period.name)}</h3>${chip(ui, `${formatHistoricalYear(period.startYear)}–${formatHistoricalYear(period.endYear)}`)}</div><p>${total} sự kiện <span>·</span> ${done} đã học</p><div class="study-progress-track"><span style="width:${percent}%"></span></div></div><span class="study-percent">${percent}%</span>${ui.icon('arrow-up-right')}</a>`;
           }).join('')}
         </div>
       </section>
@@ -294,7 +296,7 @@ async function renderTimeline(ctx, preview = false) {
   root.innerHTML = `
     ${heading(ui, preview ? 'Một chuyến ghé thăm lịch sử' : 'Khám phá lịch sử', 'Mỗi cột mốc, một câu chuyện.', 'Kéo dải thời gian, chạm vào sự kiện và khám phá những điều đã làm nên hôm nay.', `<a href="student-causality.html" class="btn btn-secondary">${ui.icon('git-branch')} Kết nối nhân quả</a>`)}
     ${preview ? '<div class="study-preview-note">Bạn đang xem học liệu mẫu công khai. Chọn tài khoản demo để lưu tiến độ và sổ tay.</div>' : ''}
-    <div class="study-period-tabs" role="group" aria-label="Chọn giai đoạn">${periods.map((period) => `<button class="study-period-tab ${period.id === currentPeriod ? 'active' : ''}" data-period="${ui.escape(period.id)}"><span>${period.startYear}–${period.endYear}</span><strong>${ui.escape(period.name.replace(/^Lịch sử Việt Nam\s*/i, ''))}</strong></button>`).join('')}</div>
+    <div class="study-period-tabs" role="group" aria-label="Chọn giai đoạn">${periods.map((period) => `<button class="study-period-tab ${period.id === currentPeriod ? 'active' : ''}" data-period="${ui.escape(period.id)}"><span>${formatHistoricalYear(period.startYear)}–${formatHistoricalYear(period.endYear)}</span><strong>${ui.escape(period.name.replace(/^Lịch sử Việt Nam\s*/i, ''))}</strong></button>`).join('')}</div>
     <section class="study-timeline-summary" data-period-summary></section>
     <section class="card study-timeline-card">
       <div class="study-timeline-toolbar">
@@ -313,17 +315,17 @@ async function renderTimeline(ctx, preview = false) {
     const period = periods.find((item) => item.id === currentPeriod);
     const filtered = events.filter((event) => (!currentPeriod || event.periodId === currentPeriod) && matchesSearch(event, query));
     const summary = root.querySelector('[data-period-summary]');
-    summary.innerHTML = `<div><p class="eyebrow">${ui.escape(period ? `${period.startYear} — ${period.endYear}` : 'XUYÊN SUỐT LỊCH SỬ')}</p><h2>${ui.escape(period?.name || 'Tất cả giai đoạn')}</h2><p>${ui.escape(period?.description || 'Khám phá các sự kiện theo trình tự thời gian.')}</p></div><span class="study-summary-seal">${ui.icon('landmark', 32)}<strong>${filtered.length}</strong><small>SỰ KIỆN</small></span>`;
+    summary.innerHTML = `<div><p class="eyebrow">${ui.escape(period ? `${formatHistoricalYear(period.startYear)} — ${formatHistoricalYear(period.endYear)}` : 'XUYÊN SUỐT LỊCH SỬ')}</p><h2>${ui.escape(period?.name || 'Tất cả giai đoạn')}</h2><p>${ui.escape(period?.description || 'Khám phá các sự kiện theo trình tự thời gian.')}</p></div><span class="study-summary-seal">${ui.icon('landmark', 32)}<strong>${filtered.length}</strong><small>SỰ KIỆN</small></span>`;
     root.querySelector('[data-event-count]').textContent = `${filtered.length} sự kiện · ${filtered.filter((event) => completed.has(event.id)).length} đã học`;
     if (!filtered.length) {
       container.innerHTML = ui.empty('Chưa tìm thấy mốc thời gian', 'Thử từ khóa khác hoặc chọn một giai đoạn khác.');
     } else if (view === 'list') {
-      container.innerHTML = `<div class="study-event-list">${filtered.map((event) => `<button class="study-event-list-item" data-event="${ui.escape(event.id)}"><span class="study-list-year">${ui.escape(event.year)}</span><div><span class="study-list-date">${ui.escape(dateLabel(event))}</span><h3>${ui.escape(event.name)}</h3><p>${ui.escape(event.description)}</p></div><span class="study-list-mark">${completed.has(event.id) ? ui.icon('check-circle') : ui.icon('arrow-up-right')}</span></button>`).join('')}</div>`;
+      container.innerHTML = `<div class="study-event-list">${filtered.map((event) => `<button class="study-event-list-item" data-event="${ui.escape(event.id)}"><span class="study-list-year">${ui.escape(formatHistoricalYear(event.year))}</span><div><span class="study-list-date">${ui.escape(dateLabel(event))}</span><h3>${ui.escape(event.name)}</h3><p>${ui.escape(event.description)}</p></div><span class="study-list-mark">${completed.has(event.id) ? ui.icon('check-circle') : ui.icon('arrow-up-right')}</span></button>`).join('')}</div>`;
     } else {
       const width = Math.max(1040, filtered.length * 245 * zoom);
       container.innerHTML = `<div class="study-timeline-scroll" tabindex="0" aria-label="Dải thời gian tương tác, cuộn ngang để khám phá"><div class="study-timeline-track" style="width:${width}px"><div class="study-timeline-line"></div>${filtered.map((event, index) => {
         const x = 100 + index * ((width - 200) / Math.max(1, filtered.length - 1));
-        return `<article class="study-timeline-stop ${index % 2 ? 'bottom' : 'top'}" style="left:${x}px"><span class="study-stop-dot ${completed.has(event.id) ? 'learned' : ''}">${completed.has(event.id) ? ui.icon('check', 11) : ''}</span><span class="study-stop-year">${ui.escape(event.year)}</span><button data-event="${ui.escape(event.id)}" class="study-stop-card"><span class="study-stop-date">${ui.escape(dateLabel(event))}</span><h3>${ui.escape(event.name)}</h3><p>${ui.escape(event.description)}</p><span class="study-stop-link">Khám phá ${ui.icon('arrow-up-right', 14)}</span></button></article>`;
+        return `<article class="study-timeline-stop ${index % 2 ? 'bottom' : 'top'}" style="left:${x}px"><span class="study-stop-dot ${completed.has(event.id) ? 'learned' : ''}">${completed.has(event.id) ? ui.icon('check', 11) : ''}</span><span class="study-stop-year">${ui.escape(formatHistoricalYear(event.year))}</span><button data-event="${ui.escape(event.id)}" class="study-stop-card"><span class="study-stop-date">${ui.escape(dateLabel(event))}</span><h3>${ui.escape(event.name)}</h3><p>${ui.escape(event.description)}</p><span class="study-stop-link">Khám phá ${ui.icon('arrow-up-right', 14)}</span></button></article>`;
       }).join('')}<span class="study-timeline-start">BẮT ĐẦU</span><span class="study-timeline-end">TIẾP DIỄN</span></div></div>`;
       const scroll = container.querySelector('.study-timeline-scroll');
       let drag = null;
@@ -352,7 +354,7 @@ async function renderTimeline(ctx, preview = false) {
       if (event) showEvent(event, ctx, events);
     });
     const gallery = root.querySelector('[data-timeline-gallery]');
-    gallery.innerHTML = filtered.slice(0, 3).map((event, index) => `<button class="study-gallery-preview" data-event="${ui.escape(event.id)}"><div class="study-gallery-art art-${index}"><img src="${ui.escape(event.image || './assets/archive.svg')}" alt=""/><span>${ui.escape(event.year)}</span></div><div><p class="eyebrow">${ui.escape(event.location || 'TƯ LIỆU LỊCH SỬ')}</p><h3>${ui.escape(event.name)}</h3><span>Đọc câu chuyện ${ui.icon('arrow-up-right', 15)}</span></div></button>`).join('');
+    gallery.innerHTML = filtered.slice(0, 3).map((event, index) => `<button class="study-gallery-preview" data-event="${ui.escape(event.id)}"><div class="study-gallery-art art-${index}"><img src="${ui.escape(eventImage(event))}" alt=""/><span>${ui.escape(formatHistoricalYear(event.year))}</span></div><div><p class="eyebrow">${ui.escape(event.location || 'TƯ LIỆU LỊCH SỬ')}</p><h3>${ui.escape(event.name)}</h3><span>Đọc câu chuyện ${ui.icon('arrow-up-right', 15)}</span></div></button>`).join('');
     bindEvents(gallery, '[data-event]', (id) => showEvent(events.find((event) => event.id === id), ctx, events));
   }
   root.querySelectorAll('[data-period]').forEach((button) => {
@@ -481,11 +483,11 @@ async function renderCausality(ctx) {
       const mid = (x1 + x2) / 2;
       const highlighted = traced.has(link.fromEventId) && traced.has(link.toEventId);
       return `<g><path d="M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}" fill="none" stroke="${highlighted ? '#9c382f' : '#c3bcaf'}" stroke-width="${highlighted ? 2.4 : 1.5}" marker-end="url(#${highlighted ? 'study-arrow-active' : 'study-arrow'})"/><title>${ui.escape(link.label || 'Dẫn tới')}</title></g>`;
-    }).join('')}</svg>${layout.map((event) => `<button class="study-graph-node ${event.id === selectedId ? 'selected' : ''} ${traced.has(event.id) ? 'traced' : 'faded'}" data-node="${ui.escape(event.id)}" style="left:${event.x}px;top:${event.y}px"><span>${ui.escape(event.year)} ${event.id === selectedId ? ui.icon('focus', 14) : ''}</span><strong>${ui.escape(event.name)}</strong><small>${ui.escape(event.location || 'Sự kiện lịch sử')}</small></button>`).join('')}</div>`;
+    }).join('')}</svg>${layout.map((event) => `<button class="study-graph-node ${event.id === selectedId ? 'selected' : ''} ${traced.has(event.id) ? 'traced' : 'faded'}" data-node="${ui.escape(event.id)}" style="left:${event.x}px;top:${event.y}px"><span>${ui.escape(formatHistoricalYear(event.year))} ${event.id === selectedId ? ui.icon('focus', 14) : ''}</span><strong>${ui.escape(event.name)}</strong><small>${ui.escape(event.location || 'Sự kiện lịch sử')}</small></button>`).join('')}</div>`;
     graph.querySelectorAll('[data-node]').forEach((button) => button.addEventListener('click', () => { selectedId = button.dataset.node; refresh(); }));
     const selected = events.find((event) => event.id === selectedId);
     const connections = relevantLinks.filter((link) => trace === 'forward' ? link.fromEventId === selectedId : link.toEventId === selectedId);
-    inspector.innerHTML = `<p class="eyebrow">ĐANG KHÁM PHÁ</p><span class="study-inspector-year">${ui.escape(selected.year)}</span><h2>${ui.escape(selected.name)}</h2><p>${ui.escape(selected.description)}</p><button class="btn btn-secondary" data-inspector-detail>Đọc hồ sơ sự kiện ${ui.icon('arrow-up-right', 16)}</button><hr/><p class="eyebrow">${trace === 'forward' ? 'NHỮNG CHUYỂN BIẾN TIẾP THEO' : 'NHỮNG YẾU TỐ ĐI TRƯỚC'}</p><div class="study-connection-list">${connections.map((link) => {
+    inspector.innerHTML = `<p class="eyebrow">ĐANG KHÁM PHÁ</p><span class="study-inspector-year">${ui.escape(formatHistoricalYear(selected.year))}</span><h2>${ui.escape(selected.name)}</h2><p>${ui.escape(selected.description)}</p><button class="btn btn-secondary" data-inspector-detail>Đọc hồ sơ sự kiện ${ui.icon('arrow-up-right', 16)}</button><hr/><p class="eyebrow">${trace === 'forward' ? 'NHỮNG CHUYỂN BIẾN TIẾP THEO' : 'NHỮNG YẾU TỐ ĐI TRƯỚC'}</p><div class="study-connection-list">${connections.map((link) => {
       const next = events.find((event) => event.id === (trace === 'forward' ? link.toEventId : link.fromEventId));
       return next ? `<button data-connection="${ui.escape(next.id)}"><span>${ui.escape(link.label || 'Có liên hệ với')}</span><strong>${ui.escape(next.name)}</strong><small>${ui.escape(link.description || '')}</small>${ui.icon('arrow-right', 16)}</button>` : '';
     }).join('') || '<p class="muted">Đây là điểm đầu hoặc cuối của chuỗi học liệu đang chọn.</p>'}</div><div class="study-trace-count">${traced.size} sự kiện trong chuỗi truy vết</div>`;
@@ -736,17 +738,17 @@ async function renderSubmissions(ctx) {
 async function renderGallery(ctx) {
   const { root, api, ui } = ctx;
   const [rawEvents, rawPeriods] = await Promise.all([api.list('events'), api.list('periods')]);
-  const events = sortEvents(active(rawEvents));
+  const events = sortEvents(active(rawEvents)).sort((a,b) => Number(!!curatedEventMedia(b) && !curatedEventMedia(b).contextual) - Number(!!curatedEventMedia(a) && !curatedEventMedia(a).contextual));
   const periods = active(rawPeriods);
   let period = '';
   let query = '';
   let limit = 12;
-  root.innerHTML = `${heading(ui, 'Phòng tư liệu trực quan', 'Nhìn lại những lát cắt thời gian.', 'Bộ sưu tập hồ sơ học tập và minh họa. Mở Bảo tàng số để đọc theo triển lãm, mạng liên hệ hoặc đối chiếu.')}<div class="study-gallery-banner"><div><p class="eyebrow">BỘ SƯU TẬP HỌC LIỆU</p><h2>Lịch sử không chỉ<br>nằm trong trang sách.</h2><p>Chạm vào một hình ảnh để mở câu chuyện phía sau cột mốc.</p></div><img src="./assets/museum-editorial.webp" alt="Ảnh di sản đương đại minh họa không gian, không phải ảnh của sự kiện"/></div><div class="toolbar study-gallery-toolbar"><div class="study-search-wrap">${ui.icon('search', 18)}<input id="gallery-search" type="search" class="search-input" placeholder="Tìm trong phòng tư liệu…" aria-label="Tìm tư liệu"/></div><select id="gallery-period" aria-label="Lọc tư liệu theo giai đoạn">${periodOptions(periods)}</select><span class="muted" data-gallery-count></span></div><div class="study-gallery-grid" data-gallery-grid></div><div class="study-load-more"><button class="btn btn-secondary" data-load-more>Xem thêm câu chuyện ${ui.icon('plus', 17)}</button></div><p class="study-source-note">Hình ảnh trên website là minh họa thiết kế cho bản demo, không phải ảnh tư liệu gốc của sự kiện. Nguồn tham khảo nằm trong hồ sơ từng sự kiện.</p>`;
+  root.innerHTML = `${heading(ui, 'Phòng tư liệu trực quan', 'Nhìn lại những lát cắt thời gian.', 'Ảnh tư liệu, tranh, bản đồ và ảnh di sản có nguồn. Mở từng hồ sơ để đọc chú thích, tác giả và giấy phép.')}<div class="study-gallery-banner"><div><p class="eyebrow">BỘ SƯU TẬP HỌC LIỆU</p><h2>Lịch sử không chỉ<br>nằm trong trang sách.</h2><p>Chạm vào một hình ảnh để mở câu chuyện phía sau cột mốc.</p></div><img src="./assets/museum-editorial.webp" alt="Ảnh di sản đương đại minh họa không gian, không phải ảnh của sự kiện"/></div><div class="toolbar study-gallery-toolbar"><div class="study-search-wrap">${ui.icon('search', 18)}<input id="gallery-search" type="search" class="search-input" placeholder="Tìm trong phòng tư liệu…" aria-label="Tìm tư liệu"/></div><select id="gallery-period" aria-label="Lọc tư liệu theo giai đoạn">${periodOptions(periods)}</select><span class="muted" data-gallery-count></span></div><div class="study-gallery-grid" data-gallery-grid></div><div class="study-load-more"><button class="btn btn-secondary" data-load-more>Xem thêm câu chuyện ${ui.icon('plus', 17)}</button></div><p class="study-source-note">Ảnh được tuyển chọn và lưu cùng website, không cần chờ dịch vụ tìm ảnh. Nhãn tư liệu phân biệt ảnh sự kiện, tranh, bản đồ và ảnh cùng chủ đề. Mở hồ sơ để xem nguồn và giấy phép; ảnh cùng chủ đề không phải bằng chứng trực tiếp của mọi sự kiện.</p>`;
   function refresh() {
     const filtered = events.filter((event) => (!period || event.periodId === period) && matchesSearch(event, query));
     const grid = root.querySelector('[data-gallery-grid]');
     root.querySelector('[data-gallery-count]').textContent = `${filtered.length} câu chuyện`;
-    grid.innerHTML = filtered.slice(0, limit).map((event, index) => `<button class="study-gallery-tile ${index % 7 === 0 ? 'featured' : ''}" data-event="${ui.escape(event.id)}"><div class="study-gallery-tile-art art-${index % 4}"><img loading="lazy" src="${ui.escape(event.image || './assets/archive.svg')}" alt="Minh họa tái hiện bối cảnh"/><span>${ui.escape(event.year)}</span><i>${ui.icon('arrow-up-right', 22)}</i></div><div class="study-gallery-tile-copy"><p class="eyebrow">${ui.escape(event.location || 'LỊCH SỬ VIỆT NAM')}</p><h3>${ui.escape(event.name)}</h3><p>${ui.escape(event.description)}</p><small>${ui.escape(dateLabel(event))}</small></div></button>`).join('') || ui.empty('Chưa tìm thấy tư liệu', 'Thử thay đổi từ khóa hoặc giai đoạn bạn đang chọn.');
+    grid.innerHTML = filtered.slice(0, limit).map((event, index) => `<button class="study-gallery-tile ${index % 7 === 0 ? 'featured' : ''}" data-event="${ui.escape(event.id)}"><div class="study-gallery-tile-art art-${index % 4}"><img loading="lazy" src="${ui.escape(eventImage(event))}" alt="${ui.escape(eventImageAlt(event))}"/><span>${ui.escape(formatHistoricalYear(event.year))}</span><i>${ui.icon('arrow-up-right', 22)}</i></div><div class="study-gallery-tile-copy"><p class="eyebrow">${ui.escape(event.location || 'LỊCH SỬ VIỆT NAM')}</p><h3>${ui.escape(event.name)}</h3><p>${ui.escape(event.description)}</p><small>${ui.escape(dateLabel(event))} · ${ui.escape(curatedEventMedia(event)?.kind || 'Đồ họa minh họa')}${curatedEventMedia(event)?.contextual ? ' · Cùng chủ đề' : ''}</small></div></button>`).join('') || ui.empty('Chưa tìm thấy tư liệu', 'Thử thay đổi từ khóa hoặc giai đoạn bạn đang chọn.');
     root.querySelector('[data-load-more]').hidden = limit >= filtered.length;
     bindEvents(grid, '[data-event]', (id) => showEvent(events.find((event) => event.id === id), ctx, events));
   }
@@ -802,7 +804,7 @@ async function renderNotebook(ctx) {
     const content = root.querySelector('[data-notebook-content]');
     if (tab === 'bookmarks') {
       const saved = bookmarks.map((bookmark) => ({ bookmark, event: events.find((event) => event.id === bookmark.eventId) })).filter((item) => item.event && matchesSearch(item.event, query));
-      content.innerHTML = saved.length ? `<div class="grid-3 study-bookmark-grid">${saved.map(({ bookmark, event }) => `<article class="card study-bookmark-card"><div class="study-bookmark-card-head"><span>${ui.escape(event.year)}</span><button class="btn btn-icon" aria-label="Bỏ lưu ${ui.escape(event.name)}" data-remove-bookmark="${ui.escape(bookmark.id)}">${ui.icon('bookmark-minus', 18)}</button></div><p class="eyebrow">${ui.escape(event.location || 'SỰ KIỆN ĐÃ LƯU')}</p><h3>${ui.escape(event.name)}</h3><p>${ui.escape(event.description)}</p><button class="study-inline-button" data-event="${ui.escape(event.id)}">Mở lại câu chuyện ${ui.icon('arrow-up-right', 16)}</button></article>`).join('')}</div>` : ui.empty(query ? 'Không tìm thấy sự kiện phù hợp' : 'Sổ tay đang chờ câu chuyện đầu tiên', 'Mở một sự kiện trong trục thời gian và chọn “Lưu vào sổ tay”.', '<a class="btn btn-primary" href="student-timeline.html">Khám phá trục thời gian</a>');
+      content.innerHTML = saved.length ? `<div class="grid-3 study-bookmark-grid">${saved.map(({ bookmark, event }) => `<article class="card study-bookmark-card"><div class="study-bookmark-card-head"><span>${ui.escape(formatHistoricalYear(event.year))}</span><button class="btn btn-icon" aria-label="Bỏ lưu ${ui.escape(event.name)}" data-remove-bookmark="${ui.escape(bookmark.id)}">${ui.icon('bookmark-minus', 18)}</button></div><p class="eyebrow">${ui.escape(event.location || 'SỰ KIỆN ĐÃ LƯU')}</p><h3>${ui.escape(event.name)}</h3><p>${ui.escape(event.description)}</p><button class="study-inline-button" data-event="${ui.escape(event.id)}">Mở lại câu chuyện ${ui.icon('arrow-up-right', 16)}</button></article>`).join('')}</div>` : ui.empty(query ? 'Không tìm thấy sự kiện phù hợp' : 'Sổ tay đang chờ câu chuyện đầu tiên', 'Mở một sự kiện trong trục thời gian và chọn “Lưu vào sổ tay”.', '<a class="btn btn-primary" href="student-timeline.html">Khám phá trục thời gian</a>');
       bindEvents(content, '[data-event]', (id) => showEvent(events.find((event) => event.id === id), ctx, events));
       content.querySelectorAll('[data-remove-bookmark]').forEach((button) => button.addEventListener('click', async () => {
         button.disabled = true;
@@ -856,6 +858,7 @@ async function renderNotebook(ctx) {
 }
 
 export async function renderStudent(page, ctx) {
+  await loadMediaManifest();
   switch (page) {
     case 'student-dashboard':
       return renderDashboard(ctx);

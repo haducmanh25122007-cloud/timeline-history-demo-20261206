@@ -1,6 +1,7 @@
 export const routes = [
   ["index", "Khám phá", "compass", "guest"],
   ["museum", "Bảo tàng số", "archive", "guest"],
+  ["curriculum", "Lịch sử THPT", "book", "guest"],
   ["visitor-preview", "Học thử miễn phí", "play", "guest"],
   ["login", "Đăng nhập", "login", "shared"],
   ["register", "Tạo tài khoản", "user", "shared"],

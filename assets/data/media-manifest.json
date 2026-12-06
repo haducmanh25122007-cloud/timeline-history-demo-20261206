@@ -1,0 +1,532 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-06",
+  "policy": "Tư liệu tuyển chọn có nguồn/giấy phép; ảnh cùng chủ đề và ảnh chụp di sản đương đại được ghi rõ, không coi là ảnh trực tiếp của mọi sự kiện.",
+  "items": [
+    {
+      "id": "temple",
+      "title": "Constellation of Literature pavilion - Temple of Literature, Hanoi - DSC04553.JPG",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Khuê Văn Các, Văn Miếu – Quốc Tử Giám, ảnh chụp năm 2014; công trình Khuê Văn Các có niên đại muộn hơn sự kiện lập Văn Miếu năm 1070.",
+      "author": "Daderot",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Constellation_of_Literature_pavilion_-_Temple_of_Literature,_Hanoi_-_DSC04553.JPG",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Constellation_of_Literature_pavilion_-_Temple_of_Literature%2C_Hanoi_-_DSC04553.JPG/960px-Constellation_of_Literature_pavilion_-_Temple_of_Literature%2C_Hanoi_-_DSC04553.JPG",
+      "url": "./assets/history-media/temple.webp",
+      "width": 811,
+      "height": 1120,
+      "bytes": 294900,
+      "dateRecorded": "2014-08-05 21:35:35",
+      "eventIds": [
+        "e3",
+        "e4"
+      ],
+      "periodIds": [
+        "p1"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "independence",
+      "title": "Ba Dinh Square September 2nd, 1945.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "Quảng trường Ba Đình ngày 2/9/1945, trong lễ Tuyên ngôn Độc lập.",
+      "author": "Unknown author Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ba_Dinh_Square_September_2nd,_1945.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Ba_Dinh_Square_September_2nd%2C_1945.jpg/960px-Ba_Dinh_Square_September_2nd%2C_1945.jpg",
+      "url": "./assets/history-media/independence.webp",
+      "width": 960,
+      "height": 1075,
+      "bytes": 84902,
+      "dateRecorded": "Taken on 2 September 1945",
+      "eventIds": [
+        "e48"
+      ],
+      "periodIds": [
+        "p4"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "hcm",
+      "title": "Ho Chi Minh - 1946 Portrait.jpg",
+      "type": "image",
+      "kind": "Ảnh chân dung tư liệu",
+      "caption": "Chân dung Hồ Chí Minh, khoảng năm 1947 theo trường niên đại trong hồ sơ nguồn; tên tệp ghi 1946. Ảnh dùng để nhận diện nhân vật, không chụp các hoạt động thập niên 1920.",
+      "author": "Unknown author Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_-_1946_Portrait.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ho_Chi_Minh_-_1946_Portrait.jpg/960px-Ho_Chi_Minh_-_1946_Portrait.jpg",
+      "url": "./assets/history-media/hcm.webp",
+      "width": 839,
+      "height": 1120,
+      "bytes": 110788,
+      "dateRecorded": "circa 1947 Sources 1 : \"10. Decolonization\" in (in English) (2021) Modern World History , Minnesota : Minnesota Libraries Publishing Project, p. 460 OCLC : 1231463922 . Sources 2 : Access books via Internet Archive",
+      "eventIds": [
+        "e23",
+        "e37",
+        "e42"
+      ],
+      "periodIds": [
+        "p3"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "dienbien",
+      "title": "Victory in Battle of Dien Bien Phu.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu sau trận đánh",
+      "caption": "Bộ đội cắm cờ tại sở chỉ huy Pháp ở Điện Biên Phủ, 1954. Không dùng ảnh để khẳng định khoảnh khắc giao chiến; ảnh biểu tượng sau trận đánh có thể được bố trí chụp lại.",
+      "author": "Vietnam People's Army",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Victory_in_Battle_of_Dien_Bien_Phu.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Victory_in_Battle_of_Dien_Bien_Phu.jpg/960px-Victory_in_Battle_of_Dien_Bien_Phu.jpg",
+      "url": "./assets/history-media/dienbien.webp",
+      "width": 960,
+      "height": 583,
+      "bytes": 65080,
+      "dateRecorded": "1954",
+      "eventIds": [
+        "e58",
+        "e59"
+      ],
+      "periodIds": [
+        "p5"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "trail",
+      "title": "Ho Chi Minh Trail, Khe Sahn, 28 April 1967.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu cùng chủ đề",
+      "caption": "Ảnh đường Trường Sơn ở khu vực Khe Sanh, đề ngày 28/4/1967 trong tên hồ sơ; không phải ảnh ngày mở tuyến năm 1959.",
+      "author": "Archives Branch, USMC History Division",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_Trail,_Khe_Sahn,_28_April_1967.jpg",
+      "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Ho_Chi_Minh_Trail%2C_Khe_Sahn%2C_28_April_1967.jpg",
+      "url": "./assets/history-media/trail.webp",
+      "width": 557,
+      "height": 825,
+      "bytes": 34636,
+      "dateRecorded": "2018-01-15 04:55:59",
+      "eventIds": [
+        "e62"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "paris",
+      "title": "Vietnam peace agreement signing, 27580141, new.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "William Rogers ký Hiệp định Paris ngày 27/1/1973, ảnh Robert LeRoy Knudsen.",
+      "author": "Robert LeRoy Knudsen",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Vietnam_peace_agreement_signing,_27580141,_new.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Vietnam_peace_agreement_signing%2C_27580141%2C_new.jpg/960px-Vietnam_peace_agreement_signing%2C_27580141%2C_new.jpg",
+      "url": "./assets/history-media/paris.webp",
+      "width": 960,
+      "height": 650,
+      "bytes": 67012,
+      "dateRecorded": "1973-01-27",
+      "eventIds": [
+        "e70"
+      ],
+      "periodIds": [
+        "p6"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "saigon",
+      "title": "Independence Palace (9982526683).jpg",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Dinh Độc Lập trong ảnh chụp ngày 28/9/2013 của Gary Todd; dùng để nhận diện địa điểm, không phải ảnh ngày 30/4/1975.",
+      "author": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Independence_Palace_(9982526683).jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Independence_Palace_%289982526683%29.jpg/960px-Independence_Palace_%289982526683%29.jpg",
+      "url": "./assets/history-media/saigon.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 240718,
+      "dateRecorded": "2013-09-28 14:41",
+      "eventIds": [
+        "e72"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "bastille",
+      "title": "Prise de la Bastille.jpg",
+      "type": "image",
+      "kind": "Tranh lịch sử",
+      "caption": "Prise de la Bastille, tranh màu nước Jean-Pierre Houël, 1789, bộ sưu tập Gallica/BnF. Đây là tranh, không phải ảnh chụp.",
+      "author": "Jean-Pierre Houël",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Prise_de_la_Bastille.jpg/960px-Prise_de_la_Bastille.jpg",
+      "url": "./assets/history-media/bastille.webp",
+      "width": 960,
+      "height": 730,
+      "bytes": 153082,
+      "dateRecorded": "1789",
+      "eventIds": [
+        "e85"
+      ],
+      "periodIds": [
+        "p8"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "meiji",
+      "title": "Mutsuhito-Emperor-Meiji-1873.png",
+      "type": "image",
+      "kind": "Ảnh chân dung tư liệu",
+      "caption": "Thiên hoàng Minh Trị, tháng 10/1873, hồ sơ ảnh lưu tại The Metropolitan Museum of Art; không phải ảnh thời điểm khởi đầu Duy tân năm 1868.",
+      "author": "Không ghi trong trường tác giả; xem hồ sơ nguồn",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Mutsuhito-Emperor-Meiji-1873.png",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Mutsuhito-Emperor-Meiji-1873.png/960px-Mutsuhito-Emperor-Meiji-1873.png",
+      "url": "./assets/history-media/meiji.webp",
+      "width": 868,
+      "height": 1120,
+      "bytes": 147144,
+      "dateRecorded": "October 1873 date QS:P571,+1873-10-00T00:00:00Z/10",
+      "eventIds": [
+        "e87"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "armistice",
+      "title": "Armistice Day in London, 11 November 1918 Q47852.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "Đám đông trước Cung điện Buckingham, London, ngày đình chiến 11/11/1918. Hồ sơ Q 47852, Imperial War Museums.",
+      "author": "American official photographer",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Armistice_Day_in_London,_11_November_1918_Q47852.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Armistice_Day_in_London%2C_11_November_1918_Q47852.jpg/960px-Armistice_Day_in_London%2C_11_November_1918_Q47852.jpg",
+      "url": "./assets/history-media/armistice.webp",
+      "width": 960,
+      "height": 696,
+      "bytes": 105298,
+      "dateRecorded": "11 November 1918 (First World War)",
+      "eventIds": [
+        "e90"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "october",
+      "title": "After the capture of the Winter Palace 26 October 1917.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu sau sự kiện",
+      "caption": "Cung điện Mùa Đông sau khi bị chiếm, Petrograd, 1917; ảnh Pyotr Novitsky. Nguồn ghi ngày 26/10 theo lịch cũ và 7/11 trong siêu dữ liệu; không dùng ảnh để suy ra lịch ngày chính xác của thời điểm chụp.",
+      "author": "Pyotr Novitsky",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:After_the_capture_of_the_Winter_Palace_26_October_1917.jpg",
+      "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/After_the_capture_of_the_Winter_Palace_26_October_1917.jpg",
+      "url": "./assets/history-media/october.webp",
+      "width": 800,
+      "height": 591,
+      "bytes": 106226,
+      "dateRecorded": "1917-11-07",
+      "eventIds": [
+        "e89"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "depression",
+      "title": "Lange-MigrantMother02.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu cùng chủ đề",
+      "caption": "Migrant Mother, Dorothea Lange, California, tháng 3/1936; phản ánh đời sống trong Đại khủng hoảng, không chụp phiên sụp đổ chứng khoán năm 1929.",
+      "author": "Dorothea Lange",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Lange-MigrantMother02.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Lange-MigrantMother02.jpg/960px-Lange-MigrantMother02.jpg",
+      "url": "./assets/history-media/depression.webp",
+      "width": 862,
+      "height": 1120,
+      "bytes": 121018,
+      "dateRecorded": "6 March 1936",
+      "eventIds": [
+        "e91"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "china",
+      "title": "Mao Proclaiming New China.JPG",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "Mao Trạch Đông tuyên bố thành lập nước Cộng hòa Nhân dân Trung Hoa ngày 1/10/1949. Tác giả ảnh gốc chưa xác định; tệp Commons do Orihara1 cung cấp.",
+      "author": "Orihara1",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Mao_Proclaiming_New_China.JPG",
+      "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Mao_Proclaiming_New_China.JPG",
+      "url": "./assets/history-media/china.webp",
+      "width": 771,
+      "height": 566,
+      "bytes": 47842,
+      "dateRecorded": "1949-10-01",
+      "eventIds": [
+        "e94"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "africa",
+      "title": "1960 decolonization map.jpg",
+      "type": "image",
+      "kind": "Bản đồ hồi cố",
+      "caption": "Bản đồ Liên Hợp Quốc thể hiện tình hình phi thực dân hóa và thành viên LHQ năm 1960; hồ sơ nguồn ghi thời điểm tạo bản đồ tháng 11/1975.",
+      "author": "United Nations",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:1960_decolonization_map.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/1960_decolonization_map.jpg/960px-1960_decolonization_map.jpg",
+      "url": "./assets/history-media/africa.webp",
+      "width": 960,
+      "height": 664,
+      "bytes": 116650,
+      "dateRecorded": "1975-11",
+      "eventIds": [
+        "e95"
+      ],
+      "periodIds": [
+        "p11"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "bandung",
+      "title": "Asian–African Conference at Bandung April 1955.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "Các đại biểu Hội nghị Á–Phi tại Bandung, tháng 4/1955. Tác giả ảnh chưa xác định; nguồn Nehru Memorial Museum and Library.",
+      "author": "Unknown author Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Asian%E2%80%93African_Conference_at_Bandung_April_1955.jpg",
+      "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Asian%E2%80%93African_Conference_at_Bandung_April_1955.jpg",
+      "url": "./assets/history-media/bandung.webp",
+      "width": 640,
+      "height": 453,
+      "bytes": 55672,
+      "dateRecorded": "1955-04",
+      "eventIds": [
+        "e100"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "pyramids",
+      "title": "All Gizah Pyramids.jpg",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Quần thể kim tự tháp Giza trong ảnh chụp ngày 19/6/2006 của Ricardo Liberato; ảnh di tích còn lại, không phải ảnh thời Ai Cập cổ đại.",
+      "author": "Ricardo Liberato",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg",
+      "url": "./assets/history-media/pyramids.webp",
+      "width": 960,
+      "height": 638,
+      "bytes": 112618,
+      "dateRecorded": "19 June 2006, 14:01 (according to Exif data)",
+      "eventIds": [],
+      "periodIds": [
+        "p9"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "angkor",
+      "title": "Angkor Wat.jpg",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Mặt trước quần thể Angkor Wat, ảnh chụp ngày 25/11/2005 của Bjørn Christian Tørrissen; dùng để tìm hiểu di sản văn minh Khmer, không phải ảnh thời điểm xây dựng.",
+      "author": "Bjørn Christian Tørrissen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/960px-Angkor_Wat.jpg",
+      "url": "./assets/history-media/angkor.webp",
+      "width": 960,
+      "height": 652,
+      "bytes": 186044,
+      "dateRecorded": "2005-11-25",
+      "eventIds": [],
+      "periodIds": [
+        "p12"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "cern",
+      "title": "First Web Server.jpg",
+      "type": "image",
+      "kind": "Ảnh hiện vật đương đại",
+      "caption": "Máy tính NeXT từng dùng làm máy chủ Web đầu tiên, trưng bày tại CERN trong ảnh ngày 10/8/2005 của Coolcaesar; không phải ảnh thời điểm đề xuất Web năm 1989.",
+      "author": "User:Coolcaesar at en.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/960px-First_Web_Server.jpg",
+      "url": "./assets/history-media/cern.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 85886,
+      "dateRecorded": "2005-08-10",
+      "eventIds": [
+        "e104"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "steam",
+      "title": "Boulton & Watt steam engine, Sydney Powerhouse Museum, 2014 (15240699214).jpg",
+      "type": "image",
+      "kind": "Ảnh hiện vật đương đại",
+      "caption": "Máy hơi nước Boulton & Watt chế tạo năm 1785, trong ảnh tại Powerhouse Museum ngày 14/10/2014 của David Maciulaitis; ảnh hiện vật, không phải ảnh thế kỷ XVIII.",
+      "author": "David Maciulaitis from Auckland, New Zealand",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Boulton_%26_Watt_steam_engine,_Sydney_Powerhouse_Museum,_2014_(15240699214).jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Boulton_%26_Watt_steam_engine%2C_Sydney_Powerhouse_Museum%2C_2014_%2815240699214%29.jpg/960px-Boulton_%26_Watt_steam_engine%2C_Sydney_Powerhouse_Museum%2C_2014_%2815240699214%29.jpg",
+      "url": "./assets/history-media/steam.webp",
+      "width": 960,
+      "height": 643,
+      "bytes": 98864,
+      "dateRecorded": "2014-11-24 11:11",
+      "eventIds": [],
+      "periodIds": [
+        "p10"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "tourane",
+      "title": "French ships at Danang 1858.jpg",
+      "type": "image",
+      "kind": "Tranh tư liệu",
+      "caption": "Tàu chiến Pháp tại Đà Nẵng năm 1858, tranh tư liệu từ hồ sơ Commons; tác giả chưa xác định. Đây là tranh, không phải ảnh chụp.",
+      "author": "Unknown author Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:French_ships_at_Danang_1858.jpg",
+      "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/French_ships_at_Danang_1858.jpg",
+      "url": "./assets/history-media/tourane.webp",
+      "width": 855,
+      "height": 420,
+      "bytes": 89560,
+      "dateRecorded": "between 1858 and 1859 date QS:P,+1858-00-00T00:00:00Z/8,P1319,+1858-00-00T00:00:00Z/9,P1326,+1859-00-00T00:00:00Z/9",
+      "eventIds": [
+        "e13"
+      ],
+      "periodIds": [
+        "p2"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "bronze",
+      "title": "Dong Son Bronze Drum 19.jpg",
+      "type": "image",
+      "kind": "Ảnh hiện vật đương đại",
+      "caption": "Trống đồng Đông Sơn trong ảnh Gary Todd tại Bảo tàng Lịch sử Quốc gia Việt Nam; ảnh trưng bày hiện vật, không phải ảnh đời sống thời Văn Lang – Âu Lạc.",
+      "author": "Gary Todd",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Dong_Son_Bronze_Drum_19.jpg",
+      "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Dong_Son_Bronze_Drum_19.jpg/960px-Dong_Son_Bronze_Drum_19.jpg",
+      "url": "./assets/history-media/bronze.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 87388,
+      "dateRecorded": "2012-11-28 11:23:10",
+      "eventIds": [],
+      "periodIds": [
+        "p13"
+      ],
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "apollo",
+      "title": "AS11-40-5903",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "Buzz Aldrin trên Mặt Trăng trong nhiệm vụ Apollo 11 năm 1969; ảnh Neil Armstrong, NASA, khung phim AS11-40-5903. Không nhầm người trong ảnh với người chụp.",
+      "author": "NASA / Neil Armstrong",
+      "license": "NASA — phạm vi công cộng (Hoa Kỳ)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/kippsphotos/apollo.html",
+      "remoteUrl": "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~medium.jpg",
+      "url": "./assets/history-media/apollo.webp",
+      "eventIds": [
+        "e102"
+      ],
+      "periodIds": [],
+      "bytes": 190016,
+      "width": 1120,
+      "height": 1093,
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "hue",
+      "title": "Ngọ Môn, Hoàng thành Huế",
+      "type": "image",
+      "kind": "Ảnh di sản đương đại",
+      "caption": "Ảnh kiến trúc đương đại: Ngọ Môn, Huế — Lưu Ly, 03/06/2012. CC BY-SA 3.0; đã thu nhỏ và chuyển WebP. Không phải ảnh tư liệu của các sự kiện trên dòng thời gian.",
+      "author": "Lưu Ly",
+      "source": "https://commons.wikimedia.org/wiki/File:Ngo_Mon.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "./assets/history-media/hue.webp",
+      "eventIds": [
+        "e80"
+      ],
+      "periodIds": [
+        "p7"
+      ],
+      "bytes": 99566,
+      "width": 1120,
+      "height": 369,
+      "changes": "Thu nhỏ theo tỷ lệ tối đa 1120 px, chuyển WebP; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    }
+  ]
+}
