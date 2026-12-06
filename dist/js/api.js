@@ -3,7 +3,7 @@
  * All mutations stay inside this browser. This module never sends submissions
  * to a school, LMS, teacher account, or a remote API.
  */
-import { upgradeCatalog } from './catalog-upgrade.js?v=4.3.0';
+import { upgradeCatalog } from './catalog-upgrade.js?v=4.4.0';
 
 const DATABASE_KEY = 'timeline-demo-database-v1';
 const SESSION_KEY = 'timeline-demo-session-v1';

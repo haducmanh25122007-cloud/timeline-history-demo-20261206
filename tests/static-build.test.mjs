@@ -8,6 +8,7 @@ import { routes } from '../js/routes.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const requiredPages = [
+  'exam-prep',
   'index', 'visitor-preview', 'register', 'login', 'forgot-password',
   'student-dashboard', 'student-timeline', 'student-causality',
   'student-quiz', 'student-submission',

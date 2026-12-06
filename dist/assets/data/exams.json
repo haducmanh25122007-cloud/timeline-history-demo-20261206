@@ -1,0 +1,1899 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07",
+  "scoringSource": {
+    "name": "Cách tính điểm trắc nghiệm từ 2025",
+    "url": "https://vnexpress.net/thi-sinh-tam-tu-vi-cach-tinh-diem-trac-nghiem-moi-4813196.html"
+  },
+  "papers": [
+    {
+      "id": "thpt-2026",
+      "year": 2026,
+      "code": "0841",
+      "curriculum": "2018",
+      "title": "Đề thi tốt nghiệp THPT 2026 · Lịch sử",
+      "durationMinutes": 50,
+      "questionCount": 28,
+      "format": "24 câu chọn một đáp án + 4 câu đúng/sai (mỗi câu 4 ý)",
+      "source": {
+        "name": "Báo điện tử Chính phủ",
+        "url": "https://xaydungchinhsach.chinhphu.vn/thi-tot-nghiep-thpt-2026-de-thi-mon-lich-su-va-goi-y-dap-an-119260612112703181.htm"
+      },
+      "answerSource": {
+        "name": "Đáp án Bộ GD&ĐT được công bố",
+        "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/20/7dapanlichsu-17819196914721970859491.pdf"
+      },
+      "answerKind": "official",
+      "notes": "Đề gốc và PDF đáp án chính thức. Có phiếu trả lời 50 phút trên TimeLine.",
+      "practiceId": "thpt-2026-0841"
+    },
+    {
+      "id": "thpt-2025",
+      "year": 2025,
+      "code": "0827",
+      "curriculum": "2018",
+      "title": "Đề thi tốt nghiệp THPT 2025 · Lịch sử",
+      "durationMinutes": 50,
+      "questionCount": 28,
+      "format": "24 câu chọn một đáp án + 4 câu đúng/sai (mỗi câu 4 ý)",
+      "source": {
+        "name": "VnExpress",
+        "url": "https://vnexpress.net/de-mon-su-thi-tot-nghiep-thpt-2025-4906326.html"
+      },
+      "answerSource": {
+        "name": "Đáp án Bộ GD&ĐT được công bố",
+        "url": "https://vnexpress.net/dap-an-chinh-thuc-11-mon-thi-tot-nghiep-thpt-2025-4908021-p8.html"
+      },
+      "answerKind": "official",
+      "notes": "Đề theo chương trình 2018. Trang đáp án chính thức có nhiều mã; chọn đúng 0827 khi đối chiếu."
+    },
+    {
+      "id": "thpt-2024",
+      "year": 2024,
+      "code": "319",
+      "curriculum": "2006",
+      "title": "Đề thi tốt nghiệp THPT 2024 · Lịch sử",
+      "durationMinutes": 50,
+      "questionCount": 40,
+      "format": "40 câu trắc nghiệm, mỗi câu 4 lựa chọn",
+      "source": {
+        "name": "Báo điện tử Chính phủ",
+        "url": "https://xaydungchinhsach.chinhphu.vn/thi-tot-nghiep-thpt-2024-de-thi-goi-y-dap-an-mon-lich-su-119240628130122299.htm"
+      },
+      "answerSource": {
+        "name": "Đáp án Bộ GD&ĐT được công bố",
+        "url": "https://xaydungchinhsach.chinhphu.vn/thi-tot-nghiep-thpt-2024-de-thi-goi-y-dap-an-mon-lich-su-119240628130122299.htm"
+      },
+      "answerKind": "official",
+      "notes": "Báo điện tử Chính phủ đăng đề mã 319 và bảng đáp án Bộ GD&ĐT. Cấu trúc cũ để tham khảo kiến thức."
+    },
+    {
+      "id": "thpt-2023",
+      "year": 2023,
+      "code": "310",
+      "curriculum": "2006",
+      "title": "Đề thi tốt nghiệp THPT 2023 · Lịch sử",
+      "durationMinutes": 50,
+      "questionCount": 40,
+      "format": "40 câu trắc nghiệm, mỗi câu 4 lựa chọn",
+      "source": {
+        "name": "VnExpress",
+        "url": "https://vnexpress.net/de-va-dap-an-mon-lich-su-thi-tot-nghiep-thpt-4621627.html"
+      },
+      "answerSource": {
+        "name": "Gợi ý đáp án tham khảo tại VnExpress",
+        "url": "https://vnexpress.net/de-va-dap-an-mon-lich-su-thi-tot-nghiep-thpt-4621627-p2.html"
+      },
+      "answerKind": "reference",
+      "notes": "Đề gốc mã 310. Bảng trên trang báo là đáp án cập nhật/tham khảo; chưa gắn nhãn đáp án chính thức của Bộ."
+    },
+    {
+      "id": "thpt-2022",
+      "year": 2022,
+      "code": "323",
+      "curriculum": "2006",
+      "title": "Đề thi tốt nghiệp THPT 2022 · Lịch sử",
+      "durationMinutes": 50,
+      "questionCount": 40,
+      "format": "40 câu trắc nghiệm, mỗi câu 4 lựa chọn",
+      "source": {
+        "name": "VnExpress",
+        "url": "https://vnexpress.net/de-va-goi-y-dap-an-24-ma-de-lich-su-tot-nghiep-thpt-4485196.html"
+      },
+      "answerSource": {
+        "name": "Gợi ý đáp án tham khảo tại VnExpress",
+        "url": "https://vnexpress.net/de-va-goi-y-dap-an-24-ma-de-lich-su-tot-nghiep-thpt-4485196.html"
+      },
+      "answerKind": "reference",
+      "notes": "Đề gốc và gợi ý đáp án của Tuyensinh247 đăng trên VnExpress; đây là đáp án tham khảo."
+    }
+  ],
+  "practices": [
+    {
+      "id": "thpt-2026-0841",
+      "title": "Đề tốt nghiệp 2026 · Mã 0841",
+      "year": 2026,
+      "code": "0841",
+      "kind": "official",
+      "curriculum": "2018",
+      "durationMinutes": 50,
+      "answerSheet": true,
+      "description": "Làm đề thật bằng ảnh trang đề gốc và phiếu trả lời. Đọc từng trang đề, chọn A–D hoặc Đúng/Sai trên phiếu. Chấm theo bảng đáp án chính thức của Bộ GD&ĐT, đúng mã 0841.",
+      "source": {
+        "name": "Báo điện tử Chính phủ · Đề Bộ GD&ĐT",
+        "url": "https://xaydungchinhsach.chinhphu.vn/thi-tot-nghiep-thpt-2026-de-thi-mon-lich-su-va-goi-y-dap-an-119260612112703181.htm"
+      },
+      "answerSource": {
+        "name": "Bộ GD&ĐT · PDF đáp án, trang 2, cột 0841",
+        "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/20/7dapanlichsu-17819196914721970859491.pdf"
+      },
+      "paperPages": [
+        {
+          "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/12/lichsu1-1781237640753705363530.jpg",
+          "alt": "Đề Lịch sử tốt nghiệp THPT 2026 · Mã 0841 · Trang 1/4"
+        },
+        {
+          "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/12/lichsu2-1781237665827838285156.jpg",
+          "alt": "Đề Lịch sử tốt nghiệp THPT 2026 · Mã 0841 · Trang 2/4"
+        },
+        {
+          "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/12/lichsu3-1781237689331878662506.jpg",
+          "alt": "Đề Lịch sử tốt nghiệp THPT 2026 · Mã 0841 · Trang 3/4"
+        },
+        {
+          "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/6/12/lichsu4-1781237725421879676900.jpg",
+          "alt": "Đề Lịch sử tốt nghiệp THPT 2026 · Mã 0841 · Trang 4/4"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "prompt": "Câu 1 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 3,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 1: D. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "prompt": "Câu 2 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 3,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 2: D. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "prompt": "Câu 3 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 3: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "prompt": "Câu 4 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 4: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "prompt": "Câu 5 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 2,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 5: C. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "prompt": "Câu 6 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 0,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 6: A. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q7",
+          "type": "mcq",
+          "prompt": "Câu 7 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 2,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 7: C. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q8",
+          "type": "mcq",
+          "prompt": "Câu 8 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 8: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q9",
+          "type": "mcq",
+          "prompt": "Câu 9 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 9: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q10",
+          "type": "mcq",
+          "prompt": "Câu 10 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 2,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 10: C. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q11",
+          "type": "mcq",
+          "prompt": "Câu 11 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 11: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q12",
+          "type": "mcq",
+          "prompt": "Câu 12 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 0,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 12: A. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q13",
+          "type": "mcq",
+          "prompt": "Câu 13 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 13: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q14",
+          "type": "mcq",
+          "prompt": "Câu 14 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 14: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q15",
+          "type": "mcq",
+          "prompt": "Câu 15 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 2,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 15: C. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q16",
+          "type": "mcq",
+          "prompt": "Câu 16 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 2,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 16: C. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q17",
+          "type": "mcq",
+          "prompt": "Câu 17 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 0,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 17: A. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q18",
+          "type": "mcq",
+          "prompt": "Câu 18 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 18: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q19",
+          "type": "mcq",
+          "prompt": "Câu 19 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 2,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 19: C. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q20",
+          "type": "mcq",
+          "prompt": "Câu 20 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 0,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 20: A. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q21",
+          "type": "mcq",
+          "prompt": "Câu 21 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 3,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 21: D. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q22",
+          "type": "mcq",
+          "prompt": "Câu 22 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 0,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 22: A. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q23",
+          "type": "mcq",
+          "prompt": "Câu 23 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 3,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 23: D. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "q24",
+          "type": "mcq",
+          "prompt": "Câu 24 · Phần I",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanation": "Đáp án chính thức mã 0841, Phần I câu 24: B. Xem nguyên văn câu hỏi trong ảnh đề gốc và đối chiếu bảng đáp án Bộ GD&ĐT."
+        },
+        {
+          "id": "tf1",
+          "type": "true-false",
+          "prompt": "Câu 1 · Phần II",
+          "statements": [
+            {
+              "text": "Ý a) · Xem mệnh đề trong đề gốc",
+              "answer": true,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 1, ý a: Đúng."
+            },
+            {
+              "text": "Ý b) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 1, ý b: Sai."
+            },
+            {
+              "text": "Ý c) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 1, ý c: Sai."
+            },
+            {
+              "text": "Ý d) · Xem mệnh đề trong đề gốc",
+              "answer": true,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 1, ý d: Đúng."
+            }
+          ],
+          "explanation": "Đối chiếu PDF đáp án chính thức, trang 2, cột 0841. TimeLine chấm phiếu trả lời; không thay thế lời giải chi tiết của giáo viên."
+        },
+        {
+          "id": "tf2",
+          "type": "true-false",
+          "prompt": "Câu 2 · Phần II",
+          "statements": [
+            {
+              "text": "Ý a) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 2, ý a: Sai."
+            },
+            {
+              "text": "Ý b) · Xem mệnh đề trong đề gốc",
+              "answer": true,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 2, ý b: Đúng."
+            },
+            {
+              "text": "Ý c) · Xem mệnh đề trong đề gốc",
+              "answer": true,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 2, ý c: Đúng."
+            },
+            {
+              "text": "Ý d) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 2, ý d: Sai."
+            }
+          ],
+          "explanation": "Đối chiếu PDF đáp án chính thức, trang 2, cột 0841. TimeLine chấm phiếu trả lời; không thay thế lời giải chi tiết của giáo viên."
+        },
+        {
+          "id": "tf3",
+          "type": "true-false",
+          "prompt": "Câu 3 · Phần II",
+          "statements": [
+            {
+              "text": "Ý a) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 3, ý a: Sai."
+            },
+            {
+              "text": "Ý b) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 3, ý b: Sai."
+            },
+            {
+              "text": "Ý c) · Xem mệnh đề trong đề gốc",
+              "answer": true,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 3, ý c: Đúng."
+            },
+            {
+              "text": "Ý d) · Xem mệnh đề trong đề gốc",
+              "answer": true,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 3, ý d: Đúng."
+            }
+          ],
+          "explanation": "Đối chiếu PDF đáp án chính thức, trang 2, cột 0841. TimeLine chấm phiếu trả lời; không thay thế lời giải chi tiết của giáo viên."
+        },
+        {
+          "id": "tf4",
+          "type": "true-false",
+          "prompt": "Câu 4 · Phần II",
+          "statements": [
+            {
+              "text": "Ý a) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 4, ý a: Sai."
+            },
+            {
+              "text": "Ý b) · Xem mệnh đề trong đề gốc",
+              "answer": true,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 4, ý b: Đúng."
+            },
+            {
+              "text": "Ý c) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 4, ý c: Sai."
+            },
+            {
+              "text": "Ý d) · Xem mệnh đề trong đề gốc",
+              "answer": false,
+              "explanation": "Bảng đáp án chính thức mã 0841, Phần II câu 4, ý d: Sai."
+            }
+          ],
+          "explanation": "Đối chiếu PDF đáp án chính thức, trang 2, cột 0841. TimeLine chấm phiếu trả lời; không thay thế lời giải chi tiết của giáo viên."
+        }
+      ]
+    },
+    {
+      "id": "luyen-2018-01",
+      "title": "Luyện cấu trúc 2018 · Bộ 01",
+      "kind": "authored",
+      "curriculum": "2018",
+      "durationMinutes": 50,
+      "description": "Bộ câu hỏi tự biên soạn theo học liệu TimeLine; không phải đề thi chính thức. Gồm 24 câu chọn một đáp án và 4 nhóm đúng/sai để luyện cấu trúc chương trình 2018. Đáp án và giải thích phục vụ tự học; đối chiếu SGK và giáo viên khi ôn tập chính thức.",
+      "questions": [
+        {
+          "id": "c18-01",
+          "type": "mcq",
+          "prompt": "Khi xuất hiện tư liệu mới đáng tin cậy, người nghiên cứu lịch sử nên làm gì?",
+          "options": [
+            "Đối chiếu và xem xét bổ sung nhận thức về quá khứ",
+            "Bỏ qua vì mọi nhận thức đã hoàn tất",
+            "Thay đổi chính sự kiện đã xảy ra",
+            "Chỉ chấp nhận thông tin trùng ý kiến cá nhân"
+          ],
+          "answer": 0,
+          "explanation": "Bài g10-01 phân biệt quá khứ đã diễn ra với nhận thức lịch sử: hiểu biết có thể được bổ sung bằng chứng cứ.",
+          "topic": "Phương pháp sử học",
+          "lessonId": "g10-01",
+          "evidenceEventIds": []
+        },
+        {
+          "id": "c18-02",
+          "type": "mcq",
+          "prompt": "Đặc điểm nào gắn với cách mạng công nghiệp lần thứ nhất?",
+          "options": [
+            "Mạng Internet và trí tuệ nhân tạo",
+            "Chỉ sử dụng sản xuất thủ công gia đình",
+            "Điện tử và máy tính trở thành nền tảng chính",
+            "Cơ giới hóa và động cơ hơi nước"
+          ],
+          "answer": 3,
+          "explanation": "Bài g10-10 nêu cơ giới hóa khởi đầu mạnh ở Anh, cùng máy móc, nhà máy và động cơ hơi nước.",
+          "topic": "Cách mạng công nghiệp",
+          "lessonId": "g10-10",
+          "evidenceEventIds": []
+        },
+        {
+          "id": "c18-03",
+          "type": "mcq",
+          "prompt": "Liên hợp quốc được thành lập sau Chiến tranh thế giới thứ hai chủ yếu nhằm mục đích nào?",
+          "options": [
+            "Trở thành chính phủ duy nhất cai quản mọi quốc gia",
+            "Xóa bỏ ngay mọi khác biệt lợi ích",
+            "Thúc đẩy hòa bình, an ninh và hợp tác quốc tế",
+            "Thay thế toàn bộ tổ chức khu vực"
+          ],
+          "answer": 2,
+          "explanation": "Bài g12-01 xác định mục đích hòa bình, an ninh và hợp tác; Liên hợp quốc không phải chính phủ toàn cầu.",
+          "topic": "Liên hợp quốc",
+          "lessonId": "g12-01",
+          "evidenceEventIds": [
+            "e93"
+          ]
+        },
+        {
+          "id": "c18-04",
+          "type": "mcq",
+          "prompt": "Trong các biểu hiện sau, đâu là biểu hiện của Chiến tranh lạnh?",
+          "options": [
+            "Mọi quốc gia ngừng cạnh tranh chiến lược",
+            "Chạy đua vũ trang và hình thành liên minh đối đầu",
+            "Không xảy ra chiến tranh cục bộ",
+            "Mọi nước cùng thuộc một khối quân sự"
+          ],
+          "answer": 1,
+          "explanation": "Bài g12-02 trình bày Chiến tranh lạnh qua liên minh, chạy đua vũ trang, cạnh tranh kinh tế, tư tưởng và chiến tranh cục bộ.",
+          "topic": "Quan hệ quốc tế",
+          "lessonId": "g12-02",
+          "evidenceEventIds": [
+            "e118",
+            "e119"
+          ]
+        },
+        {
+          "id": "c18-05",
+          "type": "mcq",
+          "prompt": "Nhóm nước nào gồm đầy đủ năm thành viên sáng lập ASEAN năm 1967?",
+          "options": [
+            "Việt Nam, Lào, Campuchia, Myanmar, Brunei",
+            "Indonesia, Malaysia, Philippines, Singapore, Thái Lan",
+            "Indonesia, Việt Nam, Singapore, Lào, Thái Lan",
+            "Malaysia, Philippines, Trung Quốc, Nhật Bản, Singapore"
+          ],
+          "answer": 1,
+          "explanation": "Bài g12-04 và hồ sơ e126 ghi năm nước ký Tuyên bố Bangkok là Indonesia, Malaysia, Philippines, Singapore và Thái Lan.",
+          "topic": "ASEAN",
+          "lessonId": "g12-04",
+          "evidenceEventIds": [
+            "e126"
+          ]
+        },
+        {
+          "id": "c18-06",
+          "type": "mcq",
+          "prompt": "Việt Nam gia nhập ASEAN năm 1995 với tư cách thành viên thứ mấy?",
+          "options": [
+            "Thứ bảy",
+            "Thứ năm",
+            "Thứ mười",
+            "Thứ mười một"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e82 ghi Việt Nam là thành viên thứ bảy ngày 28/7/1995; phân biệt số thứ tự gia nhập với số thành viên ở thời điểm khác.",
+          "topic": "ASEAN",
+          "lessonId": "g12-04",
+          "evidenceEventIds": [
+            "e82"
+          ]
+        },
+        {
+          "id": "c18-07",
+          "type": "mcq",
+          "prompt": "Cộng đồng ASEAN phát triển trên ba trụ cột nào?",
+          "options": [
+            "Quân sự, thuộc địa, tôn giáo",
+            "Khai khoáng, hàng không, tài chính",
+            "Chỉ kinh tế, không có các mặt hợp tác khác",
+            "Chính trị – an ninh, kinh tế, văn hóa – xã hội"
+          ],
+          "answer": 3,
+          "explanation": "Bài g12-05 xác định ba trụ cột có quan hệ với nhau: chính trị – an ninh, kinh tế và văn hóa – xã hội.",
+          "topic": "ASEAN",
+          "lessonId": "g12-05",
+          "evidenceEventIds": []
+        },
+        {
+          "id": "c18-08",
+          "type": "mcq",
+          "prompt": "Bài học nào phù hợp từ quá trình chuẩn bị và thắng lợi Cách mạng tháng Tám năm 1945?",
+          "options": [
+            "Chờ thời cơ mà không cần tổ chức lực lượng",
+            "Chỉ dựa vào quyết định của các nước lớn",
+            "Kết hợp xây dựng lực lượng với nhận định và chớp thời cơ",
+            "Giành chính quyền đồng nghĩa không cần bảo vệ độc lập"
+          ],
+          "answer": 2,
+          "explanation": "Bài g12-06 đặt thắng lợi trong quan hệ giữa chuẩn bị lực lượng, vai trò Việt Minh và chớp thời cơ cuối chiến tranh thế giới.",
+          "topic": "Cách mạng tháng Tám",
+          "lessonId": "g12-06",
+          "evidenceEventIds": [
+            "e43",
+            "e46",
+            "e47"
+          ]
+        },
+        {
+          "id": "c18-09",
+          "type": "mcq",
+          "prompt": "Sự kiện ngày 2/9/1945 có ý nghĩa trực tiếp nào?",
+          "options": [
+            "Hoàn thành thống nhất nhà nước sau năm 1975",
+            "Kết thúc kháng chiến chống Pháp 1945–1954",
+            "Tuyên bố sự ra đời của nước Việt Nam Dân chủ Cộng hòa",
+            "Đưa Việt Nam trở thành thành viên Liên hợp quốc"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e48 và bài g12-06 xác định Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa; nhiệm vụ bảo vệ độc lập tiếp tục.",
+          "topic": "Cách mạng tháng Tám",
+          "lessonId": "g12-06",
+          "evidenceEventIds": [
+            "e48"
+          ]
+        },
+        {
+          "id": "c18-10",
+          "type": "mcq",
+          "prompt": "Bầu Quốc hội đầu tiên và thông qua Hiến pháp đầu tiên năm 1946 có điểm chung nào?",
+          "options": [
+            "Đều là thắng lợi quân sự trên chiến trường",
+            "Góp phần xây dựng cơ sở pháp lý cho nhà nước mới",
+            "Đều diễn ra sau Hiệp định Genève 1954",
+            "Đều trực tiếp kết thúc Chiến tranh lạnh"
+          ],
+          "answer": 1,
+          "explanation": "Hồ sơ e49 nêu Tổng tuyển cử củng cố cơ sở pháp lý; e51 xác định Hiến pháp đặt nền tảng hiến định cho nhà nước.",
+          "topic": "Nhà nước Việt Nam 1945–1946",
+          "lessonId": "g12-07",
+          "evidenceEventIds": [
+            "e49",
+            "e51"
+          ]
+        },
+        {
+          "id": "c18-11",
+          "type": "mcq",
+          "prompt": "Nhận định nào đúng về vai trò hậu phương trong kháng chiến chống Pháp?",
+          "options": [
+            "Góp phần bảo đảm nhân lực, vật lực và tổ chức chiến đấu",
+            "Không có liên hệ với thắng lợi quân sự",
+            "Chỉ tồn tại sau chiến thắng Điện Biên Phủ",
+            "Làm cho mọi hỗ trợ quốc tế trở nên không thể"
+          ],
+          "answer": 0,
+          "explanation": "Bài g12-07 cho thấy thắng lợi quân sự gắn với hậu phương, hậu cần, tổ chức và điều kiện hỗ trợ quốc tế.",
+          "topic": "Kháng chiến chống Pháp",
+          "lessonId": "g12-07",
+          "evidenceEventIds": []
+        },
+        {
+          "id": "c18-12",
+          "type": "mcq",
+          "prompt": "Nội dung nào thể hiện kết hợp quân sự với ngoại giao năm 1954?",
+          "options": [
+            "Genève được ký trước khi Chiến tranh thế giới thứ hai kết thúc",
+            "Quân sự và ngoại giao không tác động lẫn nhau",
+            "Điện Biên Phủ trực tiếp dẫn tới việc gia nhập ASEAN",
+            "Thắng lợi Điện Biên Phủ tác động mạnh tới đàm phán Genève"
+          ],
+          "answer": 3,
+          "explanation": "Hồ sơ e59 và bài g12-07 nêu thắng lợi quân sự tạo cơ sở cho đàm phán; Genève còn chịu tác động của chính trị và quốc tế.",
+          "topic": "Kháng chiến chống Pháp",
+          "lessonId": "g12-07",
+          "evidenceEventIds": [
+            "e59",
+            "e60"
+          ]
+        },
+        {
+          "id": "c18-13",
+          "type": "mcq",
+          "prompt": "Trong giai đoạn 1954–1975, vai trò nào gắn với miền Bắc Việt Nam?",
+          "options": [
+            "Không chịu bất kỳ tác động nào của chiến tranh",
+            "Hoàn thành hội nhập ASEAN từ năm 1954",
+            "Chỉ thực hiện nhiệm vụ ở châu Âu",
+            "Xây dựng hậu phương, chi viện miền Nam và chống chiến tranh phá hoại"
+          ],
+          "answer": 3,
+          "explanation": "Bài g12-08 xác định miền Bắc vừa xây dựng, làm hậu phương vừa chịu chiến tranh phá hoại; nhiệm vụ hai miền gắn bó với nhau.",
+          "topic": "Kháng chiến chống Mỹ",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e62"
+          ]
+        },
+        {
+          "id": "c18-14",
+          "type": "mcq",
+          "prompt": "Tổ chức tuyến đường Trường Sơn từ năm 1959 cho thấy điều gì về quan hệ hậu phương – tiền tuyến?",
+          "options": [
+            "Hai miền không có liên hệ với nhau",
+            "Ngoại giao thay thế hoàn toàn hậu cần",
+            "Chi viện chiến lược là một điều kiện quan trọng của kháng chiến",
+            "Chiến tranh chỉ phụ thuộc vào một trận đánh"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e62 ghi tuyến vận tải chi viện miền Nam, phản ánh vai trò hậu cần và sự liên kết hậu phương với tiền tuyến.",
+          "topic": "Kháng chiến chống Mỹ",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e62"
+          ]
+        },
+        {
+          "id": "c18-15",
+          "type": "mcq",
+          "prompt": "Đâu là nhận định đúng khi so sánh Hiệp định Paris năm 1973 với thắng lợi mùa Xuân năm 1975?",
+          "options": [
+            "Là hai tên gọi của cùng một sự kiện",
+            "Là hai mốc khác nhau trong tiến trình kết thúc chiến tranh",
+            "Đều hoàn thành thống nhất nhà nước vào năm 1973",
+            "Đều diễn ra trước Hiệp định Genève"
+          ],
+          "answer": 1,
+          "explanation": "Bài g12-08 phân biệt Paris năm 1973 với thắng lợi năm 1975; thống nhất nhà nước hoàn thành năm 1976.",
+          "topic": "Kháng chiến chống Mỹ",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e70",
+            "e72",
+            "e74"
+          ]
+        },
+        {
+          "id": "c18-16",
+          "type": "mcq",
+          "prompt": "Trình tự nào đúng theo thời gian?",
+          "options": [
+            "Genève 1954 → Paris 1973 → thắng lợi mùa Xuân 1975",
+            "Paris 1973 → Genève 1954 → thắng lợi mùa Xuân 1975",
+            "Thắng lợi mùa Xuân 1975 → Paris 1973 → Genève 1954",
+            "Genève 1954 → thắng lợi mùa Xuân 1975 → Paris 1973"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e60, e70 và e72 lần lượt gắn với 1954, 1973, 1975; xác định đúng thời gian là cơ sở phân tích quan hệ sự kiện.",
+          "topic": "Tiến trình lịch sử Việt Nam",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e60",
+            "e70",
+            "e72"
+          ]
+        },
+        {
+          "id": "c18-17",
+          "type": "mcq",
+          "prompt": "Quốc hội khóa VI quyết định tên nước năm 1976 đánh dấu điều gì?",
+          "options": [
+            "Hoàn thành thống nhất đất nước về mặt nhà nước",
+            "Khởi đầu kháng chiến chống Pháp",
+            "Bắt đầu thành lập ASEAN",
+            "Kết thúc Chiến tranh thế giới thứ hai"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e73, e74 xác định Tổng tuyển cử chung và quyết định Quốc hội là các bước hoàn thành thống nhất nhà nước.",
+          "topic": "Việt Nam sau 1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e73",
+            "e74"
+          ]
+        },
+        {
+          "id": "c18-18",
+          "type": "mcq",
+          "prompt": "Bài học nào phù hợp với nhiệm vụ bảo vệ Tổ quốc sau năm 1975?",
+          "options": [
+            "Chỉ quan tâm quân sự, tách khỏi đời sống nhân dân",
+            "Coi mọi xung đột biên giới là cùng một sự kiện",
+            "Từ bỏ chủ quyền để tránh mọi bất đồng",
+            "Kết hợp tự chủ, đoàn kết, chuẩn bị quốc phòng và đối ngoại hòa bình"
+          ],
+          "answer": 3,
+          "explanation": "Bài g12-09 gắn bảo vệ đất nước với quốc phòng, đời sống nhân dân, tự chủ và quan hệ đối ngoại; cần phân biệt từng xung đột.",
+          "topic": "Bảo vệ Tổ quốc",
+          "lessonId": "g12-09",
+          "evidenceEventIds": [
+            "e76"
+          ]
+        },
+        {
+          "id": "c18-19",
+          "type": "mcq",
+          "prompt": "Trong bước đầu Đổi mới từ năm 1986, lĩnh vực nào được xác định là trọng tâm?",
+          "options": [
+            "Chỉ nghi lễ cung đình",
+            "Chỉ tổ chức thể thao",
+            "Kinh tế",
+            "Từ bỏ sản xuất trong nước"
+          ],
+          "answer": 2,
+          "explanation": "Bài g12-10 và hồ sơ e77 xác định Đổi mới toàn diện, với đổi mới kinh tế là trọng tâm bước đầu.",
+          "topic": "Đổi mới",
+          "lessonId": "g12-10",
+          "evidenceEventIds": [
+            "e77"
+          ]
+        },
+        {
+          "id": "c18-20",
+          "type": "mcq",
+          "prompt": "Nhận định nào đúng về quá trình Đổi mới?",
+          "options": [
+            "Một quyết định lập tức giải quyết mọi khó khăn",
+            "Từng bước điều chỉnh, bổ sung chính sách trên cơ sở thực tiễn",
+            "Xóa bỏ mọi vai trò quản lý của Nhà nước",
+            "Đồng nghĩa đóng cửa với các đối tác nước ngoài"
+          ],
+          "answer": 1,
+          "explanation": "Bài g12-10 trình bày Đổi mới là quá trình tổng kết thực tiễn và thay đổi chính sách, không lập tức giải quyết mọi vấn đề.",
+          "topic": "Đổi mới",
+          "lessonId": "g12-10",
+          "evidenceEventIds": []
+        },
+        {
+          "id": "c18-21",
+          "type": "mcq",
+          "prompt": "Cách đánh giá thành tựu Đổi mới nào toàn diện hơn?",
+          "options": [
+            "Chỉ dùng một chỉ số GDP để kết luận về mọi nhóm xã hội",
+            "Xem tăng trưởng cùng chất lượng sống, môi trường và chênh lệch phát triển",
+            "Bỏ qua toàn bộ dữ liệu kinh tế",
+            "Coi tăng trưởng đồng nghĩa không còn thách thức"
+          ],
+          "answer": 1,
+          "explanation": "Bài g12-11 yêu cầu đánh giá thành tựu cùng chất lượng tăng trưởng, chênh lệch phát triển, môi trường và khả năng chống chịu.",
+          "topic": "Đổi mới",
+          "lessonId": "g12-11",
+          "evidenceEventIds": []
+        },
+        {
+          "id": "c18-22",
+          "type": "mcq",
+          "prompt": "Việt Nam trở thành thành viên Liên hợp quốc vào năm nào?",
+          "options": [
+            "1977",
+            "1945",
+            "1954",
+            "1995"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e75 xác định Việt Nam gia nhập Liên hợp quốc năm 1977, là thành viên thứ 149; không nhầm với gia nhập ASEAN năm 1995.",
+          "topic": "Đối ngoại Việt Nam",
+          "lessonId": "g12-14",
+          "evidenceEventIds": [
+            "e75"
+          ]
+        },
+        {
+          "id": "c18-23",
+          "type": "mcq",
+          "prompt": "Đa phương hóa, đa dạng hóa quan hệ đối ngoại góp phần mang lại điều gì?",
+          "options": [
+            "Xóa bỏ hoàn toàn mọi khác biệt lợi ích",
+            "Chỉ duy trì quan hệ với một quốc gia",
+            "Không còn cần quyền tự chủ",
+            "Mở rộng đối tác và không gian hợp tác"
+          ],
+          "answer": 3,
+          "explanation": "Bài g12-14 nêu đa phương hóa, đa dạng hóa giúp mở rộng đối tác nhưng không xóa mọi khác biệt lợi ích; vẫn cần giữ tự chủ.",
+          "topic": "Đối ngoại Việt Nam",
+          "lessonId": "g12-14",
+          "evidenceEventIds": [
+            "e81",
+            "e82",
+            "e83"
+          ]
+        },
+        {
+          "id": "c18-24",
+          "type": "mcq",
+          "prompt": "Vai trò chuẩn bị thành lập Đảng của Nguyễn Ái Quốc thể hiện qua hoạt động nào?",
+          "options": [
+            "Chỉ tham gia lễ kỷ niệm sau năm 1975",
+            "Ký Hiệp ước Maastricht",
+            "Truyền bá tư tưởng, đào tạo cán bộ và chuẩn bị tổ chức",
+            "Thành lập NATO"
+          ],
+          "answer": 2,
+          "explanation": "Bài g12-16 xác định truyền bá, tổ chức và đào tạo cán bộ góp phần chuẩn bị điều kiện thành lập Đảng năm 1930.",
+          "topic": "Hồ Chí Minh",
+          "lessonId": "g12-16",
+          "evidenceEventIds": [
+            "e31",
+            "e32",
+            "e34",
+            "e37"
+          ]
+        },
+        {
+          "id": "c18-tf01",
+          "type": "true-false",
+          "prompt": "Đọc đoạn tóm lược sau và xác định đúng hoặc sai cho từng nhận định.",
+          "passage": "Tuyên bố Bangkok ngày 8/8/1967 đánh dấu ASEAN ra đời với năm nước sáng lập. Việt Nam gia nhập tổ chức ngày 28/7/1995. Quá trình mở rộng thành viên và xây dựng cơ chế đối thoại diễn ra qua nhiều giai đoạn. Cộng đồng ASEAN có ba trụ cột: chính trị – an ninh, kinh tế và văn hóa – xã hội. (Đoạn tóm lược tự biên soạn từ học liệu TimeLine, bài “ASEAN: hình thành và mở rộng” và “Cộng đồng ASEAN: mục tiêu, trụ cột, thách thức”.)",
+          "statements": [
+            {
+              "text": "ASEAN được thành lập năm 1967 trước khi Việt Nam gia nhập tổ chức.",
+              "answer": true,
+              "explanation": "Mốc thành lập là 1967; Việt Nam gia nhập năm 1995, muộn hơn 28 năm."
+            },
+            {
+              "text": "Việt Nam là một trong năm thành viên sáng lập ASEAN.",
+              "answer": false,
+              "explanation": "Năm nước sáng lập là Indonesia, Malaysia, Philippines, Singapore và Thái Lan; Việt Nam gia nhập năm 1995."
+            },
+            {
+              "text": "Cộng đồng ASEAN chỉ hợp tác về kinh tế, không có trụ cột văn hóa – xã hội.",
+              "answer": false,
+              "explanation": "Cộng đồng ASEAN có đủ ba trụ cột, trong đó có văn hóa – xã hội."
+            },
+            {
+              "text": "Các trụ cột hợp tác của Cộng đồng ASEAN có quan hệ với nhau.",
+              "answer": true,
+              "explanation": "Bài g12-05 nêu hợp tác kinh tế cần môi trường ổn định và phát triển xã hội; ba trụ cột không tách rời."
+            }
+          ],
+          "explanation": "Phân biệt mốc thành lập tổ chức với mốc một nước gia nhập; phân biệt tổ chức ASEAN với quá trình xây dựng Cộng đồng ASEAN.",
+          "topic": "ASEAN",
+          "lessonId": "g12-04",
+          "evidenceEventIds": [
+            "e126",
+            "e82"
+          ]
+        },
+        {
+          "id": "c18-tf02",
+          "type": "true-false",
+          "prompt": "Đọc đoạn tóm lược sau và xác định đúng hoặc sai cho từng nhận định.",
+          "passage": "Cách mạng tháng Tám năm 1945 gắn với quá trình chuẩn bị lực lượng và chớp thời cơ trong biến động cuối Chiến tranh thế giới thứ hai. Ngày 2/9/1945, Tuyên ngôn Độc lập công bố sự ra đời của nước Việt Nam Dân chủ Cộng hòa. Nhà nước mới tiếp tục phải củng cố chính quyền và bảo vệ nền độc lập. (Đoạn tóm lược tự biên soạn từ học liệu TimeLine, bài “Cách mạng tháng Tám năm 1945” và “Kháng chiến chống Pháp 1945–1954”.)",
+          "statements": [
+            {
+              "text": "Thắng lợi tháng Tám năm 1945 không thể tách rời quá trình chuẩn bị lực lượng.",
+              "answer": true,
+              "explanation": "Bài g12-06 liên hệ chuẩn bị lực lượng với chớp thời cơ, không quy thắng lợi vào riêng thời cơ."
+            },
+            {
+              "text": "Tuyên ngôn Độc lập ngày 2/9/1945 công bố sự ra đời của nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+              "answer": false,
+              "explanation": "Tên nhà nước năm 1945 là Việt Nam Dân chủ Cộng hòa; tên Cộng hòa xã hội chủ nghĩa Việt Nam được quyết định năm 1976."
+            },
+            {
+              "text": "Sau khi tuyên bố độc lập, nhà nước mới vẫn cần xây dựng cơ sở pháp lý và củng cố chính quyền.",
+              "answer": true,
+              "explanation": "Tổng tuyển cử và Hiến pháp đầu tiên năm 1946 là những bước xây dựng cơ sở pháp lý của nhà nước mới."
+            },
+            {
+              "text": "Giành chính quyền năm 1945 tự động loại bỏ mọi nguy cơ chiến tranh và xâm lược.",
+              "answer": false,
+              "explanation": "Bài học nêu nhiệm vụ bảo vệ độc lập tiếp tục; kháng chiến chống Pháp diễn ra sau đó."
+            }
+          ],
+          "explanation": "Phân biệt giành độc lập với bảo vệ độc lập và tên nhà nước ở các thời kỳ.",
+          "topic": "Cách mạng tháng Tám và nhà nước mới",
+          "lessonId": "g12-06",
+          "evidenceEventIds": [
+            "e48",
+            "e49",
+            "e51",
+            "e74"
+          ]
+        },
+        {
+          "id": "c18-tf03",
+          "type": "true-false",
+          "prompt": "Đọc đoạn tóm lược sau và xác định đúng hoặc sai cho từng nhận định.",
+          "passage": "Chiến thắng Điện Biên Phủ năm 1954 tác động mạnh tới đàm phán Genève. Trong kháng chiến chống Mỹ, Hiệp định Paris được ký năm 1973; thắng lợi mùa Xuân 1975 tạo bước ngoặt quyết định kết thúc chiến tranh. Tổng tuyển cử và quyết định của Quốc hội năm 1976 hoàn thành thống nhất đất nước về mặt nhà nước. (Đoạn tóm lược tự biên soạn từ các bài TimeLine “Kháng chiến chống Pháp 1945–1954”, “Kháng chiến chống Mỹ và kết thúc chiến tranh 1954–1975” và các hồ sơ sự kiện liên quan.)",
+          "statements": [
+            {
+              "text": "Điện Biên Phủ và Genève cho thấy quân sự có tác động tới ngoại giao.",
+              "answer": true,
+              "explanation": "Thắng lợi quân sự tạo cơ sở quan trọng cho đàm phán; quân sự và ngoại giao có quan hệ với nhau."
+            },
+            {
+              "text": "Hiệp định Paris được ký trước Hiệp định Genève về Đông Dương.",
+              "answer": false,
+              "explanation": "Genève gắn với năm 1954, còn Paris được ký năm 1973."
+            },
+            {
+              "text": "Thắng lợi năm 1975 và thống nhất nhà nước năm 1976 là hai mốc có nội dung khác nhau.",
+              "answer": true,
+              "explanation": "Năm 1975 kết thúc kháng chiến chống Mỹ; năm 1976 hoàn thành thống nhất về mặt nhà nước."
+            },
+            {
+              "text": "Thắng lợi quân sự khiến các bước chính trị, pháp lý để thống nhất nhà nước không còn cần thiết.",
+              "answer": false,
+              "explanation": "Tổng tuyển cử chung và quyết định Quốc hội khóa VI năm 1976 cho thấy những bước chính trị, pháp lý vẫn cần thiết."
+            }
+          ],
+          "explanation": "Lập trục thời gian, ghi nội dung riêng của các mốc quân sự, ngoại giao và thống nhất nhà nước.",
+          "topic": "Quân sự, ngoại giao và thống nhất",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e59",
+            "e60",
+            "e70",
+            "e72",
+            "e73",
+            "e74"
+          ]
+        },
+        {
+          "id": "c18-tf04",
+          "type": "true-false",
+          "prompt": "Đọc đoạn tóm lược sau và xác định đúng hoặc sai cho từng nhận định.",
+          "passage": "Đại hội VI năm 1986 đề ra đường lối Đổi mới toàn diện, với đổi mới kinh tế là trọng tâm bước đầu. Quá trình này gắn tổng kết thực tiễn với điều chỉnh chính sách. Mở rộng quan hệ quốc tế tạo cơ hội phát triển, đồng thời đặt ra nghĩa vụ thực hiện cam kết và yêu cầu nâng cao năng lực trong nước. (Đoạn tóm lược tự biên soạn từ các bài TimeLine “Đường lối Đổi mới từ năm 1986” và “Quá trình hội nhập quốc tế của Việt Nam”.)",
+          "statements": [
+            {
+              "text": "Đổi mới được đề ra tại Đại hội VI năm 1986.",
+              "answer": true,
+              "explanation": "Bài g12-10 và hồ sơ e77 cùng xác định mốc Đại hội VI năm 1986."
+            },
+            {
+              "text": "Đổi mới kinh tế là trọng tâm bước đầu nên các lĩnh vực khác hoàn toàn không cần đổi mới.",
+              "answer": false,
+              "explanation": "Đường lối là đổi mới toàn diện; trọng tâm không có nghĩa bỏ qua các lĩnh vực khác."
+            },
+            {
+              "text": "Một quyết định duy nhất năm 1986 đã lập tức giải quyết mọi khó khăn kinh tế – xã hội.",
+              "answer": false,
+              "explanation": "Đổi mới diễn ra từng bước, qua điều chỉnh và bổ sung chính sách."
+            },
+            {
+              "text": "Hội nhập tạo thêm cơ hội nhưng hiệu quả còn phụ thuộc năng lực thực hiện trong nước.",
+              "answer": true,
+              "explanation": "Bài g12-20 nhấn mạnh vai trò thể chế, nhân lực, doanh nghiệp và năng lực thực thi cam kết."
+            }
+          ],
+          "explanation": "Tránh suy luận tuyệt đối: Đổi mới là quá trình; hội nhập đi cùng nghĩa vụ và yêu cầu năng lực trong nước.",
+          "topic": "Đổi mới và hội nhập",
+          "lessonId": "g12-10",
+          "evidenceEventIds": [
+            "e77",
+            "e82",
+            "e83"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luyen-2006-01",
+      "title": "Luyện cấu trúc 2006 · Bộ 01",
+      "kind": "authored",
+      "curriculum": "2006",
+      "durationMinutes": 50,
+      "description": "Bộ 40 câu hỏi tự biên soạn theo học liệu TimeLine; không phải đề thi chính thức và không phải bản sao đề một năm cụ thể. Đây là cấu trúc cũ, dùng ôn kiến thức và đối chiếu dạng đề các năm trước; không mặc định là cấu trúc kỳ thi sắp tới.",
+      "questions": [
+        {
+          "id": "c06-01",
+          "type": "mcq",
+          "prompt": "Nguyễn Ái Quốc gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Versailles vào năm nào?",
+          "options": [
+            "1919",
+            "1925",
+            "1930",
+            "1941"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e25 ghi sự kiện năm 1919, đưa yêu cầu tự do, dân chủ của người Việt tới diễn đàn quốc tế.",
+          "topic": "Việt Nam 1919–1930",
+          "lessonId": "g12-15",
+          "evidenceEventIds": [
+            "e25"
+          ]
+        },
+        {
+          "id": "c06-02",
+          "type": "mcq",
+          "prompt": "Tiếp cận Luận cương của Lênin năm 1920 góp phần dẫn Nguyễn Ái Quốc tới lựa chọn nào?",
+          "options": [
+            "Dựa hoàn toàn vào thực dân để cải cách",
+            "Khôi phục chế độ quân chủ chuyên chế",
+            "Chấm dứt mọi liên hệ quốc tế",
+            "Giải phóng dân tộc theo khuynh hướng cách mạng vô sản"
+          ],
+          "answer": 3,
+          "explanation": "Hồ sơ e26 nêu việc đọc Luận cương góp phần xác định con đường giải phóng dân tộc theo khuynh hướng cách mạng vô sản.",
+          "topic": "Việt Nam 1919–1930",
+          "lessonId": "g12-15",
+          "evidenceEventIds": [
+            "e26"
+          ]
+        },
+        {
+          "id": "c06-03",
+          "type": "mcq",
+          "prompt": "Tổ chức nào ra đời năm 1925 để tổ chức, huấn luyện những người Việt Nam yêu nước?",
+          "options": [
+            "Mặt trận Việt Minh",
+            "Mặt trận Dân tộc Giải phóng miền Nam Việt Nam",
+            "Hội Việt Nam Cách mạng Thanh niên",
+            "Đảng Lao động Việt Nam"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e32 ghi Hội Việt Nam Cách mạng Thanh niên ra đời năm 1925, góp phần chuẩn bị tổ chức và đào tạo cán bộ.",
+          "topic": "Việt Nam 1919–1930",
+          "lessonId": "g12-16",
+          "evidenceEventIds": [
+            "e32"
+          ]
+        },
+        {
+          "id": "c06-04",
+          "type": "mcq",
+          "prompt": "Tác phẩm tập hợp các bài giảng của Nguyễn Ái Quốc, xuất bản năm 1927, là tác phẩm nào?",
+          "options": [
+            "Tuyên ngôn Độc lập",
+            "Đường Kách mệnh",
+            "Hiến pháp năm 1946",
+            "Hiệp định Sơ bộ"
+          ],
+          "answer": 1,
+          "explanation": "Hồ sơ e34 ghi Đường Kách mệnh xuất bản năm 1927, trình bày những vấn đề cơ bản về lý luận và tổ chức cách mạng.",
+          "topic": "Việt Nam 1919–1930",
+          "lessonId": "g12-16",
+          "evidenceEventIds": [
+            "e34"
+          ]
+        },
+        {
+          "id": "c06-05",
+          "type": "mcq",
+          "prompt": "Sự ra đời của Đảng Cộng sản Việt Nam năm 1930 đáp ứng trực tiếp yêu cầu nào?",
+          "options": [
+            "Thành lập ngay Quốc hội chung sau năm 1975",
+            "Thống nhất lãnh đạo và đường lối của phong trào cách mạng",
+            "Hoàn thành ngay thống nhất nhà nước",
+            "Ký kết Hiệp định Paris"
+          ],
+          "answer": 1,
+          "explanation": "Các tổ chức cộng sản ra đời năm 1929 đặt ra yêu cầu thống nhất; hội nghị hợp nhất do Nguyễn Ái Quốc chủ trì dẫn tới sự ra đời của Đảng.",
+          "topic": "Việt Nam 1930–1945",
+          "lessonId": "g12-16",
+          "evidenceEventIds": [
+            "e35",
+            "e36",
+            "e37"
+          ]
+        },
+        {
+          "id": "c06-06",
+          "type": "mcq",
+          "prompt": "Phong trào Xô viết Nghệ – Tĩnh phát triển mạnh ở hai địa phương nào?",
+          "options": [
+            "Nghệ An và Hà Tĩnh",
+            "Hà Nội và Hải Phòng",
+            "Huế và Đà Nẵng",
+            "Bến Tre và Mỹ Tho"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e38 xác định phong trào công nông phát triển mạnh ở Nghệ An và Hà Tĩnh trong các năm 1930–1931.",
+          "topic": "Việt Nam 1930–1945",
+          "lessonId": "g12-16",
+          "evidenceEventIds": [
+            "e38"
+          ]
+        },
+        {
+          "id": "c06-07",
+          "type": "mcq",
+          "prompt": "Mục tiêu tập hợp lực lượng của Mặt trận Việt Minh thành lập năm 1941 là gì?",
+          "options": [
+            "Tổ chức liên minh quân sự ở châu Âu",
+            "Thành lập tổ chức kinh tế toàn cầu",
+            "Chỉ tập hợp công nhân nước ngoài",
+            "Đoàn kết các lực lượng yêu nước để giành độc lập"
+          ],
+          "answer": 3,
+          "explanation": "Hồ sơ e43 ghi Mặt trận Việt Nam Độc lập Đồng minh nhằm mở rộng đoàn kết toàn dân hướng tới giành độc lập.",
+          "topic": "Việt Nam 1930–1945",
+          "lessonId": "g12-06",
+          "evidenceEventIds": [
+            "e43"
+          ]
+        },
+        {
+          "id": "c06-08",
+          "type": "mcq",
+          "prompt": "Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập năm nào?",
+          "options": [
+            "1930",
+            "1941",
+            "1944",
+            "1951"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e44 xác định Đội ra đời năm 1944 với 34 chiến sĩ, là dấu mốc hình thành lực lượng vũ trang cách mạng.",
+          "topic": "Việt Nam 1930–1945",
+          "lessonId": "g12-06",
+          "evidenceEventIds": [
+            "e44"
+          ]
+        },
+        {
+          "id": "c06-09",
+          "type": "mcq",
+          "prompt": "Nhận định nào giải thích phù hợp thắng lợi Cách mạng tháng Tám năm 1945?",
+          "options": [
+            "Chỉ nhờ sự giúp đỡ từ bên ngoài",
+            "Không cần chuẩn bị tổ chức và lực lượng",
+            "Chuẩn bị lực lượng kết hợp chớp thời cơ lịch sử",
+            "Đồng nghĩa mọi nguy cơ đe dọa độc lập đã kết thúc"
+          ],
+          "answer": 2,
+          "explanation": "Bài g12-06 nhấn mạnh chuẩn bị lực lượng và chớp thời cơ trong biến động cuối chiến tranh thế giới; bảo vệ độc lập tiếp tục là nhiệm vụ.",
+          "topic": "Việt Nam 1930–1945",
+          "lessonId": "g12-06",
+          "evidenceEventIds": [
+            "e43",
+            "e46",
+            "e47"
+          ]
+        },
+        {
+          "id": "c06-10",
+          "type": "mcq",
+          "prompt": "Tuyên ngôn Độc lập ngày 2/9/1945 công bố sự ra đời của nhà nước nào?",
+          "options": [
+            "Nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+            "Nước Việt Nam Dân chủ Cộng hòa",
+            "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết",
+            "Cộng đồng ASEAN"
+          ],
+          "answer": 1,
+          "explanation": "Hồ sơ e48 xác định tên nhà nước năm 1945 là Việt Nam Dân chủ Cộng hòa; tên Cộng hòa xã hội chủ nghĩa Việt Nam được quyết định năm 1976.",
+          "topic": "Việt Nam 1945–1954",
+          "lessonId": "g12-06",
+          "evidenceEventIds": [
+            "e48",
+            "e74"
+          ]
+        },
+        {
+          "id": "c06-11",
+          "type": "mcq",
+          "prompt": "Cuộc Tổng tuyển cử đầu tiên năm 1946 có ý nghĩa trực tiếp nào?",
+          "options": [
+            "Xây dựng cơ sở pháp lý và củng cố chính quyền mới",
+            "Mở màn Chiến dịch Điện Biên Phủ",
+            "Hoàn thành thống nhất nhà nước sau năm 1975",
+            "Kết thúc Chiến tranh lạnh"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e49 ghi Tổng tuyển cử bầu Quốc hội đầu tiên theo nguyên tắc phổ thông đầu phiếu, góp phần củng cố nhà nước mới.",
+          "topic": "Việt Nam 1945–1954",
+          "lessonId": "g12-07",
+          "evidenceEventIds": [
+            "e49"
+          ]
+        },
+        {
+          "id": "c06-12",
+          "type": "mcq",
+          "prompt": "Hiệp định Sơ bộ năm 1946 nhằm mục đích trước mắt nào?",
+          "options": [
+            "Gia nhập Liên hợp quốc ngay lập tức",
+            "Thành lập ASEAN",
+            "Kết thúc hoàn toàn mọi cuộc chiến tranh ở Đông Dương",
+            "Tranh thủ thời gian hòa hoãn để củng cố lực lượng"
+          ],
+          "answer": 3,
+          "explanation": "Hồ sơ e50 và bài g12-13 đặt thương lượng 1945–1946 trong nhiệm vụ bảo vệ nhà nước và tranh thủ thời gian trong thế khó khăn.",
+          "topic": "Việt Nam 1945–1954",
+          "lessonId": "g12-13",
+          "evidenceEventIds": [
+            "e50"
+          ]
+        },
+        {
+          "id": "c06-13",
+          "type": "mcq",
+          "prompt": "Chiến thắng Việt Bắc Thu – Đông năm 1947 góp phần làm thất bại kế hoạch nào của Pháp?",
+          "options": [
+            "Việt Nam hóa chiến tranh",
+            "Chiến tranh đặc biệt",
+            "Chiến tranh cục bộ",
+            "Đánh nhanh thắng nhanh"
+          ],
+          "answer": 3,
+          "explanation": "Hồ sơ e53 ghi thắng lợi bảo vệ cơ quan đầu não và làm thất bại kế hoạch đánh nhanh thắng nhanh của Pháp.",
+          "topic": "Việt Nam 1945–1954",
+          "lessonId": "g12-07",
+          "evidenceEventIds": [
+            "e53"
+          ]
+        },
+        {
+          "id": "c06-14",
+          "type": "mcq",
+          "prompt": "Ý nghĩa nào gắn với Chiến dịch Biên giới Thu – Đông năm 1950?",
+          "options": [
+            "Thành lập nhà nước Việt Nam Dân chủ Cộng hòa",
+            "Thống nhất đất nước về mặt nhà nước",
+            "Khai thông biên giới và tạo thế chủ động trên chiến trường chính Bắc Bộ",
+            "Làm tan rã Liên bang Xô viết"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e55 ghi chiến dịch mở đầu bằng trận Đông Khê, có ý nghĩa khai thông biên giới và tạo thế chủ động ở Bắc Bộ.",
+          "topic": "Việt Nam 1945–1954",
+          "lessonId": "g12-07",
+          "evidenceEventIds": [
+            "e55"
+          ]
+        },
+        {
+          "id": "c06-15",
+          "type": "mcq",
+          "prompt": "Tại Đại hội II năm 1951, Đảng ra hoạt động công khai với tên gọi nào?",
+          "options": [
+            "Hội Việt Nam Cách mạng Thanh niên",
+            "Đảng Lao động Việt Nam",
+            "Đông Dương Cộng sản Đảng",
+            "Mặt trận Việt Minh"
+          ],
+          "answer": 1,
+          "explanation": "Hồ sơ e56 xác định Đại hội II quyết định đưa Đảng ra hoạt động công khai với tên Đảng Lao động Việt Nam.",
+          "topic": "Việt Nam 1945–1954",
+          "lessonId": "g12-07",
+          "evidenceEventIds": [
+            "e56"
+          ]
+        },
+        {
+          "id": "c06-16",
+          "type": "mcq",
+          "prompt": "Tác động trực tiếp của các đòn tiến công Đông – Xuân 1953–1954 đối với quân Pháp là gì?",
+          "options": [
+            "Buộc phân tán lực lượng cơ động trên nhiều hướng",
+            "Giúp tập trung toàn bộ lực lượng vào một nơi",
+            "Dẫn tới thành lập NATO",
+            "Chấm dứt ngay mọi hoạt động đàm phán"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e57 ghi các đòn tiến công buộc Pháp phân tán lực lượng, góp phần làm phá sản bước đầu kế hoạch Navarre.",
+          "topic": "Việt Nam 1945–1954",
+          "lessonId": "g12-07",
+          "evidenceEventIds": [
+            "e57"
+          ]
+        },
+        {
+          "id": "c06-17",
+          "type": "mcq",
+          "prompt": "Chiến thắng Điện Biên Phủ năm 1954 có quan hệ thế nào với Hội nghị Genève?",
+          "options": [
+            "Tạo cơ sở quân sự quan trọng cho đàm phán và ký kết văn kiện",
+            "Là kết quả của Hiệp định Paris năm 1973",
+            "Diễn ra sau khi Việt Nam gia nhập ASEAN",
+            "Chứng tỏ ngoại giao hoàn toàn tách rời quân sự"
+          ],
+          "answer": 0,
+          "explanation": "Bài g12-07 và hồ sơ e59 nhấn mạnh tác động của thắng lợi quân sự tới đàm phán; Genève còn gắn với chính trị và tương quan quốc tế.",
+          "topic": "Việt Nam 1945–1954",
+          "lessonId": "g12-07",
+          "evidenceEventIds": [
+            "e59",
+            "e60"
+          ]
+        },
+        {
+          "id": "c06-18",
+          "type": "mcq",
+          "prompt": "Nội dung nào phản ánh đúng tình hình Việt Nam sau Hiệp định Genève năm 1954?",
+          "options": [
+            "Cả nước đã hoàn thành thống nhất về mặt nhà nước",
+            "Việt Nam đã gia nhập ASEAN",
+            "Chiến tranh lạnh đã kết thúc trên toàn thế giới",
+            "Đất nước tạm thời chia cắt hai miền"
+          ],
+          "answer": 3,
+          "explanation": "Hồ sơ e60 xác định Genève lập lại hòa bình ở Đông Dương nhưng Việt Nam tạm thời chia cắt hai miền với những nhiệm vụ khác nhau.",
+          "topic": "Việt Nam 1954–1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e60"
+          ]
+        },
+        {
+          "id": "c06-19",
+          "type": "mcq",
+          "prompt": "Tuyến đường Trường Sơn được tổ chức từ năm 1959 có vai trò nổi bật nào?",
+          "options": [
+            "Thay thế hoàn toàn mọi hình thức đấu tranh ngoại giao",
+            "Là tuyến vận tải duy nhất của cả thế giới",
+            "Chi viện hậu cần từ hậu phương cho miền Nam",
+            "Tổ chức cuộc Tổng tuyển cử đầu tiên"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e62 ghi Đoàn 559 được thành lập để tổ chức tuyến vận tải chiến lược nối hậu phương với tiền tuyến miền Nam.",
+          "topic": "Việt Nam 1954–1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e62"
+          ]
+        },
+        {
+          "id": "c06-20",
+          "type": "mcq",
+          "prompt": "Phong trào Đồng khởi ở Bến Tre năm 1960 góp phần tạo chuyển biến nào?",
+          "options": [
+            "Kết thúc ngay chiến tranh ở Việt Nam",
+            "Chuyển cách mạng miền Nam sang thế tiến công",
+            "Thành lập nước Việt Nam Dân chủ Cộng hòa",
+            "Hoàn tất việc gia nhập Liên hợp quốc"
+          ],
+          "answer": 1,
+          "explanation": "Hồ sơ e63 xác định ý nghĩa của Đồng khởi là góp phần chuyển cách mạng miền Nam sang thế tiến công.",
+          "topic": "Việt Nam 1954–1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e63"
+          ]
+        },
+        {
+          "id": "c06-21",
+          "type": "mcq",
+          "prompt": "Chiến thắng Vạn Tường năm 1965 chứng tỏ khả năng nào của lực lượng cách mạng miền Nam?",
+          "options": [
+            "Đánh bại cuộc tiến công của Pháp lên Việt Bắc năm 1947",
+            "Trực tiếp chiến đấu và đánh thắng quân Mỹ",
+            "Phóng vệ tinh nhân tạo đầu tiên",
+            "Thiết lập ngay hòa bình trên toàn thế giới"
+          ],
+          "answer": 1,
+          "explanation": "Hồ sơ e66 ghi lực lượng giải phóng đánh bại cuộc hành quân lớn của quân Mỹ, chứng tỏ khả năng đánh thắng quân Mỹ.",
+          "topic": "Việt Nam 1954–1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e66"
+          ]
+        },
+        {
+          "id": "c06-22",
+          "type": "mcq",
+          "prompt": "Sự kiện nào diễn ra vào dịp Tết năm 1968?",
+          "options": [
+            "Tổng tiến công và nổi dậy Mậu Thân",
+            "Chiến dịch Biên giới Thu – Đông",
+            "Chiến thắng Buôn Ma Thuột",
+            "Ký Hiệp định Genève"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e67 xác định cuộc tiến công đồng loạt vào nhiều đô thị, căn cứ ở miền Nam diễn ra dịp Tết Mậu Thân năm 1968.",
+          "topic": "Việt Nam 1954–1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e67"
+          ]
+        },
+        {
+          "id": "c06-23",
+          "type": "mcq",
+          "prompt": "Hiệp định Paris năm 1973 có nội dung quan trọng nào liên quan tới Mỹ?",
+          "options": [
+            "Thành lập Hội Việt Nam Cách mạng Thanh niên",
+            "Đưa Việt Nam trở thành thành viên ASEAN",
+            "Quyết định tên nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+            "Cam kết rút quân và tôn trọng các quyền dân tộc cơ bản của nhân dân Việt Nam"
+          ],
+          "answer": 3,
+          "explanation": "Hồ sơ e70 nêu Mỹ cam kết rút quân và tôn trọng các quyền dân tộc cơ bản trong Hiệp định về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam.",
+          "topic": "Việt Nam 1954–1975",
+          "lessonId": "g12-13",
+          "evidenceEventIds": [
+            "e70"
+          ]
+        },
+        {
+          "id": "c06-24",
+          "type": "mcq",
+          "prompt": "Chiến thắng Buôn Ma Thuột năm 1975 mở ra bước ngoặt của chiến dịch nào?",
+          "options": [
+            "Chiến dịch Việt Bắc",
+            "Chiến dịch Biên giới",
+            "Chiến dịch Tây Nguyên",
+            "Chiến dịch Điện Biên Phủ"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e71 xác định trận Buôn Ma Thuột tạo đột biến chiến lược cho Chiến dịch Tây Nguyên và Tổng tiến công mùa Xuân 1975.",
+          "topic": "Việt Nam 1954–1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e71"
+          ]
+        },
+        {
+          "id": "c06-25",
+          "type": "mcq",
+          "prompt": "Chiến dịch Hồ Chí Minh toàn thắng gắn với mốc nào?",
+          "options": [
+            "2/9/1945",
+            "7/5/1954",
+            "30/4/1975",
+            "28/7/1995"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e72 gắn ngày 30/4/1975 với thắng lợi Chiến dịch Hồ Chí Minh và kết thúc cuộc kháng chiến chống Mỹ.",
+          "topic": "Việt Nam 1954–1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e72"
+          ]
+        },
+        {
+          "id": "c06-26",
+          "type": "mcq",
+          "prompt": "Mốc nào đánh dấu hoàn thành thống nhất Việt Nam về mặt nhà nước?",
+          "options": [
+            "Năm 1945",
+            "Năm 1976",
+            "Năm 1954",
+            "Năm 1973"
+          ],
+          "answer": 1,
+          "explanation": "Bài g12-08 phân biệt thắng lợi năm 1975 với thống nhất nhà nước năm 1976; Quốc hội khóa VI quyết định tên nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+          "topic": "Việt Nam từ 1975",
+          "lessonId": "g12-08",
+          "evidenceEventIds": [
+            "e73",
+            "e74"
+          ]
+        },
+        {
+          "id": "c06-27",
+          "type": "mcq",
+          "prompt": "Đường lối Đổi mới toàn diện đất nước được đề ra tại đại hội nào?",
+          "options": [
+            "Đại hội VI năm 1986",
+            "Đại hội II năm 1951",
+            "Đại hội VII năm 1991",
+            "Hội nghị Versailles năm 1919"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e77 và bài g12-10 xác định Đại hội VI năm 1986 mở đầu Đổi mới, với đổi mới kinh tế là trọng tâm bước đầu.",
+          "topic": "Đổi mới",
+          "lessonId": "g12-10",
+          "evidenceEventIds": [
+            "e77"
+          ]
+        },
+        {
+          "id": "c06-28",
+          "type": "mcq",
+          "prompt": "Việt Nam gia nhập ASEAN năm 1995 thể hiện rõ xu hướng nào?",
+          "options": [
+            "Đóng cửa nền kinh tế với thế giới",
+            "Từ bỏ mọi quan hệ song phương",
+            "Chấm dứt nhu cầu bảo vệ chủ quyền",
+            "Mở rộng hợp tác và hội nhập khu vực"
+          ],
+          "answer": 3,
+          "explanation": "Hồ sơ e82 coi gia nhập ASEAN là bước hội nhập khu vực quan trọng; hội nhập không loại bỏ nhiệm vụ bảo vệ chủ quyền và quyền tự chủ.",
+          "topic": "Đối ngoại và hội nhập",
+          "lessonId": "g12-14",
+          "evidenceEventIds": [
+            "e82"
+          ]
+        },
+        {
+          "id": "c06-29",
+          "type": "mcq",
+          "prompt": "Liên hợp quốc chính thức ra đời khi Hiến chương có hiệu lực vào ngày nào?",
+          "options": [
+            "26/6/1945",
+            "8/8/1967",
+            "1/11/1993",
+            "24/10/1945"
+          ],
+          "answer": 3,
+          "explanation": "Bài g12-01 phân biệt ngày ký Hiến chương 26/6/1945 với ngày có hiệu lực 24/10/1945, mốc Liên hợp quốc chính thức ra đời.",
+          "topic": "Thế giới sau 1945",
+          "lessonId": "g12-01",
+          "evidenceEventIds": [
+            "e93"
+          ]
+        },
+        {
+          "id": "c06-30",
+          "type": "mcq",
+          "prompt": "Nội dung nào là một nguyên tắc quan trọng của Liên hợp quốc?",
+          "options": [
+            "Cho phép dùng vũ lực trong mọi tranh chấp",
+            "Xóa bỏ toàn bộ chủ quyền quốc gia",
+            "Bình đẳng chủ quyền giữa các quốc gia",
+            "Buộc mọi nước theo một chế độ chính trị"
+          ],
+          "answer": 2,
+          "explanation": "Bài g12-01 nêu bình đẳng chủ quyền, giải quyết tranh chấp hòa bình và không sử dụng vũ lực trái Hiến chương.",
+          "topic": "Thế giới sau 1945",
+          "lessonId": "g12-01",
+          "evidenceEventIds": [
+            "e93"
+          ]
+        },
+        {
+          "id": "c06-31",
+          "type": "mcq",
+          "prompt": "Đặc điểm nổi bật của Chiến tranh lạnh là gì?",
+          "options": [
+            "Không tồn tại bất kỳ cuộc chạy đua vũ trang nào",
+            "Cạnh tranh chiến lược giữa hai khối do Mỹ và Liên Xô dẫn dắt",
+            "Mọi quốc gia đều từ bỏ lợi ích riêng",
+            "Toàn thế giới chấm dứt chiến tranh cục bộ"
+          ],
+          "answer": 1,
+          "explanation": "Bài g12-02 cho thấy Chiến tranh lạnh gồm liên minh, chạy đua vũ trang và chiến tranh cục bộ; hai cực không nghĩa là mọi nước hoàn toàn tuân theo một trung tâm.",
+          "topic": "Quan hệ quốc tế",
+          "lessonId": "g12-02",
+          "evidenceEventIds": [
+            "e118",
+            "e119"
+          ]
+        },
+        {
+          "id": "c06-32",
+          "type": "mcq",
+          "prompt": "Nước Cộng hòa Nhân dân Trung Hoa được tuyên bố thành lập năm nào?",
+          "options": [
+            "1949",
+            "1917",
+            "1945",
+            "1978"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e94 xác định nước Cộng hòa Nhân dân Trung Hoa ra đời năm 1949 tại Bắc Kinh.",
+          "topic": "Thế giới sau 1945",
+          "lessonId": "g11-04",
+          "evidenceEventIds": [
+            "e94"
+          ]
+        },
+        {
+          "id": "c06-33",
+          "type": "mcq",
+          "prompt": "Vì sao năm 1960 được gọi là Năm châu Phi?",
+          "options": [
+            "Nhiều quốc gia châu Phi giành độc lập trong năm đó",
+            "Toàn bộ các nước châu Phi gia nhập ASEAN",
+            "Liên hợp quốc được thành lập tại châu Phi",
+            "Chiến tranh lạnh kết thúc trong năm đó"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e95 nêu làn sóng nhiều quốc gia châu Phi giành độc lập năm 1960, thể hiện sự phát triển của phong trào giải phóng dân tộc.",
+          "topic": "Giải phóng dân tộc",
+          "evidenceEventIds": [
+            "e95"
+          ]
+        },
+        {
+          "id": "c06-34",
+          "type": "mcq",
+          "prompt": "Tuyên bố Bangkok ngày 8/8/1967 gắn với sự kiện nào?",
+          "options": [
+            "Thành lập Liên hợp quốc",
+            "Việt Nam gia nhập ASEAN",
+            "Liên Xô tan rã",
+            "Thành lập ASEAN"
+          ],
+          "answer": 3,
+          "explanation": "Bài g12-04 ghi Indonesia, Malaysia, Philippines, Singapore và Thái Lan thành lập ASEAN qua Tuyên bố Bangkok.",
+          "topic": "ASEAN",
+          "lessonId": "g12-04",
+          "evidenceEventIds": [
+            "e126"
+          ]
+        },
+        {
+          "id": "c06-35",
+          "type": "mcq",
+          "prompt": "Liên Xô phóng Sputnik 1 năm 1957 có ý nghĩa gì?",
+          "options": [
+            "Đưa con người đầu tiên đặt chân lên Mặt Trăng",
+            "Thành lập Liên minh châu Âu",
+            "Mở đầu kỷ nguyên vệ tinh nhân tạo",
+            "Kết thúc ngay mọi cuộc chiến tranh"
+          ],
+          "answer": 2,
+          "explanation": "Hồ sơ e121 xác định Sputnik 1 là vệ tinh nhân tạo đầu tiên được phóng thành công lên quỹ đạo Trái Đất.",
+          "topic": "Khoa học và công nghệ",
+          "lessonId": "g10-11",
+          "evidenceEventIds": [
+            "e121"
+          ]
+        },
+        {
+          "id": "c06-36",
+          "type": "mcq",
+          "prompt": "Nhận định nào đúng về tăng trưởng kinh tế nhanh của Nhật Bản sau chiến tranh?",
+          "options": [
+            "Chỉ do một nguyên nhân duy nhất",
+            "Là kết quả tương tác của chính sách, lao động, doanh nghiệp, công nghệ và điều kiện bên ngoài",
+            "Xóa bỏ hoàn toàn mọi thách thức xã hội",
+            "Không liên quan tới cải cách kinh tế – xã hội"
+          ],
+          "answer": 1,
+          "explanation": "Bài g12-19 tiếp cận tăng trưởng từ nhiều nhân tố và lưu ý phát triển kinh tế không xóa mọi thách thức xã hội.",
+          "topic": "Nhật Bản sau 1945",
+          "lessonId": "g12-19",
+          "evidenceEventIds": []
+        },
+        {
+          "id": "c06-37",
+          "type": "mcq",
+          "prompt": "Sự kiện nào đánh dấu thay đổi sâu sắc của trật tự thế giới cuối năm 1991?",
+          "options": [
+            "ASEAN được thành lập",
+            "Liên bang Xô viết tan rã và chấm dứt tồn tại",
+            "Liên hợp quốc ký Hiến chương",
+            "Hiệp định Paris về Việt Nam được ký"
+          ],
+          "answer": 1,
+          "explanation": "Hồ sơ e96 xác định Liên Xô chấm dứt tồn tại cuối năm 1991, làm thay đổi sâu sắc trật tự quốc tế.",
+          "topic": "Quan hệ quốc tế",
+          "lessonId": "g12-02",
+          "evidenceEventIds": [
+            "e96"
+          ]
+        },
+        {
+          "id": "c06-38",
+          "type": "mcq",
+          "prompt": "Hiệp ước Maastricht có hiệu lực năm 1993 đánh dấu sự ra đời của tổ chức nào?",
+          "options": [
+            "Liên minh châu Âu",
+            "Liên hợp quốc",
+            "ASEAN",
+            "NATO"
+          ],
+          "answer": 0,
+          "explanation": "Hồ sơ e122 xác định ngày 1/11/1993 là mốc Hiệp ước Maastricht có hiệu lực và Liên minh châu Âu ra đời.",
+          "topic": "Liên kết khu vực",
+          "lessonId": "g12-03",
+          "evidenceEventIds": [
+            "e122"
+          ]
+        },
+        {
+          "id": "c06-39",
+          "type": "mcq",
+          "prompt": "Nhận định nào phù hợp về thế giới sau Chiến tranh lạnh?",
+          "options": [
+            "Tất cả xung đột đã vĩnh viễn chấm dứt",
+            "Các nước không còn quan tâm phát triển kinh tế",
+            "Hợp tác quốc tế không còn cần thiết",
+            "Hợp tác và toàn cầu hóa phát triển nhưng xung đột vẫn tồn tại"
+          ],
+          "answer": 3,
+          "explanation": "Bài g12-03 chỉ rõ kết thúc cục diện hai cực không chấm dứt xung đột; các vấn đề xuyên biên giới vẫn cần hợp tác.",
+          "topic": "Quan hệ quốc tế",
+          "lessonId": "g12-03",
+          "evidenceEventIds": []
+        },
+        {
+          "id": "c06-40",
+          "type": "mcq",
+          "prompt": "Trong hội nhập quốc tế, việc gia nhập tổ chức có nghĩa phù hợp nhất là gì?",
+          "options": [
+            "Tự động nhận mọi lợi ích mà không có nghĩa vụ",
+            "Mất hoàn toàn quyền tự chủ trong mọi lĩnh vực",
+            "Có thêm khuôn khổ hợp tác kèm nghĩa vụ thực hiện cam kết",
+            "Không cần nâng cao năng lực trong nước"
+          ],
+          "answer": 2,
+          "explanation": "Bài g12-14 và g12-20 nhấn mạnh cơ hội cùng nghĩa vụ thực thi; hiệu quả phụ thuộc thể chế, nhân lực và năng lực trong nước.",
+          "topic": "Đối ngoại và hội nhập",
+          "lessonId": "g12-20",
+          "evidenceEventIds": []
+        }
+      ]
+    }
+  ]
+}

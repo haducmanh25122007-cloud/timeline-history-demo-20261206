@@ -1,6 +1,6 @@
 /** Self-contained THPT reading room. Lesson summaries are authored for this app. */
-import { loadMediaManifest, mediaById } from './event-media.js?v=4.3.0';
-import { lessonVideo } from './curated-video.js?v=4.3.0';
+import { loadMediaManifest, mediaById } from './event-media.js?v=4.4.0';
+import { lessonVideo } from './curated-video.js?v=4.4.0';
 
 const lessonMedia = {
   'g10-02':'temple','g10-03':'temple','g10-04':'temple','g10-05':'pyramids',

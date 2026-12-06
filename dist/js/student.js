@@ -1,13 +1,13 @@
-import { mountLearningHelper } from "./learning-helper.js?v=4.3.0";
+import { mountLearningHelper } from "./learning-helper.js?v=4.4.0";
 /*
  * TimeLine learner workspace.
  * All writes below target the browser's demonstration database only.
  * This module does not call or submit to an LMS.
  */
 
-import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=4.3.0';
-import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=4.3.0';
-import { eventVideo } from './curated-video.js?v=4.3.0';
+import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=4.4.0';
+import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=4.4.0';
+import { eventVideo } from './curated-video.js?v=4.4.0';
 
 const NOTES_KEY = 'timeline.study.notes.v1';
 const DRAFT_KEY = 'timeline.study.drafts.v1';

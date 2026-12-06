@@ -9,8 +9,10 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { routes } from "./js/routes.js";
+import { buildExamCatalog } from "./tools/build-exam-catalog.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+await buildExamCatalog(root);
 const {version} = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 const html = (title, page) => `<!doctype html>
 <html lang="vi" data-theme="dark">
@@ -32,6 +34,7 @@ const html = (title, page) => `<!doctype html>
   <link rel="stylesheet" href="./css/visual-system.css?v=${version}">
   <link rel="stylesheet" href="./css/motion.css?v=${version}">
   <link rel="stylesheet" href="./css/ai-chat.css?v=${version}">
+  <link rel="stylesheet" href="./css/exam-prep.css?v=${version}">
   <script type="module" src="./js/app.js?v=${version}"></script>
 </head>
 <body data-page="${page}">

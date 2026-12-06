@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const motion = args.includes('--motion');
 const only = args.find(arg => arg.startsWith('--only='))?.slice(7).split(',');
 const forwarded = args.filter(arg => arg !== '--motion' && !arg.startsWith('--only='));
-const allowedFiles = ['browser-upgrade.cjs', 'browser-media.cjs', 'browser-curated.cjs', 'browser-catalog.cjs', 'curriculum-browser.cjs', 'responsive-browser.cjs', 'browser-archive5.cjs', 'ai-chat-browser.cjs'];
+const allowedFiles = ['browser-upgrade.cjs', 'browser-media.cjs', 'browser-curated.cjs', 'browser-catalog.cjs', 'curriculum-browser.cjs', 'responsive-browser.cjs', 'browser-archive5.cjs', 'ai-chat-browser.cjs', 'exam-browser.cjs'];
 if (only?.some(file => !allowedFiles.includes(file))) throw new Error('Unknown browser suite requested.');
 const files = motion ? ['motion-browser.cjs'] : only || allowedFiles;
 let server;

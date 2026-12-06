@@ -9,6 +9,7 @@ import { renderEditorialHome } from "./home.js?v=4.2.0";
 import { initMotion } from "./motion.js?v=4.2.0";
 import { renderCurriculum } from "./curriculum.js?v=4.2.0";
 import { initAiChat } from "./ai-chat.js";
+import { renderExamPrep } from "./exam-prep.js";
 
 const app = document.querySelector("#app");
 const requested =
@@ -85,6 +86,7 @@ function shell() {
     "index",
     "museum",
     "curriculum",
+    "exam-prep",
     "visitor-preview",
     "student-causality",
     "student-quiz",
@@ -94,7 +96,7 @@ function shell() {
   const links =
     role === "guest"
       ? guestLinks
-      : ["museum", "curriculum", ...routes.filter((item) => item.role === role).map((item) => item.id)];
+      : ["museum", "curriculum", "exam-prep", ...routes.filter((item) => item.role === role).map((item) => item.id)];
   const subtitle = {
     guest: "HÀNH TRÌNH KHÁM PHÁ",
     student: "KHÔNG GIAN HỌC TẬP",
@@ -696,6 +698,7 @@ async function render(root) {
   if (page === "index") await renderEditorialHome(ctx);
   else if (page === "museum") await renderMuseum(ctx);
   else if (page === "curriculum") await renderCurriculum(ctx);
+  else if (page === "exam-prep") await renderExamPrep(ctx);
   else if (["login", "register", "forgot-password"].includes(page))
     await renderAuth(root);
   else if (page === "profile") await renderProfile(root);

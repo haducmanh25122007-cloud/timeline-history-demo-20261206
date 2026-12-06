@@ -4,17 +4,26 @@ Bản demo Frontend cho BTL-09, học phần CSE122. Nguyên mẫu giúp khám p
 
 **Trạng thái: bản demo để xem và chỉnh sửa. Chưa nộp lên hệ thống môn học.**
 
+## Bản nâng cấp 4.4 — Ôn thi tốt nghiệp THPT môn Lịch sử
+
+- Mục **Ôn thi tốt nghiệp THPT** tại `exam-prep.html`: kho đề **2022–2026**, lọc theo năm, ghi mã đề, chương trình 2006/2018 và liên kết đề/đáp án. Đáp án chính thức và gợi ý tham khảo có nhãn riêng.
+- Làm đề thật **2026 mã 0841** bằng bốn ảnh trang đề gốc từ Báo điện tử Chính phủ và phiếu trả lời số, chấm theo PDF đáp án Bộ GD&ĐT đúng mã. Các đề 2022–2025 hiện mở tại nguồn, chưa chấm trực tiếp trên TimeLine.
+- Hai bộ **tự biên soạn** có giải thích: 40 câu một đáp án theo cấu trúc 2006; 24 câu một đáp án và 4 nhóm đúng/sai theo cấu trúc 2018. Mỗi lượt 50 phút, có đánh dấu câu, xác nhận nộp, tự nộp hết giờ và xem lại đáp án.
+- Lưu bài đang làm để tiếp tục khi tải lại, giữ nguyên thời hạn; tối đa 20 lượt gần nhất trong trình duyệt. Điểm phục vụ tự luyện, không gửi lên trường hoặc đồng bộ thiết bị. Chức năng chấm điểm không cần API AI.
+
+Phạm vi, nguồn đề/khóa đáp án, cách tính điểm và giới hạn: [`docs/exam-prep.md`](docs/exam-prep.md). Dữ liệu kết hợp được tạo khi build bởi `tools/build-exam-catalog.mjs`; hai bộ tự biên soạn nằm tại `assets/data/exam-practices.json`.
+
 ## Bản nâng cấp 4.3 — Chat AI cho người dùng website
 
 Nút **Hỏi AI** hỗ trợ người dùng chat nhiều lượt theo bài đang xem. Chủ website cấu hình một khóa OpenAI hoặc Gemini ở máy chủ; khách truy cập dùng chung kết nối này, không cần nhập khóa riêng. Có cấu hình triển khai cả website trên Node/Render, hoặc nối bản tĩnh GitHub Pages với một gateway HTTPS riêng.
 
-Thiết lập tại máy bằng `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-ai.ps1 -Start`: chọn nhà cung cấp, nhập khóa trong ô ẩn rồi mở địa chỉ được in ra. Tên model có thể thay theo quyền truy cập của tài khoản. Khóa hiện tại đã được cấu hình riêng trong `.env`; đã nhận được phản hồi Gemini thật. Chưa triển khai gateway công khai. Hướng dẫn: [`docs/ai-setup.md`](docs/ai-setup.md).
+Thiết lập tại máy bằng `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-ai.ps1 -Start`: chọn nhà cung cấp, nhập khóa trong ô ẩn rồi mở địa chỉ được in ra. Tên model có thể thay theo quyền truy cập của tài khoản. Bản công khai tại [timeline-edu.onrender.com](https://timeline-edu.onrender.com/) dùng gateway Gemini tại Oregon; khóa chỉ nằm trong biến môi trường máy chủ. Đã quan sát câu trả lời thật và lượt hỏi tiếp qua gateway. Hướng dẫn: [`docs/ai-setup.md`](docs/ai-setup.md), cấu hình triển khai hiện tại: [`docs/render-deployment.md`](docs/render-deployment.md).
 
 ## Bản nâng cấp 4.2 — Trợ lý AI có ngữ cảnh
 
 Thêm nút **Hỏi AI** dùng chung ở trang học, bảo tàng và trang giáo viên. Chat có hai chế độ rõ ràng: AI thật qua OpenAI/Gemini, hoặc tra cứu học liệu cục bộ khi chưa có khóa. AI nhận trích đoạn công khai liên quan và mã bài/hồ sơ đang xem, hiển thị nguồn để đối chiếu, hỗ trợ hội thoại tiếp nối, dừng và xóa hội thoại.
 
-Khóa chỉ nằm tại máy chủ trong `.env` hoặc biến môi trường, không nằm trong giao diện hay `dist`. Cần điền khóa và khởi động lại server để kích hoạt mô hình thật. Hướng dẫn: [`docs/ai-setup.md`](docs/ai-setup.md). Cấu hình triển khai công khai được bổ sung ở bản 4.3; phiên này chưa triển khai gateway công khai.
+Khóa chỉ nằm tại máy chủ trong `.env` hoặc biến môi trường, không nằm trong giao diện hay `dist`. Cần điền khóa và khởi động lại server để kích hoạt mô hình thật. Hướng dẫn: [`docs/ai-setup.md`](docs/ai-setup.md). Cấu hình triển khai công khai được bổ sung ở bản 4.3.
 
 ## Bản nâng cấp 4.1 — Tư liệu kể chuyện
 
@@ -105,7 +114,9 @@ Không có yêu cầu HTTP nào gửi bài làm, email, mật khẩu hoặc hồ
 
 `assets/data/seed.json` là nguồn mẫu; `db.json` là bản sao được tạo khi build để tiện dùng JSON Server nếu muốn mở rộng. Có 132 sự kiện, 13 thời kỳ và 132 câu hỏi. Phòng đọc `assets/data/curriculum.json` có thêm 59 bài cùng câu tự kiểm tra và giải thích; lịch sử thế giới được mở rộng từ văn minh cổ đại đến các tiến trình hiện đại.
 
-Triển lãm tra cứu ảnh theo hồ sơ từ Wikimedia Commons và hiển thị chú thích nguồn/giấy phép; ảnh dự phòng được ghi rõ là đồ họa minh họa. Một đoạn phim Apollo 11 chỉ tải khi người xem chủ động phát. Trợ lý lịch sử hiện tìm trong hồ sơ cục bộ, không phải mô hình AI được huấn luyện và không tự sinh sự kiện.
+Kho ôn thi `assets/data/exams.json` có năm hồ sơ nguồn và ba bộ làm trực tiếp: một phiếu đề thật 2026 mã 0841 và hai bộ tự biên soạn. Khóa đáp án, ảnh gốc, phạm vi chấm và cách tạo dữ liệu được ghi trong [`docs/exam-prep.md`](docs/exam-prep.md).
+
+Triển lãm tra cứu ảnh theo hồ sơ từ Wikimedia Commons và hiển thị chú thích nguồn/giấy phép; ảnh dự phòng được ghi rõ là đồ họa minh họa. Phim chỉ tải khi người xem chủ động phát. Trợ lý có chế độ tra cứu học liệu cục bộ và chế độ chat AI qua gateway máy chủ; hai chế độ có nhãn riêng.
 
 `js/api.js` mô phỏng độ trễ, lỗi và trạng thái rỗng; thực hiện kiểm tra tham chiếu, dữ liệu nhập và lưu cục bộ. Cấu trúc và giới hạn nằm trong một module để có thể thay bằng API thật sau này.
 
@@ -142,15 +153,17 @@ timeline/
 
 ## Bản demo công khai
 
-Web: https://haducmanh25122007-cloud.github.io/timeline-history-demo-20261206/
+Web có chat AI: https://timeline-edu.onrender.com/
+
+Bản tĩnh GitHub Pages trước đó: https://haducmanh25122007-cloud.github.io/timeline-history-demo-20261206/
 
 Mã nguồn: https://github.com/haducmanh25122007-cloud/timeline-history-demo-20261206
 
-Phát hành bằng GitHub Pages từ nhánh `gh-pages`. Nhánh `main` chứa mã nguồn và thư mục build. Link này không cần giữ server localhost đang chạy.
+Render triển khai nhánh `codex/render-ai`; cấu hình web và gateway hiện tại nằm trong `docs/render-deployment.md`. Bản GitHub Pages phát hành riêng từ nhánh `gh-pages`, không tự nhận các thay đổi chỉ có ở nhánh Render. Các link công khai không cần giữ server localhost đang chạy.
 
 Bản build là web tĩnh; có thể triển khai toàn bộ `dist` trên bất kỳ dịch vụ static hosting nào. Không đưa khóa bí mật vào mã frontend.
 
-Phương án Cloudflare Quick Tunnel không được sử dụng vì môi trường chặn tiến trình đường hầm. Bản công khai cuối cùng dùng static hosting, không mở cổng vào máy tính này.
+Phương án Cloudflare Quick Tunnel không được sử dụng vì môi trường chặn tiến trình đường hầm. Bản Render và GitHub Pages dùng hạ tầng hosting, không mở cổng vào máy tính này.
 
 ## Kiểm thử và giới hạn
 
