@@ -94,6 +94,14 @@ test('timeouts and caller cancellation abort the upstream fetch with useful erro
   await assert.rejects(service.chat({question:'Apollo?'},{signal:abort.signal}),error=>error.code==='CANCELLED');
 });
 
+test('upstream diagnostics identify location failures without logging credentials or user content',async()=>{
+  const records=[];
+  const service=createAIService({config:configured('gemini'),buildContext,onProviderError:record=>records.push(record),fetcher:async()=>({ok:false,status:400,text:async()=>JSON.stringify({error:{status:'FAILED_PRECONDITION',message:'User location is not supported. synthetic-key-for-isolated-test private question'}})})});
+  await assert.rejects(service.chat({question:'private question'}),error=>error.code==='PROVIDER_ERROR');
+  assert.deepEqual(records,[{provider:'gemini',model:'gemini-3.1-flash-lite',httpStatus:400,reason:'LOCATION_UNSUPPORTED',providerStatus:'FAILED_PRECONDITION'}]);
+  assert.doesNotMatch(JSON.stringify(records),/synthetic-key|private question/);
+});
+
 test('.env loader is allowlisted, preserves existing env, and never evaluates values',async()=>{
   const temp=await mkdtemp(path.join(os.tmpdir(),'timeline-env-test-'));
   try {

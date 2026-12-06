@@ -61,7 +61,25 @@ function upstreamError(status) {
   return new AIServiceError('PROVIDER_ERROR','Chưa nhận được phản hồi hợp lệ từ nhà cung cấp AI. Vui lòng thử lại sau.',502);
 }
 
-export function createAIService({config=readAIConfig(process.env),fetcher=globalThis.fetch,buildContext,catalog={events:[],lessons:[]}}={}) {
+async function providerDiagnostic(response, config) {
+  const diagnostic={provider:config.provider,model:config.model,httpStatus:response.status,reason:'REQUEST_REJECTED'};
+  try {
+    const raw=await response.text();
+    if(raw.length<=16384) {
+      const error=JSON.parse(raw)?.error;
+      if(/^[A-Z_]{1,80}$/.test(error?.status || ''))diagnostic.providerStatus=error.status;
+      const message=String(error?.message || '');
+      if(/location|region|country/i.test(message))diagnostic.reason='LOCATION_UNSUPPORTED';
+      else if(/api.?key.*(?:invalid|not valid|not found)|invalid.*api.?key/i.test(message))diagnostic.reason='KEY_INVALID';
+      else if(/billing|payment/i.test(message))diagnostic.reason='BILLING_REQUIRED';
+      else if(/quota|resource.*exhausted/i.test(message))diagnostic.reason='QUOTA';
+    }
+  } catch {}
+  // Never record raw upstream bodies, request contents, headers or credentials.
+  return diagnostic;
+}
+
+export function createAIService({config=readAIConfig(process.env),fetcher=globalThis.fetch,buildContext,catalog={events:[],lessons:[]},onProviderError=record=>console.error('[TimeLine AI upstream]',JSON.stringify(record))}={}) {
   if(typeof buildContext!=='function') throw new TypeError('A public learning-context builder is required.');
   return {status:()=>getAIStatus(config), async chat(raw,{signal}={}) {
     const input=validateChatInput(raw);
@@ -91,7 +109,11 @@ export function createAIService({config=readAIConfig(process.env),fetcher=global
     const timeout=setTimeout(()=>{timedOut=true;controller.abort();},config.timeoutMs);
     try {
       const response=await fetcher(url,{method:'POST',headers,body:JSON.stringify(body),signal:controller.signal});
-      if(!response.ok) throw upstreamError(response.status);
+      if(!response.ok) {
+        const diagnostic=await providerDiagnostic(response,config);
+        try {onProviderError(diagnostic);} catch {}
+        throw upstreamError(response.status);
+      }
       const raw=await response.text();
       if(raw.length>262144) throw new AIServiceError('INVALID_RESPONSE','Phản hồi AI vượt giới hạn xử lý. Vui lòng hỏi ngắn hơn.',502);
       let data;
