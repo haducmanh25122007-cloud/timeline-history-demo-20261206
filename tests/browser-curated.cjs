@@ -1,0 +1,64 @@
+/** Verify published image behavior with Commons completely unavailable. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const base=process.env.TIMELINE_BASE || 'http://127.0.0.1:4197/';
+const out=path.resolve(__dirname,'../.preview/curated-media');
+(async()=>{
+  await fs.mkdir(out,{recursive:true});
+  const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{})});
+  const context=await browser.newContext({viewport:{width:1440,height:1000}});
+  let optionalRequests=0;
+  await context.route('https://commons.wikimedia.org/w/api.php*',route=>{optionalRequests++;return route.abort();});
+  const page=await context.newPage();
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  const checks=[];
+  try {
+    await page.goto(new URL('museum.html?event=e85&mode=exhibit',base).href);
+    await page.locator('.museum-exhibit').waitFor();
+    await page.locator('[data-museum-media]').evaluate(img=>img.decode());
+    assert.match(await page.locator('[data-museum-media]').getAttribute('src'),/bastille\.webp$/);
+    assert.match(await page.locator('[data-museum-media-label]').textContent(),/Tranh lịch sử/);
+    assert.match(await page.locator('[data-museum-media-credit]').textContent(),/Houël/);
+    assert.match(await page.locator('[data-museum-media-source]').getAttribute('href'),/Prise_de_la_Bastille/);
+    assert.equal(optionalRequests,0);
+    checks.push('Museum opens the checked local painting, source and license without contacting Commons');
+    await page.screenshot({path:path.join(out,'museum-bastille.png')});
+    await page.goto(new URL('gallery.html',base).href);
+    await page.locator('.study-gallery-tile').first().waitFor();
+    const gallery=await page.locator('.study-gallery-tile img').evaluateAll(async images=>{
+      await Promise.all(images.map(img=>img.decode()));
+      return images.map(img=>({src:img.getAttribute('src'),width:img.naturalWidth}));
+    });
+    assert(gallery.length>=12);
+    assert(gallery.every(img=>img.width>0 && img.src.includes('history-media/')));
+    assert(new Set(gallery.map(img=>img.src)).size>=8,'Gallery should show varied selected photographs, not repeated generic illustrations');
+    await page.locator('.study-gallery-tile').first().click();
+    await page.locator('[data-image-credit]').waitFor();
+    assert.match(await page.locator('[data-image-credit]').innerText(),/Hồ sơ ảnh/);
+    await page.keyboard.press('Escape');
+    checks.push('First gallery page contains 12 decoded local images with at least 8 unique pictures; detail exposes provenance');
+    await page.screenshot({path:path.join(out,'gallery-desktop.png'),fullPage:true});
+    await page.goto(new URL('index.html',base).href);
+    await page.locator('.ed-experience').first().waitFor();
+    const cover=await page.locator('.ed-experience img').evaluateAll(async images=>{await Promise.all(images.map(img=>img.decode()));return images.map(img=>img.getAttribute('src'));});
+    assert.equal(new Set(cover).size,3);
+    assert(cover.every(src=>src.includes('history-media/')));
+    checks.push('Three home experience cards use three distinct local historical images');
+    await page.setViewportSize({width:375,height:812});
+    await page.goto(new URL('museum.html?event=e102&mode=exhibit',base).href);
+    await page.locator('.museum-exhibit').waitFor();
+    await page.locator('[data-museum-media]').evaluate(img=>img.decode());
+    assert.match(await page.locator('[data-museum-media]').getAttribute('src'),/apollo\.webp$/);
+    assert.match(await page.locator('[data-museum-media-credit]').innerText(),/Buzz Aldrin/);
+    const geometry=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+    assert(geometry.scroll<=geometry.client+1,JSON.stringify(geometry));
+    await page.screenshot({path:path.join(out,'museum-apollo-mobile.png'),fullPage:true});
+    checks.push('Mobile museum decodes NASA image and source caption without horizontal page overflow');
+    assert.deepEqual(errors,[]);
+    const report={checkedAt:new Date().toISOString(),base,localAssetBehavior:true,optionalRequests,checks,errors};
+    await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
+    console.log(JSON.stringify(report,null,2));
+  } finally { await browser.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1;});

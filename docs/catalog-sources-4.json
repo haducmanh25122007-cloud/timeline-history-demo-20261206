@@ -1,0 +1,192 @@
+{
+  "checkedAt": "2026-12-06T06:13:58.301Z",
+  "method": "GET reachability and title/scope audit. Not a line-by-line scholarly validation.",
+  "sources": [
+    {
+      "url": "https://whc.unesco.org/en/list/86/",
+      "finalUrl": "https://whc.unesco.org/en/list/86/",
+      "status": 403,
+      "title": "Just a moment...",
+      "soft404": false
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/404/",
+      "finalUrl": "https://whc.unesco.org/en/list/404/",
+      "status": 403,
+      "title": "Just a moment...",
+      "soft404": false
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/138/",
+      "finalUrl": "https://whc.unesco.org/en/list/138/",
+      "status": 403,
+      "title": "Just a moment...",
+      "soft404": false
+    },
+    {
+      "url": "https://www.getty.edu/art/exhibitions/mesopotamia/explore.html",
+      "finalUrl": "https://www.getty.edu/art/exhibitions/mesopotamia/explore.html",
+      "status": 200,
+      "title": "Mesopotamia: Civilization Begins",
+      "soft404": false
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1442/",
+      "finalUrl": "https://whc.unesco.org/en/list/1442/",
+      "status": 403,
+      "title": "Just a moment...",
+      "soft404": false
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/tang-dynasty-618-906",
+      "finalUrl": "https://www.metmuseum.org/essays/tang-dynasty-618-906",
+      "status": 429,
+      "title": "Vercel Security Checkpoint",
+      "soft404": false
+    },
+    {
+      "url": "https://guides.loc.gov/gutenberg",
+      "finalUrl": "https://guides.loc.gov/gutenberg",
+      "status": 200,
+      "title": "Introduction - The Gutenberg Bible at the Library of Congress : A Resource Guide - Research Guides at Library of Congress",
+      "soft404": false
+    },
+    {
+      "url": "https://www.uffizi.it/en/events/magnifico-1492",
+      "finalUrl": "https://www.uffizi.it/en/events/magnifico-1492",
+      "status": 200,
+      "title": "‘Magnifico 1492’, la grande mostra sul collezionismo di Lorenzo de&#x27; Medici",
+      "soft404": false
+    },
+    {
+      "url": "https://www.si.edu/object/nmah_995925",
+      "finalUrl": "https://www.si.edu/object/nmah_995925",
+      "status": 403,
+      "title": "Smithsonian request verification",
+      "soft404": false
+    },
+    {
+      "url": "https://www.historicenvironment.scot/about-us/our-work/commemorative-plaques/explore/james-watt/",
+      "finalUrl": "https://www.historicenvironment.scot/about-us/our-work/commemorative-plaques/explore/james-watt/",
+      "status": 200,
+      "title": "James Watt | Historic Environment Scotland",
+      "soft404": false
+    },
+    {
+      "url": "https://www.nasa.gov/image-article/wright-brothers-first-flight/",
+      "finalUrl": "https://www.nasa.gov/image-article/wright-brothers-first-flight/",
+      "status": 200,
+      "title": "Wright Brothers First Flight - NASA",
+      "soft404": false
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/the-great-exhibition-of-1851",
+      "finalUrl": "https://www.vam.ac.uk/articles/the-great-exhibition-of-1851",
+      "status": 200,
+      "title": "The foundation of the V&A's Collections: the Great Exhibition of 1851 &middot; V&amp;A",
+      "soft404": false
+    },
+    {
+      "url": "https://www.nato.int/en/about-us/organization/founding-treaty",
+      "finalUrl": "https://www.nato.int/en/about-us/organization/founding-treaty",
+      "status": 200,
+      "title": "Founding treaty | NATO Topic",
+      "soft404": false
+    },
+    {
+      "url": "https://history.state.gov/milestones/1937-1945/yalta-conf",
+      "finalUrl": "https://history.state.gov/milestones/1937-1945/yalta-conf",
+      "status": 200,
+      "title": "Milestones in the History of U.S. Foreign Relations - Office of the Historian",
+      "soft404": false
+    },
+    {
+      "url": "https://history.state.gov/milestones/1945-1952/truman-doctrine",
+      "finalUrl": "https://history.state.gov/milestones/1945-1952/truman-doctrine",
+      "status": 200,
+      "title": "Milestones in the History of U.S. Foreign Relations - Office of the Historian",
+      "soft404": false
+    },
+    {
+      "url": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en",
+      "finalUrl": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en",
+      "status": 200,
+      "title": "History of the European Union – 1945-59 | European Union",
+      "soft404": false
+    },
+    {
+      "url": "https://www.nasa.gov/history/65-years-ago-sputnik-ushers-in-the-space-age/",
+      "finalUrl": "https://www.nasa.gov/history/65-years-ago-sputnik-ushers-in-the-space-age/",
+      "status": 200,
+      "title": "65 Years Ago: Sputnik Ushers in the Space Age - NASA",
+      "soft404": false
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/592/",
+      "finalUrl": "https://whc.unesco.org/en/list/592/",
+      "status": 403,
+      "title": "Just a moment...",
+      "soft404": false
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/668/",
+      "finalUrl": "https://whc.unesco.org/en/list/668/",
+      "status": 403,
+      "title": "Just a moment...",
+      "soft404": false
+    },
+    {
+      "url": "https://european-union.europa.eu/principles-countries-history/principles-and-values/founding-agreements_en",
+      "finalUrl": "https://european-union.europa.eu/principles-countries-history/principles-and-values/founding-agreements_en",
+      "status": 200,
+      "title": "Founding agreements | European Union",
+      "soft404": false
+    },
+    {
+      "url": "https://asean.org/about-asean",
+      "finalUrl": "https://asean.org/about-asean",
+      "status": 307,
+      "title": "You are being redirected...",
+      "soft404": false
+    },
+    {
+      "url": "https://bpsdm.kemendagri.go.id/getdownload/74",
+      "error": "TypeError"
+    },
+    {
+      "url": "https://asean.org/kuala-lumpur-declaration-on-the-establishment-of-the-asean-community/",
+      "finalUrl": "https://asean.org/kuala-lumpur-declaration-on-the-establishment-of-the-asean-community/",
+      "status": 307,
+      "title": "You are being redirected...",
+      "soft404": false
+    },
+    {
+      "url": "https://peacekeeping.un.org/en/mission/past/unmiset/background.html",
+      "finalUrl": "https://peacekeeping.un.org/sites/default/files/past/unmiset/background.html",
+      "status": 200,
+      "title": "UNMISET: United Nations Mission of Support in East Timor - Background",
+      "soft404": false
+    },
+    {
+      "url": "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2040/4019_Nha%20nuoc%20Van%20Lang%20va%20Au%20Lac%20tu%20goc%20nhin%20khao%20co%20hoc.pdf",
+      "finalUrl": "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2040/4019_Nha%20nuoc%20Van%20Lang%20va%20Au%20Lac%20tu%20goc%20nhin%20khao%20co%20hoc.pdf",
+      "status": 200,
+      "title": "",
+      "soft404": false
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/949/",
+      "finalUrl": "https://whc.unesco.org/en/list/949/",
+      "status": 403,
+      "title": "Just a moment...",
+      "soft404": false
+    },
+    {
+      "url": "https://www.baotanglichsutphcm.com.vn/trung-bay/trung-bay-thuong-xuyen/van-hoa-cac-dan-toc-phia-nam-viet-nam-va-mot-so-nuoc-chau-a/phong-7-van-hoa-oc-eo-the-ky-1-7",
+      "finalUrl": "https://www.baotanglichsutphcm.com.vn/trung-bay/trung-bay-thuong-xuyen/van-hoa-cac-dan-toc-phia-nam-viet-nam-va-mot-so-nuoc-chau-a/phong-7-van-hoa-oc-eo-the-ky-1-7",
+      "status": 200,
+      "title": "Phòng 7 - Văn hóa Óc Eo (Thế kỷ 1 - 7) - Bảo Tàng Lịch Sử",
+      "soft404": false
+    }
+  ]
+}

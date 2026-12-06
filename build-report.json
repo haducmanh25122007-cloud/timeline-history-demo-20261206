@@ -1,8 +1,9 @@
 {
-  "routes": 27,
-  "events": 104,
-  "questions": 104,
-  "sourceFiles": 80,
-  "sourceLines": 22133,
-  "builtAt": "2026-12-05T21:29:22.233Z"
+  "version": "4.0.0",
+  "routes": 28,
+  "events": 132,
+  "questions": 132,
+  "sourceFiles": 98,
+  "sourceLines": 51879,
+  "builtAt": "2026-12-06T06:23:50.467Z"
 }

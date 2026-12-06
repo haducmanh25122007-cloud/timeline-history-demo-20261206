@@ -1,4 +1,4 @@
-import { compareEvents, parseHistoricalDate } from './history.js';
+import { compareEvents, parseHistoricalDate, historicalDateLabel } from './history.js';
 
 export const isExhibited = (item) => !['archived', 'disabled', 'draft', 'cancelled'].includes(item.status);
 
@@ -7,6 +7,7 @@ export function exhibitionEvents(events, periodId = '') {
 }
 
 export function displayDate(event) {
+  if (historicalDateLabel(event)) return historicalDateLabel(event);
   const date = parseHistoricalDate(event.date, event.year);
   if (!date.valid) return String(event.year ?? 'Chưa rõ năm');
   const year = date.year < 0 ? `${Math.abs(date.year)} TCN` : String(date.year);

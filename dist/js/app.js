@@ -1,12 +1,13 @@
-import { api } from "./api.js";
-import * as ui from "./ui.js";
-import { routes, routeById, dashboardFor } from "./routes.js";
-import { renderStudent } from "./student.js";
-import { renderTeacher } from "./teacher.js";
-import { renderAdmin } from "./admin.js";
-import { renderMuseum } from "./museum.js?v=3.0.0";
-import { renderEditorialHome } from "./home.js?v=3.0.0";
-import { initMotion } from "./motion.js?v=3.0.0";
+import { api } from "./api.js?v=4.0.0";
+import * as ui from "./ui.js?v=4.0.0";
+import { routes, routeById, dashboardFor } from "./routes.js?v=4.0.0";
+import { renderStudent } from "./student.js?v=4.0.0";
+import { renderTeacher } from "./teacher.js?v=4.0.0";
+import { renderAdmin } from "./admin.js?v=4.0.0";
+import { renderMuseum } from "./museum.js?v=4.0.0";
+import { renderEditorialHome } from "./home.js?v=4.0.0";
+import { initMotion } from "./motion.js?v=4.0.0";
+import { renderCurriculum } from "./curriculum.js?v=4.0.0";
 
 const app = document.querySelector("#app");
 const requested =
@@ -82,6 +83,7 @@ function shell() {
   const guestLinks = [
     "index",
     "museum",
+    "curriculum",
     "visitor-preview",
     "student-causality",
     "student-quiz",
@@ -91,7 +93,7 @@ function shell() {
   const links =
     role === "guest"
       ? guestLinks
-      : ["museum", ...routes.filter((item) => item.role === role).map((item) => item.id)];
+      : ["museum", "curriculum", ...routes.filter((item) => item.role === role).map((item) => item.id)];
   const subtitle = {
     guest: "HÀNH TRÌNH KHÁM PHÁ",
     student: "KHÔNG GIAN HỌC TẬP",
@@ -105,25 +107,28 @@ function shell() {
     admin: "Quản trị viên",
   }[role];
   app.innerHTML = `
-    <aside class="app-sidebar" aria-label="Điều hướng chính">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Điều hướng chính" tabindex="-1">
+      <button class="btn-icon sidebar-close" type="button" aria-label="Đóng menu">${ui.icon("close")}</button>
       <a class="brand" href="./index.html" aria-label="TimeLine — Trang chủ">
         <span class="brand-symbol"><svg viewBox="0 0 44 48" fill="none" aria-hidden="true"><path d="M6 40V23a16 16 0 0 1 32 0v17M14 40V23a8 8 0 0 1 16 0v17M22 6v36" stroke="currentColor" stroke-width="1.3"/><circle cx="22" cy="31" r="3.5" fill="currentColor"/><path d="M3 42h38" stroke="currentColor" stroke-width="1.3"/></svg></span>
         <span><span class="brand-name">TimeLine<span style="color:var(--accent)">.</span></span><small class="brand-tagline">Chạm vào dòng lịch sử</small></span>
       </a>
       <hr class="sidebar-divider">
+      <button class="sidebar-search" type="button" data-mobile-search>${ui.icon("search", 18)}<span>Tìm kiếm sự kiện</span></button>
       <div class="nav-caption">${subtitle}</div>
       <nav class="nav-items">${links.map((id) => navLink(id, id === "student-quiz" ? '<span class="nav-count">MỚI</span>' : "")).join("")}</nav>
       <div class="nav-caption" style="margin-top:29px">CÙNG TIMELINE</div>
       <nav class="nav-items">${navLink("about")}${navLink("settings")}</nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note">${ui.icon("leaf", 24)}<strong>Hiểu quá khứ.<br>Viết tương lai.</strong><p>Mỗi sự kiện là một câu chuyện.<br>Mỗi khám phá là một góc nhìn mới.</p><a href="./about.html">Câu chuyện TimeLine ${ui.icon("arrow", 13)}</a></div>
-        <div class="sidebar-footer"><i></i><span>BTL-09 · Archive 03</span></div>
+        <div class="sidebar-footer"><i></i><span>BTL-09 · THPT 04</span></div>
       </div>
       <div class="rail-edition" aria-hidden="true"><span>THE LIVING ARCHIVE</span><i></i><span>ED. 03</span></div>
     </aside>
+    <button class="nav-scrim" type="button" aria-label="Đóng menu điều hướng" tabindex="-1" hidden></button>
     <div class="app-layout">
       <header class="app-topbar">
-        <button class="btn-icon mobile-menu" aria-label="Mở menu" aria-expanded="false">${ui.icon("menu")}</button>
+        <button class="btn-icon mobile-menu" aria-label="Mở menu" aria-controls="app-sidebar" aria-expanded="false">${ui.icon("menu")}</button>
         <div class="topbar-breadcrumb"><span>Không gian học tập</span>${ui.icon("chevron", 12)}<strong>${e(route.title)}</strong></div>
         <div class="topbar-controls">
           <form class="global-search" role="search">${ui.icon("search", 16)}<input aria-label="Tìm kiếm sự kiện toàn cục" placeholder="Tìm một dấu mốc…" maxlength="100"><kbd>/</kbd></form>
@@ -137,19 +142,56 @@ function shell() {
       </header>
       <main id="main-content" class="main-content" tabindex="-1"></main>
     </div>`;
-  document.querySelector(".mobile-menu").onclick = (event) => {
-    const opened = document.body.classList.toggle("nav-open");
-    event.currentTarget.setAttribute("aria-expanded", String(opened));
+  const menuButton = document.querySelector(".mobile-menu");
+  const sidebar = document.querySelector(".app-sidebar");
+  const appLayout = document.querySelector(".app-layout");
+  const navScrim = document.querySelector(".nav-scrim");
+  const mobileNavigation = window.matchMedia("(max-width:760px)");
+  const setNavigationOpen = (open, restore = true) => {
+    const wasOpen = document.body.classList.contains("nav-open");
+    const opened = Boolean(open && mobileNavigation.matches);
+    document.body.classList.toggle("nav-open", opened);
+    menuButton.setAttribute("aria-expanded", String(opened));
+    menuButton.setAttribute("aria-label", opened ? "Đóng menu" : "Mở menu");
+    navScrim.hidden = !opened;
+    appLayout.inert = opened;
+    sidebar.inert = mobileNavigation.matches && !opened;
+    if (opened) {
+      sidebar.setAttribute("role", "dialog");
+      sidebar.setAttribute("aria-modal", "true");
+      sidebar.querySelector(".sidebar-close").focus();
+    } else {
+      sidebar.removeAttribute("role");
+      sidebar.removeAttribute("aria-modal");
+      if (restore && wasOpen) menuButton.focus();
+    }
   };
+  menuButton.onclick = () => setNavigationOpen(!document.body.classList.contains("nav-open"));
+  sidebar.querySelector(".sidebar-close").onclick = () => setNavigationOpen(false);
+  navScrim.onclick = () => setNavigationOpen(false);
+  sidebar.querySelector("[data-mobile-search]").onclick = () => {
+    setNavigationOpen(false);
+    openSearchPrompt();
+  };
+  sidebar.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || !document.body.classList.contains("nav-open")) return;
+    const controls = [...sidebar.querySelectorAll('a[href],button:not(:disabled),[tabindex="0"]')]
+      .filter((element) => element.getClientRects().length);
+    const first = controls[0];
+    const last = controls.at(-1);
+    if ((event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
+  });
+  mobileNavigation.addEventListener("change", () => setNavigationOpen(false, false));
+  setNavigationOpen(false, false);
   document.addEventListener("click", (event) => {
     if (
       document.body.classList.contains("nav-open") &&
       !event.target.closest(".app-sidebar,.mobile-menu")
     ) {
-      document.body.classList.remove("nav-open");
-      document
-        .querySelector(".mobile-menu")
-        .setAttribute("aria-expanded", "false");
+      setNavigationOpen(false);
     }
   });
   document.querySelector("[data-demo-open]").onclick = openRolePicker;
@@ -189,9 +231,10 @@ function shell() {
       !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
     ) {
       event.preventDefault();
-      searchForm.querySelector("input").focus();
+      if (mobileNavigation.matches) openSearchPrompt();
+      else searchForm.querySelector("input").focus();
     }
-    if (event.key === "Escape") document.body.classList.remove("nav-open");
+    if (event.key === "Escape") setNavigationOpen(false);
   });
   return document.querySelector("#main-content");
 }
@@ -241,6 +284,19 @@ function openRolePicker() {
         }
       }),
   );
+}
+
+function openSearchPrompt() {
+  const dialog = ui.modal(
+    "Tìm kiếm sự kiện",
+    `<form class="mobile-search-form"><label for="mobile-global-search">Tên sự kiện, năm hoặc địa điểm</label><input id="mobile-global-search" class="search-input" type="search" autocomplete="off" minlength="2" maxlength="100" required placeholder="Ví dụ: 1945, Ai Cập, ASEAN…"><button class="btn btn-primary" type="submit">${ui.icon("search", 18)} Tìm dấu mốc</button></form>`,
+  );
+  const input = dialog.querySelector("input");
+  dialog.querySelector("form").onsubmit = (event) => {
+    event.preventDefault();
+    openGlobalSearch(input.value);
+  };
+  input.focus();
 }
 
 async function openGlobalSearch(query) {
@@ -638,6 +694,7 @@ async function render(root) {
   const ctx = { root, api, ui, navigate };
   if (page === "index") await renderEditorialHome(ctx);
   else if (page === "museum") await renderMuseum(ctx);
+  else if (page === "curriculum") await renderCurriculum(ctx);
   else if (["login", "register", "forgot-password"].includes(page))
     await renderAuth(root);
   else if (page === "profile") await renderProfile(root);

@@ -1,0 +1,352 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "pages": {
+      "395096": {
+        "pageid": 395096,
+        "ns": 6,
+        "title": "File:First Web Server.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 3113784,
+            "width": 2048,
+            "height": 1536,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/960px-First_Web_Server.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 960,
+            "thumbheight": 720,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/1920px-First_Web_Server.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/960px-First_Web_Server.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 960,
+              "height": 720,
+              "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/1920px-First_Web_Server.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/First_Web_Server.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/395096",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2022-11-10 12:01:25",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "First Web Server",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "World's first web server at CERN|License migration completed|Self-published work|GFDL-en|CERN in 2005|Information Management: A Proposal",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "* This <a href=\"https://en.wikipedia.org/wiki/NeXT\" class=\"extiw\" title=\"en:NeXT\">NeXT</a> workstation (a <a href=\"https://en.wikipedia.org/wiki/NeXTcube\" class=\"extiw\" title=\"en:NeXTcube\">NeXTcube</a>, monitor Cern 57503) was used by <a href=\"https://en.wikipedia.org/wiki/Tim_Berners-Lee\" class=\"extiw\" title=\"en:Tim Berners-Lee\">Tim Berners-Lee</a> as the first <a href=\"https://en.wikipedia.org/wiki/Web_server\" class=\"extiw\" title=\"en:Web server\">Web server</a> on the <a href=\"https://en.wikipedia.org/wiki/World_Wide_Web\" class=\"extiw\" title=\"en:World Wide Web\">World Wide Web</a>.  It is shown here as displayed in 2005 at Microcosm, the public science museum at <a href=\"https://en.wikipedia.org/wiki/CERN\" class=\"extiw\" title=\"en:CERN\">CERN</a> where Berners-Lee was working in 1991 when he invented the Web.\n<ul><li>The document resting on the <a href=\"https://en.wikipedia.org/wiki/Computer_keyboard\" class=\"extiw\" title=\"en:Computer keyboard\">keyboard</a> is a copy of \"CERN DD/OC March 1989 Information Management: A Proposal. Abstract\" which was Berners-Lee's original proposal for the World Wide Web. (Further text visible: \"...distributed hypertext systems, Hypertext, computer conferencing, document retrieval, information management. Project, IBM Group talk, VAX/Notes, CERNDOC, UUCP News, Hierarchical systems\".)</li></ul>\n<ul><li>The partly peeled off label on the cube itself has the following text: \"This machine is a server. DO NOT POWER IT DOWN!!\" The labels on top of the server and on the keyboard read \"PROPRIETE CERN\" (French for \"Cern property\").</li></ul>\n<ul><li>Just below the keyboard (not shown) is a label which reads: \"At the end of the 80s, Tim Berners-Lee (TBL) invented the World Wide Web using this Next computer as the first Web server.\"</li></ul>\n<ul><li>The book is the enyclopedia in many parts of Robert Kemp Philp, ed.: \"<a href=\"https://en.wikipedia.org/wiki/Enquire_Within_upon_Everything\" class=\"extiw\" title=\"en:Enquire Within upon Everything\">Enquire Within upon Everything</a>\", London 1856 and later editions, which TBL describes <a rel=\"nofollow\" class=\"external text\" href=\"https://www.amazon.com/gp/reader/006251587X?p=S00C\">on page one</a> of his book <a href=\"https://en.wikipedia.org/wiki/en:Special:Booksources/006251587X\" class=\"extiw\" title=\"w:en:Special:Booksources/006251587X\">\"Weaving the Web. The Original Design and Ultimate Destiny of the World Wide Web</a> as \"a musty old book of Victorian advice I noticed as a child in my parents' house outside London\". (Text that is almost legible in the high resolution picture: 750. Diuretics, 756. Diaphoretics, 761. Expectorants, 765. Ginger).</li></ul>\n<dl><dd>Text at the beginning of Tim Berners-Lee: Weaving the Web, Chapter 1 Enquire Within upon Everything:<br></dd>\n<dd>\"When I first began tinkering with a software program that eventually gave rise to the idea of the World Wide Web, I named it Enquire, short for Enquire Within upon Everything, a musty old book of Victorian advice I noticed as a child in my parents' house outside London. With its title suggestive of magic, the book served as a portal to a world of information, everything from how to remove clothing stains to tips on investing money. Not a perfect analogy for the Web, but a primitive starting point.<br></dd>\n<dd>What that first bit of Enquire code led me to was something much larger, a vision encompassing the decentralized, organic growth of ideas, technology and society. The vision I have for the Web is about anything being potentially connected with anything...\"</dd></dl>\nThis is a new upload by Coolcaesar of the original JPEG file on <a href=\"https://en.wikipedia.org/wiki/September_22\" class=\"extiw\" title=\"en:September 22\">en:September 22</a>, <a href=\"https://en.wikipedia.org/wiki/2008\" class=\"extiw\" title=\"en:2008\">en:2008</a> directly to Commons in response to continued vandalism of the original.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2005-08-10",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"https://en.wikipedia.org/wiki/User:Coolcaesar\" class=\"extiw\" title=\"en:User:Coolcaesar\">User:Coolcaesar at en.wikipedia</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 3.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution-Share Alike 3.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Attribution": {
+                "value": "<a href=\"https://en.wikipedia.org/wiki/User:Coolcaesar\" class=\"extiw\" title=\"en:User:Coolcaesar\">Coolcaesar</a> at the <a href=\"https://en.wikipedia.org/wiki/\" class=\"extiw\" title=\"w:\">English-language Wikipedia</a>",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "http://creativecommons.org/licenses/by-sa/3.0/",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-sa-3.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      "2258048": {
+        "pageid": 2258048,
+        "ns": 6,
+        "title": "File:All Gizah Pyramids.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 6065424,
+            "width": 4372,
+            "height": 2906,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 960,
+            "thumbheight": 638,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1920px-All_Gizah_Pyramids.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 960,
+              "height": 638,
+              "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1920px-All_Gizah_Pyramids.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/All_Gizah_Pyramids.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2258048",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2007-07-19 17:56:17",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "All Gizah Pyramids",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Taken with Canon EOS 5D|2006 in Egypt|26th-century BC architecture in Egypt|Giza pyramid complex|Featured pictures on Wikipedia, English|Commons featured widescreen desktop backgrounds|Files from Flickr with changed licenses|Flickr images reviewed by trusted users|Beige and blue|Featured pictures on Wikipedia, German|Files with derivative versions|Featured pictures on Wikipedia, Azeri|Featured pictures on Wikipedia, Japanese|Featured pictures on Wikipedia, Persian|Featured pictures on Wikipedia, Spanish|Featured pictures on Wikipedia, Turkish|Featured pictures on Wikipedia, Vietnamese|Featured pictures of ancient Egypt|Files with coordinates missing SDC location of creation|Egypt photographs taken on 2006-06-19|Featured pictures on Wikipedia, Arabic|Picture of week on the Malay Wikipedia|Featured pictures from Flickr|Files from Ricardo Liberato Flickr stream",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "quality|featured|valued|potd|poty",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "GPSLatitude": {
+                "value": "29.970361",
+                "source": "commons-desc-page"
+              },
+              "GPSLongitude": {
+                "value": "31.127833",
+                "source": "commons-desc-page"
+              },
+              "GPSMapDatum": {
+                "value": "WGS-84",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "All Giza Pyramids in one shot.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "19 June 2006, 14:01 (according to <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Exif\" class=\"extiw\" title=\"en:Exif\">Exif</a></span> data)",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/51035655291@N01/171610084/\">All Gizah Pyramids</a>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://liberato.org\">Ricardo Liberato</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 2.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution-Share Alike 2.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by-sa/2.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-sa-2.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      "3991230": {
+        "pageid": 3991230,
+        "ns": 6,
+        "title": "File:Angkor Wat.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 1292788,
+            "width": 2004,
+            "height": 1362,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/960px-Angkor_Wat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 960,
+            "thumbheight": 652,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/1920px-Angkor_Wat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/960px-Angkor_Wat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 960,
+              "height": 652,
+              "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/1920px-Angkor_Wat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Angkor_Wat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3991230",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2010-06-19 16:14:31",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Angkor Wat",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "GFDL|Taken with Sony DSC-H1|License migration redundant|CC-BY-SA-4.0,3.0,2.5,2.0,1.0|Self-published work|Views of the central structure of Angkor Wat from the outer enclosure",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "Angkor Wat, the front side of the main complex, photographed in the late afternoon",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2005-11-25",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:Uspn\" title=\"User:Uspn\">Bjørn Christian Tørrissen</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 4.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution-Share Alike 4.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-sa-4.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      "-1": {
+        "ns": 6,
+        "title": "File:Watt steam engine.JPG",
+        "missing": "",
+        "imagerepository": ""
+      },
+      "-2": {
+        "ns": 6,
+        "title": "File:Buzz Aldrin by Neil Armstrong (1969).jpg",
+        "missing": "",
+        "imagerepository": ""
+      }
+    }
+  }
+}

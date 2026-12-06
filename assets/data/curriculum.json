@@ -1,0 +1,3188 @@
+{
+  "version": "2026.12.06",
+  "title": "Lịch sử THPT — Phòng đọc theo chủ đề",
+  "updatedAt": "2026-12-06",
+  "scopeNote": "59 bài đọc gồm 50 mô-đun cốt lõi và 9 tổng quan chuyên đề lựa chọn của chương trình Lịch sử THPT lớp 10–11–12. Bài đọc được chia lại thành mô-đun riêng của TimeLine, không đánh số hoặc tuyên bố trùng từng bài của một bộ SGK. Nội dung ở mức khái quát, không thay thế SGK hoặc tài liệu chuyên đề chi tiết.",
+  "sourceNote": "Đối chiếu phạm vi với chương trình 2022 và thông tin sửa đổi năm 2025; tham khảo hồ sơ chính thức về di sản, văn kiện và những mốc được dẫn cụ thể. Nội dung là tóm tắt tự biên soạn. Nguồn chương trình xác định chủ đề, không được xem là kiểm chứng độc lập mọi câu trong bài. Một số liên kết là điểm bắt đầu tra cứu. Kiểm tra lại bằng SGK đang học và tư liệu gốc khi dùng cho đánh giá chính thức. Cập nhật mốc ASEAN 11 năm 2025 để tránh dùng số liệu cũ như thông tin hiện hành.",
+  "sources": [
+    {
+      "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+      "url": "https://chinhphu.vn/?pageid=27160&docid=206343",
+      "scope": "Căn cứ xác định các mạch chủ đề cốt lõi."
+    },
+    {
+      "title": "Cổng Chính phủ — Sửa đổi chương trình năm 2025",
+      "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-17-2025-tt-bgddt-sua-doi-bo-sung-mot-so-noi-dung-trong-chuong-trinh-giao-duc-pho-thong-119250916145653739.htm",
+      "scope": "Thay đổi THPT liên quan chuyên đề lựa chọn lớp 10 về Nhà nước và pháp luật; lưu ý thuật ngữ hành chính."
+    },
+    {
+      "title": "Liên hợp quốc — Lịch sử hình thành",
+      "url": "https://www.un.org/about-us/history-of-the-un",
+      "scope": "Đối chiếu ký Hiến chương và ngày tổ chức ra đời."
+    },
+    {
+      "title": "ASEAN — Các chặng đường lịch sử",
+      "url": "https://asean.org/asean-milestone/",
+      "scope": "Đối chiếu các chặng đường thành lập và mở rộng."
+    },
+    {
+      "title": "UNESCO — Danh sách Di sản thế giới",
+      "url": "https://whc.unesco.org/en/list/",
+      "scope": "Hồ sơ các di sản cụ thể được dẫn trong bài; không thay cho toàn bộ lịch sử một nền văn minh."
+    }
+  ],
+  "grades": [
+    {
+      "grade": 10,
+      "title": "Sử học, văn minh và cộng đồng",
+      "lessons": 23
+    },
+    {
+      "grade": 11,
+      "title": "Biến đổi thế giới, độc lập và bảo vệ Tổ quốc",
+      "lessons": 16
+    },
+    {
+      "grade": 12,
+      "title": "Thế giới hiện đại và Việt Nam từ 1945",
+      "lessons": 20
+    }
+  ],
+  "lessons": [
+    {
+      "id": "g10-01",
+      "grade": 10,
+      "order": 1,
+      "title": "Hiện thực lịch sử và nhận thức lịch sử",
+      "topic": "Lịch sử và sử học",
+      "scope": "skills",
+      "period": "Khái niệm & phương pháp",
+      "summary": "Quá khứ đã diễn ra chỉ có một, nhưng hiểu biết về quá khứ được con người xây dựng từ những dấu vết còn lại. Sử học giải thích sự kiện bằng chứng cứ và luôn có thể bổ sung khi xuất hiện tư liệu mới.",
+      "context": "Một trận đánh, một bản luật hay một sinh hoạt thường ngày đều thuộc hiện thực lịch sử. Sách, bài giảng và triển lãm là những cách trình bày nhận thức về hiện thực ấy.",
+      "keyPoints": [
+        "Phân biệt điều đã xảy ra với lời kể và cách giải thích về điều đã xảy ra.",
+        "Xác định tác giả, thời điểm, mục đích và hoàn cảnh ra đời của từng tư liệu.",
+        "Đối chiếu các nguồn độc lập; không xem một hồi ức đơn lẻ là toàn bộ sự thật."
+      ],
+      "significance": "Học lịch sử là luyện cách đặt câu hỏi và kiểm chứng lập luận. Bất đồng giữa hai tác giả cần được giải quyết bằng tư liệu, không chỉ bằng uy tín hay cảm xúc.",
+      "chronology": [
+        {
+          "date": "Bước 1",
+          "label": "Đặt câu hỏi về một vấn đề quá khứ."
+        },
+        {
+          "date": "Bước 2",
+          "label": "Thu thập, phân loại và đối chiếu dấu vết."
+        },
+        {
+          "date": "Bước 3",
+          "label": "Trình bày kết luận cùng căn cứ và giới hạn."
+        }
+      ],
+      "check": {
+        "question": "Phát hiện tư liệu mới có thể làm thay đổi điều gì?",
+        "options": [
+          "Bản thân sự kiện đã diễn ra.",
+          "Thời điểm thực tế của mọi sự kiện.",
+          "Mọi dấu vết vật chất còn lại.",
+          "Nhận thức và cách giải thích về quá khứ."
+        ],
+        "answer": 3,
+        "explanation": "Sự kiện không diễn ra lại, nhưng hiểu biết của chúng ta có thể được điều chỉnh khi chứng cứ thay đổi."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-02",
+      "grade": 10,
+      "order": 2,
+      "title": "Tri thức lịch sử trong đời sống",
+      "topic": "Lịch sử và sử học",
+      "scope": "skills",
+      "period": "Vận dụng tri thức",
+      "summary": "Tri thức lịch sử giúp con người nhận biết nguồn gốc cộng đồng, hiểu di sản và lý giải các vấn đề hiện tại trong bối cảnh dài hạn. Việc học tiếp diễn ngoài lớp qua bảo tàng, địa phương và gia đình.",
+      "context": "Địa danh, ngày kỷ niệm, công trình kiến trúc và phong tục đều chứa các lớp thời gian. Khi đưa lịch sử vào đời sống, cần phân biệt câu chuyện truyền miệng với kết luận đã có chứng cứ.",
+      "keyPoints": [
+        "Học tập suốt đời qua đọc sách, tham quan, phỏng vấn và lưu trữ tư liệu gia đình.",
+        "Liên hệ hiện tại với quá khứ nhưng tránh lấy tiêu chuẩn hôm nay áp đặt máy móc lên mọi thời kỳ.",
+        "Ghi nguồn ảnh, số liệu và trích dẫn; kiểm tra thông tin trước khi chia sẻ trên mạng."
+      ],
+      "significance": "Một công dân có hiểu biết lịch sử có thể tham gia bảo vệ di sản và thảo luận xã hội có căn cứ. Bài học lịch sử cần gắn điều kiện cụ thể, không biến thành công thức bất biến.",
+      "chronology": [
+        {
+          "date": "Trước chuyến tham quan",
+          "label": "Tìm hiểu câu hỏi và nguồn giới thiệu."
+        },
+        {
+          "date": "Trong chuyến tham quan",
+          "label": "Ghi chép, quan sát và hỏi rõ nguồn hiện vật."
+        },
+        {
+          "date": "Sau chuyến tham quan",
+          "label": "Đối chiếu và trình bày điều học được."
+        }
+      ],
+      "check": {
+        "question": "Cách dùng một ảnh lịch sử trên mạng phù hợp nhất là gì?",
+        "options": [
+          "Cắt bỏ nguồn để bài đẹp hơn.",
+          "Gán ảnh cho sự kiện có trang phục gần giống.",
+          "Kiểm tra xuất xứ, thời điểm và chú thích trước khi dùng.",
+          "Tin vì ảnh được chia sẻ nhiều."
+        ],
+        "answer": 2,
+        "explanation": "Nguồn gốc và chú thích quyết định ảnh có thực sự chứng minh điều đang nói hay chỉ là minh họa."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-03",
+      "grade": 10,
+      "order": 3,
+      "title": "Sử học với bảo tồn di sản",
+      "topic": "Vai trò của sử học",
+      "scope": "skills",
+      "period": "Di sản vật thể & phi vật thể",
+      "summary": "Sử học góp phần xác định giá trị, nguồn gốc và các lớp biến đổi của di sản. Bảo tồn bao gồm chăm sóc công trình, hiện vật và duy trì thực hành văn hóa cùng cộng đồng đang gìn giữ chúng.",
+      "context": "Một công trình có thể được xây dựng, sửa chữa và sử dụng qua nhiều thời kỳ. Hiểu từng lớp lịch sử giúp lựa chọn cách bảo tồn, thay vì chỉ phục dựng theo hình dung chủ quan.",
+      "keyPoints": [
+        "Di sản vật thể gồm công trình, di tích và hiện vật; di sản phi vật thể gắn với tri thức, kỹ năng và thực hành.",
+        "Bảo tồn cần tôn trọng tính xác thực, bối cảnh và vai trò của cộng đồng.",
+        "Số hóa hỗ trợ tiếp cận và nghiên cứu nhưng không thay thế việc bảo vệ hiện vật gốc."
+      ],
+      "significance": "Bảo vệ di sản giúp truyền lại ký ức xã hội và tạo điều kiện nghiên cứu. Giá trị tham quan cần đi cùng giới hạn sức chứa, quy định bảo vệ và sinh kế của người dân.",
+      "chronology": [
+        {
+          "date": "Nhận diện",
+          "label": "Lập hồ sơ nguồn gốc, hiện trạng và giá trị."
+        },
+        {
+          "date": "Bảo vệ",
+          "label": "Chọn biện pháp bảo quản dựa vào chuyên môn."
+        },
+        {
+          "date": "Phát huy",
+          "label": "Giới thiệu có nguồn và theo dõi tác động."
+        }
+      ],
+      "check": {
+        "question": "Vì sao không nên tùy tiện làm mới toàn bộ di tích?",
+        "options": [
+          "Bảo tồn không cần nghiên cứu sử học.",
+          "Có thể mất các lớp vật chất và chứng cứ lịch sử.",
+          "Di tích chỉ cần đẹp khi chụp ảnh.",
+          "Bản sao luôn có cùng giá trị với bản gốc."
+        ],
+        "answer": 1,
+        "explanation": "Dấu vết cũ là dữ liệu; can thiệp không có căn cứ có thể làm mất thông tin không khôi phục được."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Hoàng thành Thăng Long",
+          "url": "https://whc.unesco.org/en/list/1328/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-04",
+      "grade": 10,
+      "order": 4,
+      "title": "Sử học, du lịch và ngành nghề",
+      "topic": "Vai trò của sử học",
+      "scope": "skills",
+      "period": "Liên ngành & hướng nghiệp",
+      "summary": "Lịch sử liên hệ với khảo cổ, bảo tàng, giáo dục, lưu trữ, truyền thông và du lịch. Sản phẩm văn hóa thuyết phục cần kết hợp hiểu biết chuyên môn, chứng cứ và cách kể phù hợp với người xem.",
+      "context": "Một tuyến tham quan hay triển lãm cần sự phối hợp giữa nhà nghiên cứu, người thiết kế và cộng đồng. Sức hấp dẫn thương mại không thay thế yêu cầu chính xác và tôn trọng văn hóa.",
+      "keyPoints": [
+        "Sử liệu cung cấp nền tảng cho kịch bản thuyết minh và phục dựng bối cảnh.",
+        "Phân biệt dữ kiện được chứng minh với giả thuyết, sáng tác nghệ thuật và hoạt cảnh.",
+        "Du lịch bền vững phải tính đến bảo tồn, môi trường, khả năng tiếp cận và lợi ích địa phương."
+      ],
+      "significance": "Kỹ năng tìm kiếm, đọc phê bình và trình bày lịch sử có giá trị trong nhiều nghề. Khi làm sản phẩm số, ghi nguồn rõ ràng giúp người dùng tiếp tục kiểm chứng.",
+      "chronology": [
+        {
+          "date": "Nghiên cứu",
+          "label": "Khảo sát tư liệu và nhu cầu người sử dụng."
+        },
+        {
+          "date": "Thiết kế",
+          "label": "Chuyển nội dung thành câu chuyện có căn cứ."
+        },
+        {
+          "date": "Đánh giá",
+          "label": "Xin phản hồi chuyên môn và cộng đồng."
+        }
+      ],
+      "check": {
+        "question": "Khi phục dựng một cảnh chưa đủ tư liệu, nên làm gì?",
+        "options": [
+          "Ghi rõ phần suy dựng và cơ sở tham khảo.",
+          "Giới thiệu toàn bộ là ghi chép trực tiếp.",
+          "Bỏ qua ý kiến cộng đồng.",
+          "Dùng độ nổi tiếng thay cho chứng cứ."
+        ],
+        "answer": 0,
+        "explanation": "Sự minh bạch giúp khán giả phân biệt tri thức lịch sử với lựa chọn sáng tạo trong cách trình bày."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-05",
+      "grade": 10,
+      "order": 5,
+      "title": "Văn minh Ai Cập và Lưỡng Hà",
+      "topic": "Các nền văn minh thế giới cổ đại",
+      "scope": "world",
+      "period": "Thiên niên kỷ IV–I TCN",
+      "summary": "Những xã hội đô thị sớm phát triển tại lưu vực sông Nin, Ti-grơ và Ơ-phơ-rát. Nông nghiệp, tổ chức nhà nước, chữ viết và kỹ thuật đo đạc tạo nên các thành tựu có ảnh hưởng lâu dài.",
+      "context": "Nguồn nước và phù sa hỗ trợ canh tác nhưng đòi hỏi phối hợp thủy lợi. Điều kiện tự nhiên tác động đến đời sống; sự lựa chọn và tổ chức của con người cũng giữ vai trò quyết định.",
+      "keyPoints": [
+        "Ai Cập nổi bật với chữ tượng hình, kim tự tháp và kỹ thuật phục vụ quản lý, kiến trúc.",
+        "Lưỡng Hà hình thành các thành bang, chữ hình nêm và truyền thống pháp luật thành văn.",
+        "Nghiên cứu di sản cần xét đồng thời lao động, quyền lực và tín ngưỡng, không chỉ các công trình hoành tráng."
+      ],
+      "significance": "Các thành tựu cho thấy sự tích lũy tri thức qua nhiều thế hệ. So sánh hai khu vực giúp nhận ra cả nét tương đồng của văn minh sông nước và con đường phát triển riêng.",
+      "chronology": [
+        {
+          "date": "Thiên niên kỷ IV TCN",
+          "label": "Đô thị và chữ viết sớm phát triển ở Lưỡng Hà."
+        },
+        {
+          "date": "Khoảng 3000 TCN",
+          "label": "Ai Cập bước vào giai đoạn nhà nước thống nhất."
+        },
+        {
+          "date": "Thiên niên kỷ III TCN",
+          "label": "Nhiều quần thể kim tự tháp được xây dựng."
+        }
+      ],
+      "check": {
+        "question": "Nhu cầu thực tiễn nào thúc đẩy đo đạc ở các nền văn minh sông nước?",
+        "options": [
+          "Điều hành mạng máy tính.",
+          "Sản xuất hàng không.",
+          "Thám hiểm đại dương bằng động cơ điện.",
+          "Quản lý ruộng đất, thủy lợi và xây dựng."
+        ],
+        "answer": 3,
+        "explanation": "Tri thức toán học gắn với nhu cầu tổ chức sản xuất và quản lý, đồng thời phát triển trong môi trường văn hóa riêng."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Memphis và các quần thể kim tự tháp",
+          "url": "https://whc.unesco.org/en/list/86/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-06",
+      "grade": 10,
+      "order": 6,
+      "title": "Văn minh Ấn Độ cổ – trung đại",
+      "topic": "Các nền văn minh thế giới cổ đại",
+      "scope": "world",
+      "period": "Thiên niên kỷ III TCN – thời trung đại",
+      "summary": "Tiểu lục địa Ấn Độ là không gian hình thành nhiều truyền thống tôn giáo, văn học, nghệ thuật và khoa học. Quá trình phát triển đa dạng, từ đô thị lưu vực sông Ấn đến các vương triều và mạng lưới giao thương.",
+      "context": "Địa hình, khí hậu gió mùa và giao lưu qua đường bộ, đường biển tạo nên các vùng văn hóa khác nhau. Không nên xem văn minh Ấn Độ là một cộng đồng đồng nhất, không biến đổi.",
+      "keyPoints": [
+        "Phật giáo và Ấn Độ giáo ảnh hưởng sâu rộng tới đời sống tinh thần và nghệ thuật.",
+        "Văn học, chữ viết, toán học và thiên văn là những lĩnh vực có đóng góp quan trọng.",
+        "Giao lưu với Đông Nam Á diễn ra qua thương mại, tôn giáo và sự tiếp nhận có chọn lọc của cư dân địa phương."
+      ],
+      "significance": "Tìm hiểu Ấn Độ giúp nhận biết nguồn gốc nhiều yếu tố văn hóa trong khu vực. Ảnh hưởng bên ngoài không đồng nghĩa với sao chép nguyên trạng hoặc mất tính chủ động bản địa.",
+      "chronology": [
+        {
+          "date": "Thiên niên kỷ III TCN",
+          "label": "Đô thị văn minh lưu vực sông Ấn phát triển."
+        },
+        {
+          "date": "Thiên niên kỷ I TCN",
+          "label": "Nhiều tư tưởng và tôn giáo lớn hình thành."
+        },
+        {
+          "date": "Thời cổ – trung đại",
+          "label": "Giao lưu văn hóa mở rộng trên các tuyến thương mại."
+        }
+      ],
+      "check": {
+        "question": "Hiểu đúng sự tiếp nhận văn hóa Ấn Độ ở Đông Nam Á là gì?",
+        "options": [
+          "Văn hóa bản địa biến mất hoàn toàn.",
+          "Chỉ có trao đổi quân sự, không có thương mại.",
+          "Tiếp nhận và biến đổi phù hợp với xã hội bản địa.",
+          "Mọi quốc gia đều trở thành thuộc địa của Ấn Độ."
+        ],
+        "answer": 2,
+        "explanation": "Di tích và thực hành cho thấy sự kết hợp giữa yếu tố du nhập với ngôn ngữ, tín ngưỡng và nhu cầu địa phương."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Mỹ Sơn — giao lưu văn hóa",
+          "url": "https://whc.unesco.org/en/list/949/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-07",
+      "grade": 10,
+      "order": 7,
+      "title": "Văn minh Trung Hoa cổ – trung đại",
+      "topic": "Các nền văn minh thế giới cổ đại",
+      "scope": "world",
+      "period": "Thiên niên kỷ II TCN – thời trung đại",
+      "summary": "Văn minh Trung Hoa phát triển trên cơ sở các cộng đồng nông nghiệp, đô thị và nhà nước ở Đông Á. Chữ viết, tư tưởng, kỹ thuật và hệ thống hành chính để lại ảnh hưởng lớn trong khu vực.",
+      "context": "Lịch sử Trung Hoa trải qua nhiều giai đoạn thống nhất và phân liệt. Các thành tựu là kết quả tích lũy lâu dài, giao lưu giữa các vùng và đóng góp của nhiều cộng đồng.",
+      "keyPoints": [
+        "Chữ Hán, Nho giáo, Đạo giáo và sử học là những thành tố quan trọng của đời sống trí tuệ.",
+        "Giấy, in ấn, la bàn và thuốc súng được phát triển rồi lan truyền qua các mạng lưới trao đổi.",
+        "Ảnh hưởng tới Việt Nam cần đặt trong quan hệ vừa giao lưu, tiếp biến vừa đấu tranh bảo vệ độc lập."
+      ],
+      "significance": "Nghiên cứu giao lưu Đông Á giúp giải thích nét tương đồng trong văn tự, kiến trúc và thiết chế. Cần phân biệt ảnh hưởng văn hóa với quyền sở hữu hay chủ quyền chính trị.",
+      "chronology": [
+        {
+          "date": "Thời cổ đại",
+          "label": "Chữ viết và các trung tâm nhà nước hình thành."
+        },
+        {
+          "date": "Thời Tần – Hán",
+          "label": "Thiết chế nhà nước và mạng lưới giao lưu phát triển."
+        },
+        {
+          "date": "Thời trung đại",
+          "label": "Nhiều kỹ thuật truyền bá ra ngoài khu vực."
+        }
+      ],
+      "check": {
+        "question": "Nhận định nào tránh cách hiểu máy móc về giao lưu văn hóa?",
+        "options": [
+          "Giao lưu chỉ diễn ra theo một chiều.",
+          "Tiếp nhận văn hóa có thể đi cùng việc giữ độc lập chính trị.",
+          "Cùng dùng một kiểu chữ nghĩa là cùng một quốc gia.",
+          "Mọi phát minh xuất hiện trong một năm duy nhất."
+        ],
+        "answer": 1,
+        "explanation": "Văn hóa lan truyền qua biên giới; cộng đồng tiếp nhận vẫn lựa chọn, cải biến và duy trì bản sắc riêng."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-08",
+      "grade": 10,
+      "order": 8,
+      "title": "Văn minh Hy Lạp – La Mã",
+      "topic": "Các nền văn minh thế giới cổ đại",
+      "scope": "world",
+      "period": "Thiên niên kỷ I TCN – thế kỷ V",
+      "summary": "Không gian Địa Trung Hải gắn kết các thành bang Hy Lạp và nhà nước La Mã bằng đường biển. Triết học, khoa học, văn học, nghệ thuật và pháp luật của họ trở thành những lớp nền quan trọng của lịch sử châu Âu.",
+      "context": "Thương mại và đô thị tạo điều kiện trao đổi tri thức. Các thiết chế chính trị thay đổi theo thời kỳ; khái niệm dân chủ cổ đại không có phạm vi quyền công dân giống xã hội hiện nay.",
+      "keyPoints": [
+        "Hy Lạp có nhiều thành bang với thể chế khác nhau; không phải toàn bộ đều tổ chức như Athens.",
+        "La Mã trải qua thời cộng hòa rồi đế chế, mở rộng quản trị và truyền thống pháp luật.",
+        "Những thành tựu đi cùng bất bình đẳng giới, chế độ nô lệ và sự giới hạn quyền tham gia chính trị."
+      ],
+      "significance": "So sánh thành tựu với giới hạn xã hội giúp đánh giá lịch sử đa chiều. Di sản cổ đại được các thời sau tiếp nhận và diễn giải lại, thay vì truyền nguyên vẹn, không biến đổi.",
+      "chronology": [
+        {
+          "date": "Thế kỷ V TCN",
+          "label": "Athens là một trung tâm chính trị và văn hóa Hy Lạp."
+        },
+        {
+          "date": "Thế kỷ I TCN",
+          "label": "La Mã chuyển từ cộng hòa sang đế chế."
+        },
+        {
+          "date": "476",
+          "label": "Đế quốc Tây La Mã chấm dứt."
+        }
+      ],
+      "check": {
+        "question": "Vì sao cần thận trọng khi so sánh dân chủ Athens với hiện nay?",
+        "options": [
+          "Quyền công dân cổ đại bị giới hạn đối với nhiều nhóm cư dân.",
+          "Athens có quyền phổ thông đầu phiếu cho mọi người.",
+          "Mọi thành bang Hy Lạp có cùng thể chế.",
+          "Dân chủ Athens là một đế chế công nghiệp."
+        ],
+        "answer": 0,
+        "explanation": "Phải xét ai được tham gia và ai bị loại trừ; cùng một tên gọi không bảo đảm cùng phạm vi quyền lợi."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-09",
+      "grade": 10,
+      "order": 9,
+      "title": "Văn hóa Phục hưng châu Âu",
+      "topic": "Văn minh Tây Âu thời Phục hưng",
+      "scope": "world",
+      "period": "Thế kỷ XIV–XVI",
+      "summary": "Phục hưng là chuyển động văn hóa gắn với đô thị, thương mại và việc đọc lại di sản cổ điển. Nghệ thuật và tư tưởng đề cao hơn năng lực con người, quan sát tự nhiên và tìm tòi tri thức.",
+      "context": "Chuyển động khởi sắc ở các đô thị Italy rồi lan rộng. Bảo trợ nghệ thuật, kỹ thuật in và tiếp xúc văn hóa hỗ trợ sự lan truyền; quá trình không diễn ra đồng đều trên toàn châu Âu.",
+      "keyPoints": [
+        "Tinh thần nhân văn quan tâm tới con người và đời sống trần thế, nhưng không đồng nghĩa mọi tác giả đều phủ nhận tôn giáo.",
+        "Hội họa, điêu khắc và kiến trúc đổi mới cách quan sát cơ thể, không gian và phối cảnh.",
+        "Nghiên cứu tự nhiên góp phần chuẩn bị những thay đổi sâu sắc trong khoa học cận đại."
+      ],
+      "significance": "Phục hưng cho thấy sáng tạo có thể xuất phát từ việc đọc lại truyền thống bằng câu hỏi mới. Cần đặt tác phẩm vào người bảo trợ, công chúng và bối cảnh xã hội của nó.",
+      "chronology": [
+        {
+          "date": "Thế kỷ XIV",
+          "label": "Các đô thị Italy trở thành trung tâm văn hóa quan trọng."
+        },
+        {
+          "date": "Thế kỷ XV",
+          "label": "In ấn hỗ trợ phổ biến văn bản."
+        },
+        {
+          "date": "Thế kỷ XVI",
+          "label": "Tư tưởng và nghệ thuật Phục hưng tiếp tục lan rộng."
+        }
+      ],
+      "check": {
+        "question": "Đặc điểm nào gắn với tinh thần Phục hưng?",
+        "options": [
+          "Ngừng tiếp xúc với di sản cổ điển.",
+          "Loại bỏ mọi hoạt động nghệ thuật.",
+          "Xóa bỏ ngay toàn bộ trật tự phong kiến châu Âu.",
+          "Quan tâm năng lực con người và tìm hiểu tự nhiên."
+        ],
+        "answer": 3,
+        "explanation": "Phục hưng đổi mới đời sống văn hóa và tư tưởng; tác động chính trị, xã hội diễn ra phức tạp qua thời gian."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-10",
+      "grade": 10,
+      "order": 10,
+      "title": "Cách mạng công nghiệp lần thứ nhất",
+      "topic": "Các cuộc cách mạng công nghiệp",
+      "scope": "world",
+      "period": "Nửa sau thế kỷ XVIII – nửa đầu XIX",
+      "summary": "Cơ giới hóa khởi đầu mạnh ở Anh, trước hết trong ngành dệt rồi mở rộng sang luyện kim và giao thông. Máy móc, nhà máy và động cơ hơi nước làm thay đổi cách tổ chức lao động, sản xuất và đời sống.",
+      "context": "Nguồn vốn, thị trường, than đá, lao động và những đổi mới kỹ thuật tương tác với nhau. Không một phát minh hay một điều kiện riêng lẻ giải thích toàn bộ quá trình công nghiệp hóa.",
+      "keyPoints": [
+        "Máy móc và nguồn động lực mới tăng quy mô, năng suất, thúc đẩy hệ thống nhà máy.",
+        "Đường sắt và tàu hơi nước làm thay đổi tốc độ, chi phí vận chuyển.",
+        "Đô thị hóa đi cùng điều kiện lao động khắc nghiệt, lao động trẻ em và vấn đề môi trường."
+      ],
+      "significance": "Cách mạng công nghiệp mở đầu bước chuyển sâu sắc của kinh tế và xã hội. Đánh giá tiến bộ kỹ thuật cần xem xét cả năng suất, phân phối lợi ích và chi phí con người.",
+      "chronology": [
+        {
+          "date": "Nửa sau thế kỷ XVIII",
+          "label": "Cơ giới hóa ngành dệt phát triển tại Anh."
+        },
+        {
+          "date": "Cuối thế kỷ XVIII",
+          "label": "Động cơ hơi nước được cải tiến và ứng dụng rộng hơn."
+        },
+        {
+          "date": "Thế kỷ XIX",
+          "label": "Giao thông đường sắt và sản xuất công nghiệp lan rộng."
+        }
+      ],
+      "check": {
+        "question": "Thay đổi cơ bản của hệ thống nhà máy là gì?",
+        "options": [
+          "Sản xuất hoàn toàn không cần năng lượng.",
+          "Xóa ngay bất bình đẳng xã hội.",
+          "Tập trung lao động và máy móc trong tổ chức sản xuất mới.",
+          "Mọi hộ gia đình ngừng sản xuất ngay lập tức."
+        ],
+        "answer": 2,
+        "explanation": "Nhà máy làm biến đổi tổ chức sản xuất; quá trình chuyển đổi diễn ra không đều và không tự giải quyết mọi vấn đề xã hội."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-11",
+      "grade": 10,
+      "order": 11,
+      "title": "Công nghiệp lần hai và kỷ nguyên số",
+      "topic": "Các cuộc cách mạng công nghiệp",
+      "scope": "world",
+      "period": "Cuối thế kỷ XIX – thế kỷ XXI",
+      "summary": "Điện, thép, hóa chất và động cơ đốt trong tạo động lực cho cách mạng công nghiệp lần hai. Từ giữa thế kỷ XX, điện tử, máy tính và mạng thông tin mở ra tự động hóa và những hình thức kết nối mới.",
+      "context": "Khoa học liên hệ ngày càng chặt với sản xuất. Cách phân kỳ các cuộc cách mạng công nghiệp là công cụ khái quát; các công nghệ cũ và mới thường cùng tồn tại trong một xã hội.",
+      "keyPoints": [
+        "Lần hai gắn với điện khí hóa, sản xuất quy mô lớn và những ngành công nghiệp mới.",
+        "Lần ba nổi bật với điện tử, công nghệ thông tin và tự động hóa.",
+        "Cách mạng công nghiệp lần thứ tư gắn với kết nối số và tự động hóa thông minh, mở cơ hội cùng thách thức về dữ liệu, việc làm và môi trường."
+      ],
+      "significance": "Hiểu lịch sử công nghệ giúp đánh giá thay đổi hiện tại tỉnh táo hơn. Một công nghệ chỉ tạo hiệu quả xã hội khi đi cùng hạ tầng, kỹ năng và lựa chọn quản trị phù hợp.",
+      "chronology": [
+        {
+          "date": "Cuối thế kỷ XIX",
+          "label": "Điện và nhiều ngành công nghiệp mới phát triển."
+        },
+        {
+          "date": "Nửa sau thế kỷ XX",
+          "label": "Máy tính và tự động hóa được mở rộng ứng dụng."
+        },
+        {
+          "date": "03/1989",
+          "label": "Tim Berners-Lee đề xuất hệ thống dẫn tới World Wide Web."
+        }
+      ],
+      "check": {
+        "question": "Vì sao không nên đồng nhất Internet với World Wide Web?",
+        "options": [
+          "Web không liên quan truyền thông tin.",
+          "Web là một dịch vụ phát triển trên hạ tầng mạng Internet.",
+          "Hai khái niệm chỉ một phát minh ra đời cùng ngày.",
+          "Internet chỉ tồn tại sau điện thoại thông minh."
+        ],
+        "answer": 1,
+        "explanation": "Phân biệt hạ tầng mạng với dịch vụ giúp hiểu đúng trình tự phát triển và vai trò của từng công nghệ."
+      },
+      "sources": [
+        {
+          "title": "W3C — Đề xuất Web năm 1989",
+          "url": "https://www.w3.org/History/1989/proposal.html"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-12",
+      "grade": 10,
+      "order": 12,
+      "title": "Cơ sở hình thành văn minh Đông Nam Á",
+      "topic": "Văn minh Đông Nam Á",
+      "scope": "southeast-asia",
+      "period": "Thời cổ – trung đại",
+      "summary": "Đông Nam Á gồm các không gian lục địa và hải đảo nối với nhau bằng sông, biển và thương mại. Nông nghiệp, nghề thủ công, tổ chức cộng đồng và giao lưu tạo nên nền tảng đa dạng của văn minh khu vực.",
+      "context": "Gió mùa và các tuyến hàng hải hỗ trợ giao thương với Nam Á, Đông Á và xa hơn. Cư dân bản địa là chủ thể lựa chọn và biến đổi những yếu tố văn hóa tiếp nhận từ bên ngoài.",
+      "keyPoints": [
+        "Trồng lúa nước quan trọng ở nhiều vùng nhưng không đại diện cho mọi sinh kế trong khu vực.",
+        "Biển vừa là nguồn sống vừa là mạng lưới trao đổi hàng hóa, tư tưởng và kỹ thuật.",
+        "Văn minh khu vực hình thành từ nền tảng bản địa cùng giao lưu đa chiều."
+      ],
+      "significance": "Cách nhìn khu vực giúp tránh chia lịch sử thành những quốc gia cô lập. Nét chung của Đông Nam Á không xóa bỏ khác biệt về ngôn ngữ, tôn giáo và con đường phát triển.",
+      "chronology": [
+        {
+          "date": "Thời cổ đại",
+          "label": "Các cộng đồng nông nghiệp và mạng lưới trao đổi phát triển."
+        },
+        {
+          "date": "Đầu Công nguyên",
+          "label": "Nhiều trung tâm nhà nước và thương mại hình thành."
+        },
+        {
+          "date": "Thời trung đại",
+          "label": "Giao lưu đường biển tiếp tục mở rộng."
+        }
+      ],
+      "check": {
+        "question": "Vai trò của cư dân bản địa trong giao lưu văn hóa là gì?",
+        "options": [
+          "Chủ động tiếp nhận và cải biến các ảnh hưởng bên ngoài.",
+          "Chỉ thụ động sao chép mọi thiết chế.",
+          "Không tham gia thương mại đường biển.",
+          "Có cùng một ngôn ngữ và tôn giáo."
+        ],
+        "answer": 0,
+        "explanation": "Các nền văn minh khu vực thể hiện năng lực sáng tạo địa phương trong quá trình giao lưu, không chỉ sự du nhập một chiều."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Angkor",
+          "url": "https://whc.unesco.org/en/list/668/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-13",
+      "grade": 10,
+      "order": 13,
+      "title": "Thành tựu văn minh Đông Nam Á",
+      "topic": "Văn minh Đông Nam Á",
+      "scope": "southeast-asia",
+      "period": "Thời cổ – trung đại",
+      "summary": "Văn minh Đông Nam Á để lại chữ viết, văn học, tín ngưỡng, kiến trúc và nghệ thuật phong phú. Angkor, Borobudur và các quần thể đền tháp cho thấy sự kết hợp giữa kỹ thuật, quyền lực và đời sống tinh thần.",
+      "context": "Các vương quốc hình thành những trung tâm chính trị và tôn giáo khác nhau. Thành tựu văn hóa được tạo dựng bởi nhiều nhóm cư dân, thợ thủ công và mạng lưới trao đổi qua thời gian.",
+      "keyPoints": [
+        "Nhiều hệ chữ được phát triển trên cơ sở tiếp xúc với văn tự bên ngoài và nhu cầu ngôn ngữ địa phương.",
+        "Tín ngưỡng bản địa tiếp tục tồn tại cùng Phật giáo, Ấn Độ giáo và các tôn giáo khác.",
+        "Kiến trúc đền tháp cần đọc trong quan hệ với cảnh quan, hệ thống nước và xã hội xây dựng chúng."
+      ],
+      "significance": "Các di sản chứng minh tính đa dạng và sự kết nối của khu vực. Bảo tồn cần quan tâm cả công trình vật chất lẫn cộng đồng, tri thức và môi trường bao quanh.",
+      "chronology": [
+        {
+          "date": "Thế kỷ IX–XV",
+          "label": "Angkor là một trung tâm lớn của văn minh Khmer."
+        },
+        {
+          "date": "Thời trung đại",
+          "label": "Văn học, tôn giáo và nghệ thuật tiếp tục phát triển đa dạng."
+        },
+        {
+          "date": "Hiện nay",
+          "label": "Di sản được nghiên cứu, bảo tồn và giới thiệu tới công chúng."
+        }
+      ],
+      "check": {
+        "question": "Nhận định nào phù hợp khi học một quần thể đền tháp?",
+        "options": [
+          "Chỉ cần thuộc kích thước công trình.",
+          "Tôn giáo du nhập xóa mọi tín ngưỡng bản địa.",
+          "Mọi di tích trong khu vực thuộc một thời đại.",
+          "Cần kết hợp kiến trúc với bối cảnh xã hội và cảnh quan."
+        ],
+        "answer": 3,
+        "explanation": "Hiện vật và công trình chỉ phát huy ý nghĩa lịch sử khi được đặt trong không gian, thời gian và đời sống của chủ thể sáng tạo."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Angkor — giá trị nổi bật",
+          "url": "https://whc.unesco.org/en/list/668/"
+        },
+        {
+          "title": "UNESCO — Mỹ Sơn",
+          "url": "https://whc.unesco.org/en/list/949/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-14",
+      "grade": 10,
+      "order": 14,
+      "title": "Văn minh Văn Lang – Âu Lạc",
+      "topic": "Các nền văn minh trên đất nước Việt Nam",
+      "scope": "vietnam",
+      "period": "Thiên niên kỷ I TCN",
+      "summary": "Văn minh Văn Lang – Âu Lạc gắn với các cộng đồng cư dân ở lưu vực sông Hồng, sông Mã và sông Cả. Nông nghiệp, luyện kim và tổ chức xã hội góp phần tạo nền tảng nhà nước sớm.",
+      "context": "Khảo cổ học cung cấp nhiều bằng chứng về văn hóa Đông Sơn, trong khi truyền thuyết và thư tịch phản ánh những lớp ký ức khác nhau. Niên đại thời dựng nước cần phân biệt truyền thống với chứng cứ khảo cổ.",
+      "keyPoints": [
+        "Trồng lúa nước, chăn nuôi và thủ công hỗ trợ đời sống định cư.",
+        "Trống đồng, công cụ và vũ khí cho thấy kỹ thuật luyện kim cùng các mối liên hệ văn hóa.",
+        "Thành Cổ Loa phản ánh năng lực xây dựng, tổ chức và phòng thủ của nhà nước Âu Lạc."
+      ],
+      "significance": "Nghiên cứu thời dựng nước giúp hiểu nền tảng văn hóa Việt Nam. Cần kết hợp nguồn vật chất và nguồn kể chuyện, không tự biến mốc truyền thuyết thành niên đại đã được xác định chắc chắn.",
+      "chronology": [
+        {
+          "date": "Thiên niên kỷ I TCN",
+          "label": "Văn hóa Đông Sơn phát triển."
+        },
+        {
+          "date": "Những thế kỷ cuối TCN",
+          "label": "Nhà nước Âu Lạc gắn với trung tâm Cổ Loa."
+        },
+        {
+          "date": "Qua nhiều thế hệ",
+          "label": "Ký ức dựng nước được lưu giữ trong truyền thuyết và lễ hội."
+        }
+      ],
+      "check": {
+        "question": "Đối với niên đại thời dựng nước, cách làm phù hợp là gì?",
+        "options": [
+          "Chỉ đọc truyền thuyết và bỏ hiện vật.",
+          "Gán ngày tháng chính xác khi nguồn không nêu.",
+          "Phân biệt mốc truyền thống với niên đại có chứng cứ khảo cổ.",
+          "Cho mọi truyền thuyết là biên bản đồng thời."
+        ],
+        "answer": 2,
+        "explanation": "Mỗi loại nguồn có khả năng và giới hạn riêng; đối chiếu giúp tránh độ chính xác giả tạo."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-15",
+      "grade": 10,
+      "order": 15,
+      "title": "Văn minh Chăm-pa",
+      "topic": "Các nền văn minh trên đất nước Việt Nam",
+      "scope": "vietnam",
+      "period": "Từ những thế kỷ đầu Công nguyên",
+      "summary": "Chăm-pa phát triển ở khu vực miền Trung với những trung tâm chính trị và văn hóa thay đổi qua thời gian. Nông nghiệp, thương mại biển và nghệ thuật đền tháp thể hiện sức sáng tạo của cư dân Chăm.",
+      "context": "Dải đồng bằng ven biển, thung lũng và cửa sông kết nối đời sống nội địa với giao thương. Chăm-pa không phải một lãnh thổ và bộ máy chính trị bất biến trong suốt lịch sử.",
+      "keyPoints": [
+        "Kinh tế kết hợp nông nghiệp, khai thác nguồn lợi địa phương và thương mại.",
+        "Văn tự, tôn giáo và nghệ thuật tiếp nhận ảnh hưởng Ấn Độ đồng thời thể hiện nét bản địa.",
+        "Mỹ Sơn và các hiện vật điêu khắc là nguồn quan trọng để nghiên cứu tư tưởng, kỹ thuật và quyền lực."
+      ],
+      "significance": "Di sản Chăm góp phần tạo nên tính đa dạng của lịch sử và văn hóa Việt Nam. Cần phân biệt cộng đồng Chăm đang sống với những lớp di tích của các vương quốc trong quá khứ.",
+      "chronology": [
+        {
+          "date": "Đầu Công nguyên",
+          "label": "Những trung tâm cư dân và nhà nước sớm phát triển."
+        },
+        {
+          "date": "Thế kỷ IV–XIII",
+          "label": "Quần thể đền tháp Mỹ Sơn được xây dựng, biến đổi."
+        },
+        {
+          "date": "Hiện nay",
+          "label": "Di sản tiếp tục được gìn giữ bởi cộng đồng và cơ quan bảo tồn."
+        }
+      ],
+      "check": {
+        "question": "Nguồn nào hỗ trợ trực tiếp nghiên cứu nghệ thuật Chăm-pa?",
+        "options": [
+          "Mọi công trình ở Đông Nam Á đều được xem là Chăm.",
+          "Đền tháp và điêu khắc có xuất xứ, niên đại được khảo cứu.",
+          "Ảnh minh họa không ghi nguồn.",
+          "Một bộ phim hư cấu duy nhất."
+        ],
+        "answer": 1,
+        "explanation": "Nguồn vật chất có bối cảnh giúp tìm hiểu kỹ thuật và biểu tượng, nhưng vẫn cần đối chiếu văn tự và các tư liệu khác."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Thánh địa Mỹ Sơn",
+          "url": "https://whc.unesco.org/en/list/949/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-16",
+      "grade": 10,
+      "order": 16,
+      "title": "Văn minh Phù Nam",
+      "topic": "Các nền văn minh trên đất nước Việt Nam",
+      "scope": "vietnam",
+      "period": "Khoảng thế kỷ I–VII",
+      "summary": "Phù Nam gắn với không gian hạ lưu sông Mê Công và các mạng lưới giao thương sớm. Di tích Óc Eo cho thấy sự kết hợp của nông nghiệp, thủ công và tiếp xúc đường biển với nhiều khu vực.",
+      "context": "Thư tịch bên ngoài và khảo cổ học cung cấp những loại chứng cứ khác nhau. Phạm vi quyền lực, cấu trúc nhà nước và quan hệ giữa các trung tâm vẫn có vấn đề cần tiếp tục nghiên cứu.",
+      "keyPoints": [
+        "Hệ thống sông, kênh và cảng tạo điều kiện liên kết sản xuất với trao đổi hàng hóa.",
+        "Đồ trang sức, vật dụng và dấu tích tôn giáo cho thấy hoạt động thủ công cùng giao lưu rộng.",
+        "Không đồng nhất máy móc ranh giới một thực thể cổ với biên giới quốc gia hiện đại."
+      ],
+      "significance": "Phù Nam cho thấy Nam Bộ sớm tham gia mạng lưới khu vực. Phân biệt điều đã có chứng cứ với giả thuyết giúp trình bày lịch sử cổ đại có trách nhiệm.",
+      "chronology": [
+        {
+          "date": "Những thế kỷ đầu Công nguyên",
+          "label": "Các trung tâm cư dân và giao thương phát triển."
+        },
+        {
+          "date": "Khoảng thế kỷ I–VII",
+          "label": "Phù Nam được ghi nhận trong thư tịch và dấu tích khảo cổ."
+        },
+        {
+          "date": "Thời hiện đại",
+          "label": "Khảo cổ Óc Eo bổ sung hiểu biết về vùng đất."
+        }
+      ],
+      "check": {
+        "question": "Vì sao không nên vẽ biên giới Phù Nam như bản đồ quốc gia hiện đại?",
+        "options": [
+          "Chứng cứ và hình thức tổ chức quyền lực cổ đại có đặc điểm khác.",
+          "Các quốc gia cổ luôn có cùng ranh giới hiện nay.",
+          "Không gian sông nước không có cư dân.",
+          "Khảo cổ không liên quan nghiên cứu địa lý."
+        ],
+        "answer": 0,
+        "explanation": "Khái niệm và chứng cứ về lãnh thổ cần phù hợp thời đại; đường biên chính xác không nên được dựng ra khi nguồn chưa cho phép."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-17",
+      "grade": 10,
+      "order": 17,
+      "title": "Văn minh Đại Việt: nền tảng và thiết chế",
+      "topic": "Văn minh Đại Việt",
+      "scope": "vietnam",
+      "period": "Thế kỷ X–XIX",
+      "summary": "Sau khi nền độc lập được xác lập, các triều đại xây dựng và điều chỉnh nhà nước, pháp luật, giáo dục và tổ chức làng xã. Văn minh Đại Việt hình thành từ nền tảng bản địa trong giao lưu khu vực.",
+      "context": "Chiến thắng Bạch Đằng năm 938 mở ra bước ngoặt độc lập lâu dài. Nhà nước tiếp tục được củng cố qua nhiều triều đại, với khác biệt về quyền lực trung ương, địa phương và điều kiện xã hội.",
+      "keyPoints": [
+        "Chế độ quân chủ phát triển cùng bộ máy quan lại, luật pháp và các phương thức tuyển chọn nhân tài.",
+        "Nông nghiệp, làng xã, thủ công và thương mại tạo cơ sở vật chất cho đời sống.",
+        "Nho giáo, Phật giáo, Đạo giáo và tín ngưỡng dân gian cùng tác động đến văn hóa."
+      ],
+      "significance": "Đại Việt cho thấy quá trình vừa tiếp nhận vừa sáng tạo trong xây dựng quốc gia. Thành tựu và giới hạn của thiết chế cần được xét theo từng triều đại, không gộp thành một mô hình bất biến.",
+      "chronology": [
+        {
+          "date": "938",
+          "label": "Chiến thắng Bạch Đằng."
+        },
+        {
+          "date": "1010",
+          "label": "Lý Công Uẩn dời đô ra Thăng Long."
+        },
+        {
+          "date": "Thế kỷ XV",
+          "label": "Nhà nước Lê sơ tiếp tục hoàn thiện tổ chức và luật pháp."
+        }
+      ],
+      "check": {
+        "question": "Cách nhận xét nào phù hợp với tiến trình nhà nước Đại Việt?",
+        "options": [
+          "Mọi triều đại có bộ máy hoàn toàn giống nhau.",
+          "Giao lưu văn hóa đồng nghĩa mất độc lập.",
+          "Nhà nước không liên hệ kinh tế và xã hội.",
+          "Thiết chế được điều chỉnh qua các triều đại và hoàn cảnh."
+        ],
+        "answer": 3,
+        "explanation": "Cần xem xét sự kế thừa và thay đổi, đồng thời đối chiếu văn bản với thực tiễn vận hành."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Hoàng thành Thăng Long",
+          "url": "https://whc.unesco.org/en/list/1328/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-18",
+      "grade": 10,
+      "order": 18,
+      "title": "Văn minh Đại Việt: văn hóa và thành tựu",
+      "topic": "Văn minh Đại Việt",
+      "scope": "vietnam",
+      "period": "Thế kỷ X–XIX",
+      "summary": "Văn học, sử học, giáo dục, nghệ thuật, kiến trúc và khoa học kỹ thuật Đại Việt phát triển trong điều kiện riêng của từng thời kỳ. Di sản chữ Hán, chữ Nôm và văn hóa dân gian phản ánh nhiều tiếng nói xã hội.",
+      "context": "Triều đình, làng xã, cơ sở tôn giáo và các đô thị đều là không gian sáng tạo. Tác phẩm còn lại ngày nay không đại diện đầy đủ cho tất cả cộng đồng và tầng lớp trong quá khứ.",
+      "keyPoints": [
+        "Chữ Nôm góp phần thể hiện tiếng Việt trong sáng tác và đời sống tinh thần.",
+        "Khoa cử tạo con đường tuyển quan, đồng thời có giới hạn về khả năng tiếp cận của các nhóm xã hội.",
+        "Kiến trúc, đồ gốm, âm nhạc và tín ngưỡng cho thấy sự giao thoa giữa văn hóa cung đình và dân gian."
+      ],
+      "significance": "Di sản Đại Việt góp phần hình thành bản sắc và ký ức Việt Nam. Phát huy di sản cần gắn nghiên cứu văn bản, hiện vật với sự tham gia của cộng đồng thực hành.",
+      "chronology": [
+        {
+          "date": "1070",
+          "label": "Văn Miếu được xây dựng tại Thăng Long."
+        },
+        {
+          "date": "1076",
+          "label": "Quốc Tử Giám được thành lập."
+        },
+        {
+          "date": "Thời trung đại",
+          "label": "Chữ Nôm và các hình thức văn hóa dân gian tiếp tục phát triển."
+        }
+      ],
+      "check": {
+        "question": "Vì sao cần dùng cả tư liệu cung đình và dân gian?",
+        "options": [
+          "Tư liệu cung đình không có giá trị.",
+          "Mỗi nguồn riêng lẻ đã phản ánh đầy đủ toàn xã hội.",
+          "Để tiếp cận nhiều tầng lớp và không gian đời sống hơn.",
+          "Nguồn dân gian luôn chính xác hơn mọi văn bản."
+        ],
+        "answer": 2,
+        "explanation": "Kết hợp và phê bình nhiều loại nguồn giúp giảm lệch nhìn do một nhóm tạo lập và lưu giữ tư liệu."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Hoàng thành Thăng Long — di sản nhiều thời kỳ",
+          "url": "https://whc.unesco.org/en/list/1328/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-19",
+      "grade": 10,
+      "order": 19,
+      "title": "Cộng đồng các dân tộc Việt Nam",
+      "topic": "Cộng đồng các dân tộc Việt Nam",
+      "scope": "vietnam",
+      "period": "Đa dạng văn hóa & lịch sử cộng đồng",
+      "summary": "Cộng đồng các dân tộc Việt Nam có sự đa dạng về ngôn ngữ, sinh kế, trang phục, phong tục và thực hành văn hóa. Những khác biệt được hình thành, biến đổi trong giao lưu lâu dài, không phải các khuôn mẫu bất biến.",
+      "context": "Điều kiện tự nhiên, lịch sử cư trú và tiếp xúc tạo nên nhiều cách thích ứng. Một dân tộc có thể có nhiều nhóm địa phương; không nên dùng một hiện vật để đại diện cho tất cả thành viên.",
+      "keyPoints": [
+        "Phân biệt cộng đồng dân tộc với nhóm ngôn ngữ và đơn vị hành chính.",
+        "Khi tìm hiểu văn hóa cần hỏi chủ thể thực hành, tôn trọng tên gọi và bối cảnh.",
+        "Tránh xếp hạng hơn kém giữa các nền văn hóa hoặc đồng nhất khác biệt với lạc hậu."
+      ],
+      "significance": "Hiểu tính đa dạng giúp xây dựng thái độ bình đẳng và tôn trọng. Bảo tồn không có nghĩa buộc cộng đồng giữ nguyên mọi sinh hoạt, mà hỗ trợ họ lựa chọn cách gìn giữ và phát triển.",
+      "chronology": [
+        {
+          "date": "Quá khứ",
+          "label": "Các cộng đồng hình thành, cư trú và giao lưu."
+        },
+        {
+          "date": "Qua thời gian",
+          "label": "Văn hóa tiếp tục được trao truyền và biến đổi."
+        },
+        {
+          "date": "Hiện tại",
+          "label": "Cộng đồng chủ động tham gia bảo tồn và sáng tạo."
+        }
+      ],
+      "check": {
+        "question": "Thái độ phù hợp khi giới thiệu văn hóa một cộng đồng là gì?",
+        "options": [
+          "Sử dụng tên gọi miệt thị vì xuất hiện trong tài liệu cũ.",
+          "Tôn trọng chủ thể và tránh khái quát từ một ví dụ.",
+          "Xếp hạng văn hóa theo độ hiện đại của trang phục.",
+          "Coi mọi thành viên có cùng lối sống."
+        ],
+        "answer": 1,
+        "explanation": "Văn hóa đa dạng và biến đổi; trình bày có trách nhiệm cần cân nhắc tiếng nói của chính cộng đồng."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-20",
+      "grade": 10,
+      "order": 20,
+      "title": "Đoàn kết, bình đẳng và trách nhiệm bảo tồn",
+      "topic": "Cộng đồng các dân tộc Việt Nam",
+      "scope": "vietnam",
+      "period": "Lịch sử & trách nhiệm công dân",
+      "summary": "Quan hệ giữa các cộng đồng được xây dựng qua cùng lao động, giao lưu, bảo vệ đất nước và giải quyết khó khăn chung. Bình đẳng và đoàn kết cần thể hiện trong hành động, cơ hội phát triển và sự tôn trọng khác biệt.",
+      "context": "Việt Nam có nhiều cộng đồng với điều kiện kinh tế, địa lý và cơ hội tiếp cận khác nhau. Nghiên cứu lịch sử giúp hiểu nguồn gốc của sự gắn bó cũng như những vấn đề cần tiếp tục khắc phục.",
+      "keyPoints": [
+        "Bình đẳng không đồng nghĩa xóa bỏ khác biệt văn hóa hoặc áp đặt một lối sống duy nhất.",
+        "Đoàn kết được củng cố bằng hợp tác, tôn trọng và giải quyết nhu cầu thiết thực.",
+        "Học sinh có thể bảo vệ di sản qua ghi nguồn, ứng xử phù hợp và phản đối định kiến."
+      ],
+      "significance": "Bài học về cộng đồng gắn tri thức với hành vi hằng ngày. Một sản phẩm số có trách nhiệm cần dùng ngôn ngữ bao dung, hỗ trợ tiếp cận và không khai thác hình ảnh cộng đồng thiếu bối cảnh.",
+      "chronology": [
+        {
+          "date": "Tìm hiểu",
+          "label": "Lắng nghe lịch sử và nhu cầu của cộng đồng."
+        },
+        {
+          "date": "Hợp tác",
+          "label": "Cùng thực hiện hoạt động học tập, bảo tồn."
+        },
+        {
+          "date": "Duy trì",
+          "label": "Đánh giá tác động và chia sẻ lợi ích."
+        }
+      ],
+      "check": {
+        "question": "Hành động nào thể hiện tôn trọng bình đẳng văn hóa?",
+        "options": [
+          "Hỏi ý kiến cộng đồng khi giới thiệu di sản của họ.",
+          "Tự gán ý nghĩa cho mọi nghi lễ.",
+          "Coi khác biệt ngôn ngữ là khuyết điểm.",
+          "Chỉ quan tâm ảnh đẹp mà bỏ bối cảnh."
+        ],
+        "answer": 0,
+        "explanation": "Sự tham gia của chủ thể giúp giới thiệu đúng hơn và giảm nguy cơ biến văn hóa thành khuôn mẫu hoặc cảnh trí."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g10-21",
+      "grade": 10,
+      "order": 21,
+      "title": "Các lĩnh vực của Sử học",
+      "topic": "Chuyên đề 10.1 — Định hướng nghề nghiệp",
+      "scope": "skills",
+      "period": "Chuyên đề lựa chọn / Tổng quan",
+      "summary": "Sử học không chỉ nghiên cứu chính trị và chiến tranh mà còn tìm hiểu kinh tế, văn hóa, xã hội và đời sống thường ngày. Mỗi lĩnh vực xây dựng câu hỏi, chọn nguồn và phương pháp phù hợp, đồng thời có quan hệ liên ngành.",
+      "context": "Sự đa dạng của quá khứ đòi hỏi nhiều cách tiếp cận. Một vấn đề như sự hình thành đô thị có thể được nghiên cứu qua quản trị, thương mại, lao động, môi trường và ký ức của cư dân.",
+      "keyPoints": [
+        "Lịch sử chính trị nghiên cứu quyền lực, thiết chế và quan hệ; lịch sử kinh tế tìm hiểu sản xuất, trao đổi, phân phối.",
+        "Lịch sử xã hội, văn hóa và tư tưởng tiếp cận cộng đồng, thực hành, giá trị và những cách con người hiểu thế giới.",
+        "Lịch sử địa phương, lịch sử truyền khẩu và lịch sử số mở thêm nguồn, nhưng vẫn cần phê bình và đối chiếu chứng cứ."
+      ],
+      "significance": "Chuyên đề giúp lựa chọn hướng học và nghề nghiệp. Một đề tài tốt cần câu hỏi có giới hạn, nguồn khả dụng, cách làm minh bạch và sự tôn trọng những người liên quan.",
+      "chronology": [
+        {
+          "date": "Xác định đề tài",
+          "label": "Chọn vấn đề, không gian và thời gian vừa sức."
+        },
+        {
+          "date": "Thiết kế nghiên cứu",
+          "label": "Kết hợp loại nguồn và góc tiếp cận phù hợp."
+        },
+        {
+          "date": "Trình bày",
+          "label": "Giải thích phương pháp, kết quả và giới hạn."
+        }
+      ],
+      "check": {
+        "question": "Câu hỏi nào thể hiện góc tiếp cận lịch sử xã hội?",
+        "options": [
+          "Con chip này có bao nhiêu transistor trong thiết kế hiện tại?",
+          "Nhiệt độ sôi của nước tinh khiết là bao nhiêu?",
+          "Phép chia số học này có kết quả gì?",
+          "Việc mở nhà máy đã thay đổi đời sống gia đình công nhân ra sao?"
+        ],
+        "answer": 3,
+        "explanation": "Lịch sử xã hội quan tâm các nhóm người và đời sống trong biến đổi theo thời gian; vẫn cần nguồn và phạm vi cụ thể."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    },
+    {
+      "id": "g10-22",
+      "grade": 10,
+      "order": 22,
+      "title": "Bảo tồn và phát huy giá trị di sản văn hóa ở Việt Nam",
+      "topic": "Chuyên đề 10.2 — Trải nghiệm thực tế",
+      "scope": "vietnam",
+      "period": "Chuyên đề lựa chọn / Dự án di sản",
+      "summary": "Chuyên đề đưa việc học ra khỏi lớp bằng dự án tìm hiểu một di sản cụ thể. Người học lập hồ sơ, nhận diện giá trị và nguy cơ, lắng nghe cộng đồng rồi đề xuất cách giới thiệu phù hợp với khả năng bảo tồn.",
+      "context": "Di sản có thể bị tác động bởi thời tiết, xây dựng, quá tải tham quan hoặc mai một thực hành. Một dự án học tập cần quy mô vừa sức và không tự thực hiện can thiệp vật chất thiếu chuyên môn.",
+      "keyPoints": [
+        "Lập hồ sơ cơ bản: tên gọi, vị trí theo nguồn hiện hành, lịch sử, chủ thể gìn giữ, giá trị và nguồn đối chiếu.",
+        "Quan sát hiện trạng, phân biệt phần gốc, phần tu bổ và giả thuyết phục dựng; xin phép khi ghi hình hoặc phỏng vấn.",
+        "Đề xuất thuyết minh, bản đồ tham quan hoặc triển lãm số có nguồn, khả năng tiếp cận và tôn trọng giới hạn bảo vệ."
+      ],
+      "significance": "Kết quả dự án không chỉ là sản phẩm đẹp mà là hiểu biết có căn cứ và quan hệ hợp tác. Không công bố thông tin nhạy cảm của cộng đồng hay hiện vật chưa được phép giới thiệu.",
+      "chronology": [
+        {
+          "date": "Chuẩn bị",
+          "label": "Chọn di sản và xin hướng dẫn, đồng thuận phù hợp."
+        },
+        {
+          "date": "Khảo sát",
+          "label": "Ghi chép hiện trạng và đối chiếu hồ sơ."
+        },
+        {
+          "date": "Giới thiệu",
+          "label": "Trình bày, tiếp nhận phản hồi và sửa sai."
+        }
+      ],
+      "check": {
+        "question": "Hoạt động nào phù hợp với một dự án di sản của học sinh?",
+        "options": [
+          "Di chuyển hiện vật về lớp mà không xin phép.",
+          "Công bố mọi lời phỏng vấn dù người nói không đồng ý.",
+          "Lập hồ sơ có nguồn và đề xuất thuyết minh để chủ thể góp ý.",
+          "Tự cạo lớp cũ để di tích trông mới hơn."
+        ],
+        "answer": 2,
+        "explanation": "Nghiên cứu và truyền thông có trách nhiệm khác với can thiệp bảo tồn; học sinh cần giới hạn phù hợp và sự hướng dẫn."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Hoàng thành Thăng Long — bảo vệ di sản",
+          "url": "https://whc.unesco.org/en/list/1328/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    },
+    {
+      "id": "g10-23",
+      "grade": 10,
+      "order": 23,
+      "title": "Nhà nước và pháp luật Việt Nam trong lịch sử",
+      "topic": "Chuyên đề 10.3 — Nâng cao kiến thức",
+      "scope": "vietnam",
+      "period": "Từ nhà nước sớm đến lịch sử lập hiến",
+      "summary": "Chuyên đề theo dõi sự hình thành, biến đổi của nhà nước và pháp luật Việt Nam, từ các thiết chế cổ – trung đại tới tiến trình lập hiến hiện đại. Cần phân biệt mô hình lịch sử với quy định đang có hiệu lực.",
+      "context": "Mỗi kiểu nhà nước gắn với điều kiện kinh tế, xã hội và quan hệ quyền lực. Tư liệu pháp luật cho biết quy định và định hướng quản trị, nhưng không tự chứng minh mọi quy định đều được thực hiện như nhau.",
+      "keyPoints": [
+        "So sánh tổ chức quân chủ qua luật pháp, bộ máy và quan hệ trung ương – địa phương trong từng thời kỳ.",
+        "Lịch sử lập hiến hiện đại gắn với sự ra đời nhà nước năm 1945 và Hiến pháp đầu tiên năm 1946.",
+        "Khi học Hiến pháp 2013 cần ghi nhận sửa đổi, bổ sung năm 2025; không gọi văn bản sửa đổi là một bản Hiến pháp mới hoàn toàn."
+      ],
+      "significance": "Học lịch sử pháp luật giúp nhận ra tính kế thừa và biến đổi của thiết chế, đồng thời rèn việc kiểm tra thời điểm văn bản. Nội dung này là tổng quan học tập, không thay thế tra cứu pháp luật hiện hành.",
+      "chronology": [
+        {
+          "date": "Thời trung đại",
+          "label": "Các triều đại xây dựng, sửa đổi luật và bộ máy."
+        },
+        {
+          "date": "09/11/1946",
+          "label": "Quốc hội thông qua Hiến pháp đầu tiên."
+        },
+        {
+          "date": "2013",
+          "label": "Hiến pháp năm 2013 được thông qua."
+        },
+        {
+          "date": "2025",
+          "label": "Một số nội dung Hiến pháp 2013 được sửa đổi, bổ sung."
+        }
+      ],
+      "check": {
+        "question": "Cách ghi phù hợp khi nói về thay đổi Hiến pháp năm 2025 là gì?",
+        "options": [
+          "Ngày ban hành văn bản không liên quan việc sử dụng.",
+          "Hiến pháp năm 2013 được sửa đổi, bổ sung năm 2025.",
+          "Mọi điều của Hiến pháp 2013 đều bị xóa bỏ.",
+          "Tổ chức hành chính năm 1832 là quy định hiện hành."
+        ],
+        "answer": 1,
+        "explanation": "Phải xác định đúng văn bản và thời điểm; sửa đổi một số nội dung không đồng nghĩa ban hành một bản hiến pháp hoàn toàn mới."
+      },
+      "sources": [
+        {
+          "title": "Cổng Chính phủ — Sửa đổi chương trình năm 2025",
+          "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-17-2025-tt-bgddt-sua-doi-bo-sung-mot-so-noi-dung-trong-chuong-trinh-giao-duc-pho-thong-119250916145653739.htm"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    },
+    {
+      "id": "g11-01",
+      "grade": 11,
+      "order": 1,
+      "title": "Cách mạng tư sản: vấn đề chung và trường hợp tiêu biểu",
+      "topic": "Cách mạng tư sản và chủ nghĩa tư bản",
+      "scope": "world",
+      "period": "Thế kỷ XVII–XVIII",
+      "summary": "Cách mạng Anh, chiến tranh giành độc lập của các thuộc địa Anh ở Bắc Mỹ và Cách mạng Pháp diễn ra trong hoàn cảnh khác nhau. Chúng làm thay đổi quyền lực, thiết chế và điều kiện phát triển kinh tế tư bản.",
+      "context": "Mâu thuẫn giữa lực lượng kinh tế, chính trị và trật tự cũ phát triển không giống nhau ở từng nơi. Thuật ngữ cách mạng tư sản khái quát xu hướng biến đổi, không có nghĩa chỉ một giai cấp tham gia.",
+      "keyPoints": [
+        "Phân tích mục tiêu, nhiệm vụ, lực lượng và hình thức đấu tranh của từng cuộc cách mạng.",
+        "Tuyên bố về tự do và bình đẳng có ý nghĩa lớn nhưng việc thực hiện còn giới hạn bởi chế độ nô lệ, giới và tài sản.",
+        "Kết quả chính trị có thể là quân chủ lập hiến hoặc cộng hòa; không có một mô hình chung duy nhất."
+      ],
+      "significance": "So sánh giúp nhận ra tính phổ biến và đặc thù của biến đổi thể chế. Cần phân biệt lý tưởng công bố, lợi ích lực lượng lãnh đạo và quyền thực tế của dân chúng.",
+      "chronology": [
+        {
+          "date": "1642",
+          "label": "Nội chiến ở Anh bùng nổ."
+        },
+        {
+          "date": "04/07/1776",
+          "label": "Tuyên ngôn Độc lập được thông qua tại Bắc Mỹ."
+        },
+        {
+          "date": "1789",
+          "label": "Cách mạng Pháp bùng nổ."
+        }
+      ],
+      "check": {
+        "question": "Điểm cần chú ý khi so sánh ba cuộc cách mạng là gì?",
+        "options": [
+          "Tất cả đều lập cùng một kiểu nhà nước ngay lập tức.",
+          "Chỉ có giới tư sản tham gia đấu tranh.",
+          "Mọi bất bình đẳng bị xóa bỏ sau tuyên ngôn.",
+          "Cùng có biến đổi thể chế nhưng khác bối cảnh và hình thức."
+        ],
+        "answer": 3,
+        "explanation": "Phân tích lịch sử cần xét quá trình và phạm vi quyền lợi thực tế, không suy ra kết quả giống nhau từ cùng một thuật ngữ."
+      },
+      "sources": [
+        {
+          "title": "National Archives — Tuyên ngôn Độc lập Hoa Kỳ",
+          "url": "https://www.archives.gov/founding-docs/declaration-transcript"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-02",
+      "grade": 11,
+      "order": 2,
+      "title": "Chủ nghĩa tư bản: xác lập, mở rộng và biến đổi",
+      "topic": "Cách mạng tư sản và chủ nghĩa tư bản",
+      "scope": "world",
+      "period": "Thế kỷ XIX–XX",
+      "summary": "Công nghiệp hóa và những biến đổi chính trị thúc đẩy chủ nghĩa tư bản mở rộng. Sản xuất, tài chính và thị trường phát triển đi cùng cạnh tranh, tập trung kinh tế, xâm chiếm thuộc địa và các phong trào đòi quyền lợi.",
+      "context": "Thế kỷ XIX chứng kiến nhiều quá trình thống nhất quốc gia, cải cách và mở rộng thị trường. Con đường phát triển của các nước khác nhau; tăng trưởng kinh tế không tách rời tương quan quyền lực quốc tế.",
+      "keyPoints": [
+        "Nhận biết quan hệ giữa cách mạng công nghiệp, thị trường và sự xác lập thể chế.",
+        "Sự hình thành tổ chức độc quyền không xóa bỏ cạnh tranh mà làm thay đổi hình thức và quy mô cạnh tranh.",
+        "Thành tựu khoa học, phúc lợi và điều chỉnh chính sách cần được xem cùng khủng hoảng, bất bình đẳng và tác động thuộc địa."
+      ],
+      "significance": "Học quá trình này giúp lý giải những liên kết và chênh lệch trong kinh tế thế giới. Tránh coi phát triển là tuyến đường duy nhất hoặc đồng nhất một nước ở mọi giai đoạn.",
+      "chronology": [
+        {
+          "date": "Thế kỷ XIX",
+          "label": "Công nghiệp hóa và thị trường mở rộng."
+        },
+        {
+          "date": "1868",
+          "label": "Duy tân Minh Trị mở đầu quá trình cải cách sâu rộng ở Nhật Bản."
+        },
+        {
+          "date": "Cuối XIX–đầu XX",
+          "label": "Các cường quốc tăng cường cạnh tranh kinh tế và thuộc địa."
+        }
+      ],
+      "check": {
+        "question": "Cách đánh giá nào đầy đủ hơn về công nghiệp hóa tư bản chủ nghĩa?",
+        "options": [
+          "Cho rằng thị trường làm biến mất khủng hoảng.",
+          "Coi thuộc địa không liên hệ phát triển kinh tế.",
+          "Xem cả năng lực sản xuất lẫn bất bình đẳng và tác động xã hội.",
+          "Chỉ căn cứ số máy móc."
+        ],
+        "answer": 2,
+        "explanation": "Tăng trưởng, quyền lực và điều kiện sống có quan hệ nhưng không đồng nhất; phải khảo sát nhiều nhóm và nhiều chỉ báo."
+      },
+      "sources": [
+        {
+          "title": "Thư viện Quốc hội Nhật Bản — Nhật Bản thời Minh Trị",
+          "url": "https://www.ndl.go.jp/modern/e/cha1/index.html"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-03",
+      "grade": 11,
+      "order": 3,
+      "title": "Cách mạng Nga và sự thành lập Liên Xô",
+      "topic": "Chủ nghĩa xã hội từ năm 1917",
+      "scope": "world",
+      "period": "1917–1922",
+      "summary": "Khủng hoảng chiến tranh và xã hội dẫn tới hai cuộc cách mạng ở Nga năm 1917. Sau khi Bolshevik giành chính quyền, nhà nước mới trải qua nội chiến và những thay đổi kinh tế, chính trị trước khi Liên Xô được thành lập.",
+      "context": "Chiến tranh thế giới thứ nhất làm trầm trọng khó khăn của đế quốc Nga. Chính phủ lâm thời và các Xô viết tồn tại trong thế đối lập, trong khi yêu cầu hòa bình, ruộng đất và sinh kế ngày càng gay gắt.",
+      "keyPoints": [
+        "Cách mạng tháng Hai lật đổ chế độ Nga hoàng; Cách mạng tháng Mười đưa Bolshevik lên cầm quyền.",
+        "Tên tháng theo lịch Julius khi đó khác lịch Gregory: 25/10 tương ứng 07/11/1917.",
+        "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết được thành lập năm 1922 sau nội chiến và quá trình củng cố nhà nước."
+      ],
+      "significance": "Các sự kiện mở ra một mô hình nhà nước mới và tác động mạnh tới phong trào quốc tế. Cần phân biệt mục tiêu cách mạng, thiết chế hình thành và hậu quả của bạo lực, nội chiến.",
+      "chronology": [
+        {
+          "date": "03/1917",
+          "label": "Cách mạng tháng Hai theo lịch Nga cũ lật đổ Nga hoàng."
+        },
+        {
+          "date": "07/11/1917",
+          "label": "Bolshevik giành chính quyền ở Petrograd theo lịch Gregory."
+        },
+        {
+          "date": "30/12/1922",
+          "label": "Liên Xô được thành lập."
+        }
+      ],
+      "check": {
+        "question": "Vì sao sự kiện 07/11/1917 được gọi là Cách mạng tháng Mười?",
+        "options": [
+          "Liên Xô thành lập vào tháng Mười năm 1917.",
+          "Nga khi đó dùng lịch Julius, chậm hơn lịch Gregory.",
+          "Sự kiện kéo dài đúng một tháng.",
+          "Mọi nước dùng cùng lịch nhưng ghi sai tên tháng."
+        ],
+        "answer": 1,
+        "explanation": "Khi đối chiếu tư liệu phải kiểm tra hệ lịch; khác cách ghi ngày không nhất thiết là mâu thuẫn về sự kiện."
+      },
+      "sources": [
+        {
+          "title": "Library of Congress — Tư liệu lưu trữ về Liên Xô",
+          "url": "https://www.loc.gov/exhibits/archives/intn.html"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-04",
+      "grade": 11,
+      "order": 4,
+      "title": "Chủ nghĩa xã hội sau 1945: phát triển, khủng hoảng, cải cách",
+      "topic": "Chủ nghĩa xã hội từ năm 1917",
+      "scope": "world",
+      "period": "Từ năm 1945",
+      "summary": "Sau Chiến tranh thế giới thứ hai, các nhà nước xã hội chủ nghĩa được hình thành ở nhiều khu vực. Quá trình xây dựng tạo thành tựu và khó khăn; khủng hoảng Đông Âu, sự tan rã Liên Xô và các cuộc cải cách tạo những bước ngoặt.",
+      "context": "Chiến tranh lạnh, tái thiết sau chiến tranh và điều kiện riêng từng nước tác động tới lựa chọn phát triển. Không nên dùng một nguyên nhân đơn lẻ để giải thích sự thay đổi của cả một hệ thống.",
+      "keyPoints": [
+        "Liên Xô và các nước xã hội chủ nghĩa có thành tựu công nghiệp, giáo dục, khoa học cùng những giới hạn về cơ chế và đời sống.",
+        "Khủng hoảng cuối thập niên 1980 kết hợp yếu tố kinh tế, chính trị, xã hội và quan hệ quốc tế.",
+        "Cải cách Trung Quốc từ 1978 và Đổi mới ở Việt Nam từ 1986 cần xét theo bối cảnh, mục tiêu và kết quả riêng."
+      ],
+      "significance": "Bài học so sánh là phải dựa vào thực tiễn và khả năng điều chỉnh chính sách. Thành tựu hoặc thất bại ở một nơi không tự động chứng minh mọi mô hình khác sẽ có cùng kết quả.",
+      "chronology": [
+        {
+          "date": "1945–1949",
+          "label": "Cục diện chính trị thay đổi ở Đông Âu và Đông Á."
+        },
+        {
+          "date": "1978",
+          "label": "Trung Quốc khởi đầu cải cách và mở cửa."
+        },
+        {
+          "date": "1986",
+          "label": "Việt Nam đề ra đường lối Đổi mới."
+        },
+        {
+          "date": "1991",
+          "label": "Liên Xô chấm dứt tồn tại."
+        }
+      ],
+      "check": {
+        "question": "Cách giải thích khủng hoảng Liên Xô phù hợp với tư duy lịch sử là gì?",
+        "options": [
+          "Xem xét nhiều yếu tố trong tiến trình và bối cảnh cụ thể.",
+          "Chỉ nêu một sự kiện cuối cùng làm nguyên nhân duy nhất.",
+          "Bỏ qua điều kiện kinh tế và chính trị.",
+          "Cho rằng toàn bộ các nước đều trải qua giống nhau."
+        ],
+        "answer": 0,
+        "explanation": "Phân biệt nguyên nhân sâu xa, điều kiện tác động và diễn biến trực tiếp giúp tránh lập luận giản đơn."
+      },
+      "sources": [
+        {
+          "title": "Library of Congress — Hồ sơ hệ thống Xô viết",
+          "url": "https://www.loc.gov/exhibits/archives/intn.html"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-05",
+      "grade": 11,
+      "order": 5,
+      "title": "Đông Nam Á dưới tác động xâm lược thực dân",
+      "topic": "Độc lập dân tộc ở Đông Nam Á",
+      "scope": "southeast-asia",
+      "period": "Thế kỷ XVI – đầu XX",
+      "summary": "Thương mại và cạnh tranh đế quốc dẫn các cường quốc phương Tây tăng can thiệp rồi thiết lập ách thống trị tại phần lớn Đông Nam Á. Xã hội khu vực biến đổi sâu sắc, trong khi cư dân liên tục chống áp đặt từ bên ngoài.",
+      "context": "Quá trình thuộc địa hóa diễn ra khác thời điểm và hình thức giữa các vùng. Xiêm giữ được độc lập về hình thức nhưng chịu sức ép và phải nhượng bộ; không thể nói khu vực hoàn toàn có cùng số phận.",
+      "keyPoints": [
+        "Phân biệt hoạt động thương mại, truyền giáo, can thiệp và chinh phục; không coi chúng luôn đồng nhất.",
+        "Chính quyền thực dân tổ chức khai thác tài nguyên, lao động và thị trường theo lợi ích của chính quốc.",
+        "Cơ cấu kinh tế, giai cấp và văn hóa thay đổi trong quan hệ bất bình đẳng, đồng thời nảy sinh các lực lượng đấu tranh mới."
+      ],
+      "significance": "Bối cảnh thuộc địa giúp lý giải động lực của phong trào độc lập. Phải đặt thay đổi hạ tầng và giáo dục trong quan hệ quyền lực, không dùng một thành tựu đơn lẻ để che khuất cưỡng bức và mất chủ quyền.",
+      "chronology": [
+        {
+          "date": "Thế kỷ XVI",
+          "label": "Sự hiện diện hàng hải phương Tây gia tăng."
+        },
+        {
+          "date": "Thế kỷ XIX",
+          "label": "Chinh phục và cai trị thuộc địa được đẩy mạnh."
+        },
+        {
+          "date": "Đầu thế kỷ XX",
+          "label": "Phần lớn khu vực nằm dưới quyền lực thực dân."
+        }
+      ],
+      "check": {
+        "question": "Trường hợp Xiêm cho thấy điều gì?",
+        "options": [
+          "Mọi nước Đông Nam Á bị cai trị hoàn toàn giống nhau.",
+          "Khu vực không có thương mại trước phương Tây.",
+          "Không tồn tại kháng cự của cư dân địa phương.",
+          "Độc lập về hình thức vẫn có thể đi cùng sức ép và nhượng bộ."
+        ],
+        "answer": 3,
+        "explanation": "So sánh cần chú ý mức độ và cơ chế lệ thuộc, không chỉ chia lịch sử thành hai trạng thái đơn giản."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-06",
+      "grade": 11,
+      "order": 6,
+      "title": "Con đường giành độc lập ở Đông Nam Á",
+      "topic": "Độc lập dân tộc ở Đông Nam Á",
+      "scope": "southeast-asia",
+      "period": "Cuối thế kỷ XIX – thế kỷ XX",
+      "summary": "Phong trào độc lập phát triển qua nhiều lực lượng và hình thức: đấu tranh truyền thống, cải cách, vận động chính trị và chiến tranh giải phóng. Chiến tranh thế giới thứ hai tạo bước ngoặt nhưng không tự trao độc lập cho các dân tộc.",
+      "context": "Sự suy yếu của đế quốc thực dân, hoạt động tổ chức trong nước và môi trường quốc tế tác động qua lại. Tuyên bố độc lập, được công nhận và hoàn tất chuyển giao quyền lực không luôn trùng một thời điểm.",
+      "keyPoints": [
+        "Indonesia tuyên bố độc lập ngày 17/08/1945. Việt Nam giành chính quyền trong Cách mạng tháng Tám và công bố Tuyên ngôn Độc lập ngày 02/09/1945.",
+        "Các nước có con đường khác nhau, kết hợp thương lượng và đấu tranh tùy điều kiện.",
+        "Sau độc lập, xây dựng quốc gia phải giải quyết di sản kinh tế thuộc địa, xung đột và nhu cầu hợp tác."
+      ],
+      "significance": "Lịch sử khu vực cho thấy vai trò chủ động của các dân tộc. So sánh tránh lấy diễn biến một nước làm khuôn cho tất cả và cần quan tâm chi phí xã hội của chuyển đổi.",
+      "chronology": [
+        {
+          "date": "17/08/1945",
+          "label": "Indonesia tuyên bố độc lập."
+        },
+        {
+          "date": "02/09/1945",
+          "label": "Việt Nam tuyên bố độc lập."
+        },
+        {
+          "date": "Nửa sau thế kỷ XX",
+          "label": "Quá trình phi thực dân hóa tiếp tục, hợp tác khu vực mở rộng."
+        }
+      ],
+      "check": {
+        "question": "Vì sao cần phân biệt tuyên bố độc lập với hoàn tất giành độc lập?",
+        "options": [
+          "Độc lập luôn do nước ngoài tự nguyện ban tặng.",
+          "Mọi nước hoàn tất quá trình trong cùng một ngày.",
+          "Nhiều quốc gia còn phải đấu tranh để thực thi và được công nhận quyền độc lập.",
+          "Mọi tuyên bố đều không có ý nghĩa."
+        ],
+        "answer": 2,
+        "explanation": "Một văn kiện đánh dấu yêu sách và quyền tự quyết, nhưng thực tế quyền lực có thể cần một quá trình tiếp theo."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-07",
+      "grade": 11,
+      "order": 7,
+      "title": "Chiến tranh bảo vệ Tổ quốc trước năm 1945",
+      "topic": "Bảo vệ Tổ quốc trong lịch sử Việt Nam",
+      "scope": "vietnam",
+      "period": "Từ thế kỷ X đến trước 1945",
+      "summary": "Các cuộc kháng chiến diễn ra trong những hoàn cảnh lực lượng và tổ chức khác nhau. Thắng lợi thường gắn với khả năng huy động xã hội, lựa chọn cách đánh, sử dụng địa hình và phối hợp quân sự với chính trị, ngoại giao.",
+      "context": "Lịch sử có cả thắng lợi và thất bại. Việc phân tích cần xem tương quan lực lượng, khả năng tổ chức, đời sống nhân dân và quyết định lãnh đạo thay vì chỉ thuộc tên trận đánh.",
+      "keyPoints": [
+        "Bạch Đằng 938, kháng Tống và kháng Mông – Nguyên là những trường hợp tiêu biểu để so sánh.",
+        "Đoàn kết và sự tham gia của nhân dân có vai trò lớn nhưng biểu hiện khác nhau theo thời đại.",
+        "Bài học phải rút từ chứng cứ cụ thể, không gán mọi kết quả cho một nguyên nhân duy nhất."
+      ],
+      "significance": "Nghiên cứu chiến tranh giúp hiểu giá trị độc lập và hòa bình cùng tổn thất của xã hội. Không nên suy diễn rằng mọi quyết định trong quá khứ đều không có lựa chọn khác.",
+      "chronology": [
+        {
+          "date": "938",
+          "label": "Ngô Quyền đánh thắng quân Nam Hán trên Bạch Đằng."
+        },
+        {
+          "date": "1075–1077",
+          "label": "Nhà Lý kháng chiến chống Tống."
+        },
+        {
+          "date": "1258–1288",
+          "label": "Nhà Trần ba lần kháng chiến chống Mông – Nguyên."
+        },
+        {
+          "date": "1789",
+          "label": "Quang Trung đánh thắng quân Thanh."
+        }
+      ],
+      "check": {
+        "question": "Cách rút bài học lịch sử phù hợp nhất là gì?",
+        "options": [
+          "Đồng nhất lực lượng và chiến thuật của mọi thời kỳ.",
+          "Phân tích điều kiện và quyết định cụ thể trước khi khái quát.",
+          "Coi mọi thắng lợi có đúng một nguyên nhân.",
+          "Bỏ qua các cuộc kháng chiến thất bại."
+        ],
+        "answer": 1,
+        "explanation": "Bài học có giá trị khi chỉ ra điều kiện áp dụng, không biến sự kiện thành công thức tách khỏi bối cảnh."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-08",
+      "grade": 11,
+      "order": 8,
+      "title": "Khởi nghĩa và chiến tranh giải phóng trước 1945",
+      "topic": "Bảo vệ Tổ quốc trong lịch sử Việt Nam",
+      "scope": "vietnam",
+      "period": "Thời Bắc thuộc – thế kỷ XIX",
+      "summary": "Các cuộc khởi nghĩa và chiến tranh giải phóng phản ánh nỗ lực giành lại quyền tự chủ trong nhiều bối cảnh. Hình thức tổ chức, lực lượng tham gia và khả năng xây dựng chính quyền quyết định đường đi của từng phong trào.",
+      "context": "Cần phân biệt đấu tranh giành lại độc lập khi bị thống trị với kháng chiến bảo vệ một nhà nước độc lập. Hai quá trình có liên hệ nhưng không hoàn toàn trùng nhau về nhiệm vụ và điều kiện.",
+      "keyPoints": [
+        "Khởi nghĩa Hai Bà Trưng và Lý Bí thể hiện các bước đấu tranh giành quyền tự chủ thời Bắc thuộc.",
+        "Khởi nghĩa Lam Sơn phát triển thành chiến tranh giải phóng, kết hợp quân sự với vận động và ngoại giao.",
+        "Phong trào Tây Sơn có nhiều nhiệm vụ và giai đoạn; không nên gộp tất cả thành một loại hình duy nhất."
+      ],
+      "significance": "So sánh phong trào cho thấy vai trò tổ chức, căn cứ và sự ủng hộ của dân chúng. Thắng lợi không chỉ là thắng một trận mà còn liên quan khả năng tạo lập, duy trì quyền lực mới.",
+      "chronology": [
+        {
+          "date": "40",
+          "label": "Khởi nghĩa Hai Bà Trưng."
+        },
+        {
+          "date": "542",
+          "label": "Lý Bí khởi nghĩa."
+        },
+        {
+          "date": "1418–1427",
+          "label": "Khởi nghĩa Lam Sơn và chiến tranh giải phóng."
+        },
+        {
+          "date": "1771",
+          "label": "Phong trào Tây Sơn khởi đầu."
+        }
+      ],
+      "check": {
+        "question": "Điểm phân biệt cơ bản của chiến tranh giải phóng là gì?",
+        "options": [
+          "Nhiệm vụ giành lại độc lập từ ách thống trị bên ngoài.",
+          "Chỉ có đúng một trận đánh.",
+          "Không cần lực lượng chính trị.",
+          "Luôn do một nhà nước công nghiệp tiến hành."
+        ],
+        "answer": 0,
+        "explanation": "Phân loại dựa vào bối cảnh và nhiệm vụ chủ yếu; diễn biến có thể kết hợp nhiều hình thức đấu tranh."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-09",
+      "grade": 11,
+      "order": 9,
+      "title": "Cải cách Hồ Quý Ly và triều Hồ",
+      "topic": "Những cuộc cải cách lớn trong lịch sử",
+      "scope": "vietnam",
+      "period": "Cuối thế kỷ XIV – đầu XV",
+      "summary": "Trong khủng hoảng cuối Trần, Hồ Quý Ly đề xuất và thực hiện nhiều thay đổi về bộ máy, ruộng đất, tài chính, giáo dục và quân sự. Triều Hồ tiếp tục cải cách nhưng gặp hạn chế trong tổ chức thực hiện và điều kiện xã hội.",
+      "context": "Sự suy yếu của nhà nước, khó khăn kinh tế và nhu cầu tăng nguồn lực tạo áp lực cải cách. Tính cấp bách không bảo đảm mọi biện pháp đều phù hợp hoặc được xã hội ủng hộ rộng rãi.",
+      "keyPoints": [
+        "Hạn điền, hạn nô và tiền giấy hướng tới điều chỉnh nguồn lực nhưng tác động phụ thuộc cách triển khai.",
+        "Cải cách giáo dục và thi cử cho thấy nỗ lực đổi mới việc tuyển dụng và nội dung học.",
+        "Cần phân biệt mục tiêu chính sách với kết quả thực tế; thất bại kháng chiến không thay thế việc đánh giá riêng từng biện pháp."
+      ],
+      "significance": "Trường hợp này gợi vấn đề về tính đồng bộ, nguồn lực và đồng thuận trong cải cách. Đánh giá cần ghi nhận yếu tố tiến bộ đồng thời chỉ rõ giới hạn và bối cảnh.",
+      "chronology": [
+        {
+          "date": "Cuối thế kỷ XIV",
+          "label": "Nhiều biện pháp cải cách được đề xuất, thực hiện."
+        },
+        {
+          "date": "1400",
+          "label": "Nhà Hồ được thành lập."
+        },
+        {
+          "date": "1407",
+          "label": "Cuộc kháng chiến chống Minh của nhà Hồ thất bại."
+        }
+      ],
+      "check": {
+        "question": "Phân tích một chính sách cải cách cần tách hai yếu tố nào?",
+        "options": [
+          "Tên người ban hành và màu trang phục.",
+          "Truyền thuyết và giả định làm một.",
+          "Số sắc lệnh và mức độ thành công mặc nhiên.",
+          "Mục tiêu đặt ra và hiệu quả thực hiện trong bối cảnh cụ thể."
+        ],
+        "answer": 3,
+        "explanation": "Ý định đổi mới không bảo đảm kết quả; cần xem khả năng thực thi, phản ứng xã hội và tác động thực tế."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-10",
+      "grade": 11,
+      "order": 10,
+      "title": "Cải cách Lê Thánh Tông",
+      "topic": "Những cuộc cải cách lớn trong lịch sử",
+      "scope": "vietnam",
+      "period": "Nửa sau thế kỷ XV",
+      "summary": "Dưới thời Lê Thánh Tông, nhà nước Lê sơ tiếp tục củng cố bộ máy trung ương, địa phương và pháp luật. Quản lý quan lại, khoa cử, ruộng đất và quốc phòng được tổ chức nhằm tăng hiệu lực của chế độ quân chủ.",
+      "context": "Sau quá trình khôi phục độc lập và củng cố vương triều, nhu cầu quản trị rộng hơn đòi hỏi thiết chế rõ ràng. Cải cách diễn ra trong xã hội nông nghiệp với địa vị và quyền lợi phân tầng.",
+      "keyPoints": [
+        "Tăng vai trò điều hành của nhà vua, phân công và giám sát quan lại.",
+        "Tổ chức hành chính địa phương và chế độ khảo khóa góp phần quản lý lãnh thổ.",
+        "Pháp luật và giáo dục phát triển nhưng vẫn phản ánh trật tự quân chủ, giai cấp và giới của thời đại."
+      ],
+      "significance": "Cải cách cho thấy mối liên hệ giữa thiết chế, nhân sự và năng lực quản trị. Không nên đồng nhất quy định trên giấy với việc mọi địa phương luôn thực hiện đầy đủ.",
+      "chronology": [
+        {
+          "date": "1460",
+          "label": "Lê Thánh Tông lên ngôi."
+        },
+        {
+          "date": "Nửa sau thế kỷ XV",
+          "label": "Cải tổ bộ máy, tăng quản lý và khoa cử."
+        },
+        {
+          "date": "Thời Hồng Đức",
+          "label": "Pháp luật và hoạt động văn hóa được phát triển."
+        }
+      ],
+      "check": {
+        "question": "Mục tiêu nổi bật của cải cách bộ máy thời Lê Thánh Tông là gì?",
+        "options": [
+          "Thay nhà nước bằng các công ty thương mại.",
+          "Thiết lập phổ thông đầu phiếu hiện đại.",
+          "Củng cố năng lực quản lý của nhà nước quân chủ.",
+          "Xóa bỏ hoàn toàn chính quyền trung ương."
+        ],
+        "answer": 2,
+        "explanation": "Cần dùng khái niệm phù hợp thời đại: cải cách tăng hiệu lực quân chủ, không phải chuyển sang thiết chế dân chủ hiện đại."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-11",
+      "grade": 11,
+      "order": 11,
+      "title": "Cải cách Minh Mạng",
+      "topic": "Những cuộc cải cách lớn trong lịch sử",
+      "scope": "vietnam",
+      "period": "Nửa đầu thế kỷ XIX",
+      "summary": "Minh Mạng tiếp tục tổ chức nhà nước Nguyễn theo hướng tập trung quyền lực và thống nhất quản lý. Thay đổi hành chính năm 1831–1832 là dấu mốc quan trọng trong tổ chức hệ thống tỉnh thời bấy giờ.",
+      "context": "Triều Nguyễn quản lý một lãnh thổ rộng với điều kiện vùng miền khác nhau. Nhu cầu tăng kiểm soát, xử lý công việc và phối hợp trung ương, địa phương thúc đẩy việc sắp xếp lại thiết chế.",
+      "keyPoints": [
+        "Cải tổ trung ương đi cùng củng cố cơ quan chuyên môn và kiểm tra quan lại.",
+        "Sắp xếp cấp tỉnh nhằm tăng tính thống nhất của quản lý hành chính.",
+        "Đánh giá hiệu quả phải xét cả năng lực điều hành lẫn giới hạn tập quyền và điều kiện xã hội đương thời."
+      ],
+      "significance": "Nghiên cứu hành chính giúp hiểu sự hình thành của thiết chế và địa danh lịch sử. Đơn vị tỉnh thế kỷ XIX không được mặc nhiên xem là ranh giới, tên gọi hành chính hiện hành.",
+      "chronology": [
+        {
+          "date": "1820",
+          "label": "Minh Mạng lên ngôi."
+        },
+        {
+          "date": "1831",
+          "label": "Cải tổ hành chính ở khu vực phía Bắc."
+        },
+        {
+          "date": "1832",
+          "label": "Tiếp tục sắp xếp hệ thống tỉnh ở khu vực phía Nam."
+        }
+      ],
+      "check": {
+        "question": "Khi đọc bản đồ hành chính năm 1832, cần lưu ý điều gì?",
+        "options": [
+          "Có thể tự đổi tên địa phương mà không chú thích.",
+          "Tên gọi và ranh giới là của thời điểm lịch sử đó.",
+          "Mọi đơn vị giữ nguyên đến hiện tại.",
+          "Bản đồ lịch sử không cần niên đại."
+        ],
+        "answer": 1,
+        "explanation": "Niên đại và hệ thống đơn vị giúp người đọc tránh nhầm quá khứ với tổ chức hành chính hiện hành."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-12",
+      "grade": 11,
+      "order": 12,
+      "title": "Vị trí và vai trò của Biển Đông",
+      "topic": "Biển Đông trong lịch sử",
+      "scope": "vietnam",
+      "period": "Không gian hàng hải & đời sống",
+      "summary": "Biển Đông gắn các vùng ven bờ Đông Nam Á với mạng lưới hàng hải rộng hơn. Biển có vai trò về giao thông, sinh kế, hệ sinh thái và an ninh; các vai trò này thay đổi theo kỹ thuật và quan hệ quốc tế.",
+      "context": "Từ giao thương truyền thống đến vận tải hiện đại, cư dân ven biển sử dụng nhiều loại nguồn lực. Phân tích cần kết hợp bản đồ, tư liệu và phân biệt thuật ngữ địa lý với các chế độ pháp lý trên biển.",
+      "keyPoints": [
+        "Các tuyến hàng hải thúc đẩy trao đổi hàng hóa và văn hóa giữa nhiều khu vực.",
+        "Tài nguyên và môi trường biển liên hệ sinh kế, phát triển kinh tế và trách nhiệm bảo tồn.",
+        "Không đồng nhất lãnh hải, vùng đặc quyền kinh tế và thềm lục địa; quyền trên các vùng có căn cứ pháp lý khác nhau."
+      ],
+      "significance": "Hiểu vai trò biển cần đi cùng ý thức hòa bình và bảo vệ môi trường. Khi đọc tin tức, kiểm tra bản đồ, thời điểm và căn cứ, không suy diễn từ một tên gọi địa lý thành kết luận pháp lý.",
+      "chronology": [
+        {
+          "date": "Thời cổ – trung đại",
+          "label": "Biển kết nối các mạng lưới thương mại và văn hóa."
+        },
+        {
+          "date": "1982",
+          "label": "Công ước Liên hợp quốc về Luật Biển được thông qua."
+        },
+        {
+          "date": "1994",
+          "label": "Công ước có hiệu lực."
+        }
+      ],
+      "check": {
+        "question": "Vì sao phải phân biệt các vùng biển khi học bản đồ?",
+        "options": [
+          "Mỗi vùng có quy chế và phạm vi quyền khác nhau.",
+          "Tất cả các vùng đều là lãnh thổ có cùng chế độ.",
+          "Tên gọi địa lý tự quyết định mọi quyền.",
+          "Bản đồ trên mạng luôn có giá trị pháp lý ngang nhau."
+        ],
+        "answer": 0,
+        "explanation": "Phân biệt thuật ngữ là bước đầu để đọc đúng nguồn; việc xác định quyền cần căn cứ văn kiện và tình huống cụ thể."
+      },
+      "sources": [
+        {
+          "title": "Liên hợp quốc — Tổng quan UNCLOS",
+          "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-13",
+      "grade": 11,
+      "order": 13,
+      "title": "Tư liệu về Hoàng Sa, Trường Sa và bảo vệ chủ quyền",
+      "topic": "Biển Đông trong lịch sử",
+      "scope": "vietnam",
+      "period": "Tư liệu lịch sử & quan hệ quốc tế",
+      "summary": "Tìm hiểu hoạt động xác lập, thực thi và bảo vệ chủ quyền của Việt Nam cần tiếp cận nhiều nhóm tư liệu: châu bản, địa chí, bản đồ, ghi chép hàng hải và văn kiện. Mỗi nguồn cần được kiểm tra xuất xứ và bối cảnh.",
+      "context": "Hoạt động của đội Hoàng Sa, Bắc Hải và quản lý của các nhà nước qua thời gian là một mạch nghiên cứu quan trọng. Trình bày lịch sử không được tách tư liệu khỏi niên đại và nội dung thực sự của nó.",
+      "keyPoints": [
+        "Đọc văn bản cần xác định cơ quan ban hành, thuật ngữ, nội dung và độ tin cậy của bản lưu.",
+        "Bản đồ là một loại chứng cứ cần đối chiếu với các hoạt động quản lý và nguồn khác.",
+        "Bảo vệ chủ quyền gắn với giải quyết tranh chấp bằng biện pháp hòa bình và tôn trọng luật pháp quốc tế."
+      ],
+      "significance": "Bài học rèn trách nhiệm khi tiếp cận vấn đề chủ quyền. Không dùng hình ảnh sai nguồn, cắt ghép bản đồ hay biến nhận định chưa kiểm chứng thành dữ kiện chắc chắn.",
+      "chronology": [
+        {
+          "date": "Thời chúa Nguyễn và triều Nguyễn",
+          "label": "Tư liệu ghi nhận các hoạt động liên quan Hoàng Sa, Bắc Hải."
+        },
+        {
+          "date": "Thời cận – hiện đại",
+          "label": "Hồ sơ quản lý và quan hệ quốc tế tiếp tục được tạo lập."
+        },
+        {
+          "date": "Khi nghiên cứu",
+          "label": "Đối chiếu nhiều loại nguồn và trình bày giới hạn chứng cứ."
+        }
+      ],
+      "check": {
+        "question": "Cách sử dụng một bản đồ lịch sử có trách nhiệm là gì?",
+        "options": [
+          "Coi mọi đường vẽ đều là phán quyết pháp lý.",
+          "Sửa chú thích cho phù hợp kết luận mong muốn.",
+          "Bỏ phần xuất xứ để người đọc không kiểm tra được.",
+          "Kiểm tra tác giả, niên đại, mục đích và đối chiếu nguồn khác."
+        ],
+        "answer": 3,
+        "explanation": "Bản đồ phải được đọc như một tư liệu có bối cảnh; giá trị chứng minh phụ thuộc nguồn gốc và câu hỏi nghiên cứu."
+      },
+      "sources": [
+        {
+          "title": "Liên hợp quốc — Công ước về Luật Biển",
+          "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g11-14",
+      "grade": 11,
+      "order": 14,
+      "title": "Lịch sử nghệ thuật truyền thống Việt Nam",
+      "topic": "Chuyên đề 11.1 — Trải nghiệm thực tế",
+      "scope": "vietnam",
+      "period": "Thời Lý, Trần, Lê và Nguyễn",
+      "summary": "Kiến trúc, điêu khắc, âm nhạc và những hình thức nghệ thuật truyền thống phản ánh xã hội và tín ngưỡng của từng thời kỳ. Tìm hiểu cần kết hợp quan sát tác phẩm với người sáng tạo, công năng, vật liệu và lịch sử tu bổ.",
+      "context": "Nghệ thuật được tạo dựng trong không gian cung đình, tôn giáo, làng xã và giao lưu khu vực. Một di tích có thể chứa nhiều lớp phong cách, vì vậy tên triều đại không đủ để định niên đại mọi bộ phận.",
+      "keyPoints": [
+        "So sánh nghệ thuật Lý – Trần qua bố cục, hình tượng, vật liệu và bối cảnh Phật giáo, không chỉ học một mẫu rồng cố định.",
+        "Nghệ thuật thời Lê và Nguyễn thể hiện thay đổi thiết chế, thẩm mỹ và quan hệ giữa cung đình với dân gian.",
+        "Ghi rõ xuất xứ ảnh, hiện trạng và những phần sửa chữa khi xây dựng bài giới thiệu di sản."
+      ],
+      "significance": "Chuyên đề giúp nhìn tác phẩm như chứng cứ lịch sử và sáng tạo của con người. Bảo tồn nghệ thuật cần tôn trọng cộng đồng thực hành, nghề truyền thống và môi trường diễn xướng.",
+      "chronology": [
+        {
+          "date": "Thời Lý – Trần",
+          "label": "Kiến trúc và điêu khắc phát triển trong nhiều không gian tôn giáo, chính trị."
+        },
+        {
+          "date": "Thời Lê",
+          "label": "Nghệ thuật tiếp tục biến đổi theo thiết chế và đời sống."
+        },
+        {
+          "date": "Thời Nguyễn",
+          "label": "Nghệ thuật cung đình, dân gian và giao lưu tạo thêm những lớp di sản."
+        }
+      ],
+      "check": {
+        "question": "Khi thấy nhiều phong cách trong một di tích, nên làm gì?",
+        "options": [
+          "Coi khác biệt là bằng chứng di tích không có giá trị.",
+          "Sửa ảnh cho tất cả chi tiết giống một thời kỳ.",
+          "Khảo sát các lớp xây dựng, tu bổ và nguồn niên đại.",
+          "Gán mọi bộ phận cho ngày xây đầu tiên."
+        ],
+        "answer": 2,
+        "explanation": "Công trình sống qua nhiều thế hệ có thể tích lũy nhiều lớp; nghiên cứu cần nhận diện thay đổi thay vì ép về một hình mẫu."
+      },
+      "sources": [
+        {
+          "title": "UNESCO — Hoàng thành Thăng Long",
+          "url": "https://whc.unesco.org/en/list/1328/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    },
+    {
+      "id": "g11-15",
+      "grade": 11,
+      "order": 15,
+      "title": "Chiến tranh và hòa bình trong thế kỷ XX",
+      "topic": "Chuyên đề 11.2 — Nâng cao kiến thức",
+      "scope": "world",
+      "period": "1914–1991 và những chuyển biến sau đó",
+      "summary": "Thế kỷ XX trải qua hai cuộc thế chiến, Chiến tranh lạnh và nhiều xung đột khu vực. Cùng lúc, các phong trào hòa bình, cơ chế quốc tế và nỗ lực kiểm soát vũ khí phát triển nhằm hạn chế bạo lực và bảo vệ con người.",
+      "context": "Cạnh tranh đế quốc, chủ nghĩa phát xít, khủng hoảng và các lựa chọn chính trị góp phần tạo chiến tranh. Nguyên nhân có nhiều tầng; sự kiện châm ngòi không phải lời giải thích đầy đủ cho toàn bộ cuộc chiến.",
+      "keyPoints": [
+        "Chiến tranh thế giới thứ nhất 1914–1918 và thứ hai 1939–1945 cần so sánh về nguyên nhân, quy mô, tính chất và hậu quả.",
+        "Chiến tranh lạnh gắn với đối đầu siêu cường nhưng người dân nhiều nước trải qua chiến tranh thực tế.",
+        "Hòa bình đòi hỏi giải quyết nguyên nhân xung đột, bảo vệ dân thường, đối thoại và xây dựng thể chế hợp tác."
+      ],
+      "significance": "Phân tích chiến tranh cần tính cả tổn thất con người, di dời, tàn phá và di sản lâu dài. Chấm dứt giao tranh là bước quan trọng nhưng không tự động hoàn tất hòa giải và tái thiết.",
+      "chronology": [
+        {
+          "date": "1914–1918",
+          "label": "Chiến tranh thế giới thứ nhất."
+        },
+        {
+          "date": "1939–1945",
+          "label": "Chiến tranh thế giới thứ hai."
+        },
+        {
+          "date": "1945",
+          "label": "Liên hợp quốc hình thành."
+        },
+        {
+          "date": "Nửa sau thế kỷ XX",
+          "label": "Đối đầu, hòa hoãn và các phong trào vì hòa bình đan xen."
+        }
+      ],
+      "check": {
+        "question": "Vì sao hòa bình cần nhiều hơn một lệnh ngừng bắn?",
+        "options": [
+          "Vì đàm phán không có vai trò lịch sử.",
+          "Còn cần bảo vệ người dân, tái thiết và xử lý nguyên nhân xung đột.",
+          "Vì giao tranh phải tiếp tục mới có hợp tác.",
+          "Vì mọi hậu quả chiến tranh tự biến mất."
+        ],
+        "answer": 1,
+        "explanation": "Ngừng bắn giảm bạo lực trực tiếp, trong khi hòa bình bền vững còn liên hệ an ninh, quyền lợi, sinh kế và niềm tin."
+      },
+      "sources": [
+        {
+          "title": "Liên hợp quốc — Lịch sử hình thành",
+          "url": "https://www.un.org/about-us/history-of-the-un"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    },
+    {
+      "id": "g11-16",
+      "grade": 11,
+      "order": 16,
+      "title": "Danh nhân trong lịch sử Việt Nam",
+      "topic": "Chuyên đề 11.3 — Nâng cao kiến thức",
+      "scope": "vietnam",
+      "period": "Chính trị, quân sự, văn hóa và khoa học",
+      "summary": "Nghiên cứu danh nhân tìm hiểu đóng góp nổi bật của cá nhân trong quan hệ với thời đại và cộng đồng. Đó không chỉ là ghi nhớ tiểu sử mà còn phân tích hành động, tác phẩm, ảnh hưởng và cách các thế hệ sau đánh giá.",
+      "context": "Tư liệu về nhân vật có thể gồm tác phẩm, hồ sơ, hiện vật, hồi ký và truyền thuyết. Chúng có thời điểm và mục đích khác nhau, nên cần đối chiếu thay vì chỉ lựa chọn chi tiết phù hợp hình ảnh đã có.",
+      "keyPoints": [
+        "Có thể khảo sát Trần Hưng Đạo ở lĩnh vực quân sự, Nguyễn Trãi ở chính trị – văn hóa, Lê Quý Đôn ở học thuật.",
+        "Vai trò cá nhân phải đặt trong tổ chức, điều kiện nguồn lực và sự tham gia của nhiều lực lượng.",
+        "Phân biệt sự kiện cùng thời, truyền thuyết và việc tưởng niệm; ghi nguồn cho cả nhận định tích cực lẫn phê bình."
+      ],
+      "significance": "Một hồ sơ nhân vật tốt cho thấy quá trình hình thành năng lực và lựa chọn trong hoàn cảnh cụ thể. Tránh thần thánh hóa hoặc phủ định toàn bộ một cuộc đời bằng một chi tiết tách khỏi bối cảnh.",
+      "chronology": [
+        {
+          "date": "Chọn nhân vật",
+          "label": "Xác định câu hỏi và lĩnh vực đóng góp."
+        },
+        {
+          "date": "Khảo cứu",
+          "label": "Lập dòng thời gian và đọc nguồn có thể đối chiếu."
+        },
+        {
+          "date": "Đánh giá",
+          "label": "Phân tích tác động, giới hạn và ký ức về nhân vật."
+        }
+      ],
+      "check": {
+        "question": "Tiêu chí nào phù hợp nhất khi đánh giá một danh nhân?",
+        "options": [
+          "Đóng góp có chứng cứ trong quan hệ với bối cảnh và cộng đồng.",
+          "Số lượng giai thoại được kể lại bất kể nguồn.",
+          "Một câu trích dẫn không tìm được xuất xứ.",
+          "Khả năng giải thích mọi sự kiện chỉ bằng ý chí cá nhân."
+        ],
+        "answer": 0,
+        "explanation": "Đánh giá lịch sử cần chỉ ra hành động và ảnh hưởng có thể kiểm chứng, đồng thời nhận ra vai trò của các chủ thể khác."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    },
+    {
+      "id": "g12-01",
+      "grade": 12,
+      "order": 1,
+      "title": "Liên hợp quốc: từ chiến tranh đến hợp tác",
+      "topic": "Thế giới trong và sau Chiến tranh lạnh",
+      "scope": "world",
+      "period": "Từ năm 1945",
+      "summary": "Liên hợp quốc được thành lập sau Chiến tranh thế giới thứ hai để thúc đẩy hòa bình và hợp tác. Hiến chương xác định mục đích, nguyên tắc và các cơ quan; hiệu quả thực tế phụ thuộc sự tham gia và tương quan lợi ích giữa các quốc gia.",
+      "context": "Hai cuộc thế chiến gây tổn thất to lớn, trong khi Hội Quốc Liên không ngăn được chiến tranh mới. Các nước Đồng minh cùng nhiều quốc gia xây dựng một cơ chế hợp tác với cấu trúc phản ánh bối cảnh năm 1945.",
+      "keyPoints": [
+        "Phân biệt ngày ký Hiến chương 26/06/1945 với ngày Hiến chương có hiệu lực 24/10/1945.",
+        "Bình đẳng chủ quyền, giải quyết tranh chấp hòa bình và không sử dụng vũ lực trái Hiến chương là những nguyên tắc quan trọng.",
+        "Liên hợp quốc hoạt động về hòa bình, phát triển, nhân quyền và nhân đạo nhưng không phải chính phủ toàn cầu."
+      ],
+      "significance": "Tổ chức tạo diễn đàn và công cụ hợp tác đa phương, đồng thời có giới hạn do bất đồng lợi ích và cơ chế quyết định. Cần đánh giá theo từng trường hợp thay vì tuyệt đối hóa thành công hoặc thất bại.",
+      "chronology": [
+        {
+          "date": "26/06/1945",
+          "label": "Hiến chương Liên hợp quốc được ký tại San Francisco."
+        },
+        {
+          "date": "24/10/1945",
+          "label": "Hiến chương có hiệu lực, tổ chức chính thức ra đời."
+        },
+        {
+          "date": "20/09/1977",
+          "label": "Việt Nam trở thành thành viên Liên hợp quốc."
+        }
+      ],
+      "check": {
+        "question": "Mốc nào đánh dấu Liên hợp quốc chính thức ra đời?",
+        "options": [
+          "26/06/1945, chỉ là ngày ký Hiến chương.",
+          "Tháng 2/1945, ngay ngày đầu Hội nghị Ianta.",
+          "Năm 1977, khi Việt Nam gia nhập.",
+          "24/10/1945, khi Hiến chương có hiệu lực."
+        ],
+        "answer": 3,
+        "explanation": "Một tổ chức dựa trên điều ước chính thức hoạt động khi các điều kiện có hiệu lực được đáp ứng; ngày ký và ngày có hiệu lực có thể khác nhau."
+      },
+      "sources": [
+        {
+          "title": "Liên hợp quốc — Lịch sử hình thành",
+          "url": "https://www.un.org/about-us/history-of-the-un"
+        },
+        {
+          "title": "Liên hợp quốc — Hiến chương",
+          "url": "https://www.un.org/en/about-us/un-charter"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-02",
+      "grade": 12,
+      "order": 2,
+      "title": "Trật tự hai cực và Chiến tranh lạnh",
+      "topic": "Thế giới trong và sau Chiến tranh lạnh",
+      "scope": "world",
+      "period": "1945–1991",
+      "summary": "Sau chiến tranh, quan hệ giữa các cường quốc chuyển từ hợp tác chống phát xít sang cạnh tranh chiến lược. Mỹ và Liên Xô dẫn dắt hai khối, trong khi nhiều quốc gia theo đuổi mục tiêu riêng, đấu tranh độc lập và không liên kết.",
+      "context": "Các thỏa thuận cuối chiến tranh cùng tương quan lực lượng tạo nền tảng cục diện mới. Hội nghị Ianta là một dấu mốc, không phải nguyên nhân duy nhất và không quyết định sẵn mọi diễn biến về sau.",
+      "keyPoints": [
+        "Chiến tranh lạnh thể hiện qua liên minh, chạy đua vũ trang, cạnh tranh kinh tế, tư tưởng và các cuộc chiến tranh cục bộ.",
+        "Hai cực không đồng nghĩa mọi nước hoàn toàn tuân theo một trung tâm hoặc thế giới không có hợp tác.",
+        "Xu hướng hòa hoãn xen kẽ căng thẳng; các biến đổi 1989–1991 làm thay đổi căn bản trật tự."
+      ],
+      "significance": "Học giai đoạn này cần nhìn cả sức ép siêu cường và vai trò của các quốc gia khác. Tên gọi chiến tranh lạnh không có nghĩa người dân nhiều khu vực không trải qua chiến tranh và tổn thất thực tế.",
+      "chronology": [
+        {
+          "date": "02/1945",
+          "label": "Hội nghị Ianta bàn việc kết thúc chiến tranh và trật tự sau chiến tranh."
+        },
+        {
+          "date": "1947",
+          "label": "Đối đầu Mỹ – Liên Xô thể hiện rõ hơn trong chính sách và quan hệ quốc tế."
+        },
+        {
+          "date": "1989–1991",
+          "label": "Cục diện hai cực tan rã qua nhiều biến động."
+        }
+      ],
+      "check": {
+        "question": "Nhận xét nào đúng về tên gọi Chiến tranh lạnh?",
+        "options": [
+          "Hai siêu cường luôn hợp tác trên mọi vấn đề.",
+          "Các quốc gia nhỏ không có lựa chọn và vai trò nào.",
+          "Không phủ nhận sự tồn tại của chiến tranh cục bộ và tổn thất.",
+          "Mọi khu vực đều hoàn toàn hòa bình."
+        ],
+        "answer": 2,
+        "explanation": "Tên gọi khái quát hình thức đối đầu chủ yếu giữa hai cực; thực tế nhiều nơi xảy ra xung đột vũ trang nghiêm trọng."
+      },
+      "sources": [
+        {
+          "title": "Library of Congress — Tư liệu Liên Xô và bối cảnh quốc tế",
+          "url": "https://www.loc.gov/exhibits/archives/intn.html"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-03",
+      "grade": 12,
+      "order": 3,
+      "title": "Thế giới sau Chiến tranh lạnh",
+      "topic": "Thế giới trong và sau Chiến tranh lạnh",
+      "scope": "world",
+      "period": "Từ thập niên 1990",
+      "summary": "Sự kết thúc cục diện hai cực tạo điều kiện điều chỉnh quan hệ quốc tế, nhưng không chấm dứt xung đột. Toàn cầu hóa, hợp tác khu vực, thay đổi công nghệ và cạnh tranh quyền lực cùng tác động đến đời sống các quốc gia.",
+      "context": "Các trung tâm kinh tế và chính trị có vai trò khác nhau trong hệ thống quốc tế. Xu hướng đa cực là quá trình biến đổi tương quan, không phải một trạng thái có ranh giới và thời điểm hoàn tất duy nhất.",
+      "keyPoints": [
+        "Các quốc gia chú trọng phát triển kinh tế, đồng thời tiếp tục cân nhắc an ninh và ảnh hưởng chiến lược.",
+        "Toàn cầu hóa mở cơ hội trao đổi nhưng làm tăng phụ thuộc và lan truyền khủng hoảng.",
+        "Xung đột, biến đổi khí hậu, dịch bệnh và vấn đề công nghệ đòi hỏi hợp tác vượt biên giới."
+      ],
+      "significance": "Phân tích lịch sử gần hiện tại cần ghi rõ thời điểm và tránh biến dự báo thành sự kiện. Cơ hội hội nhập đi cùng nhu cầu nâng năng lực tự chủ, thích ứng và hợp tác.",
+      "chronology": [
+        {
+          "date": "1991",
+          "label": "Liên Xô chấm dứt tồn tại."
+        },
+        {
+          "date": "Thập niên 1990",
+          "label": "Hội nhập kinh tế và các mạng lưới số mở rộng."
+        },
+        {
+          "date": "Thế kỷ XXI",
+          "label": "Những thách thức xuyên quốc gia và cạnh tranh tiếp tục đan xen."
+        }
+      ],
+      "check": {
+        "question": "Cách hiểu phù hợp về thế giới sau Chiến tranh lạnh là gì?",
+        "options": [
+          "Xu hướng đa cực đồng nghĩa mọi quốc gia có sức mạnh ngang nhau.",
+          "Hợp tác phát triển cùng tồn tại với cạnh tranh và xung đột.",
+          "Mọi tranh chấp quốc tế đã chấm dứt.",
+          "Toàn cầu hóa chỉ mang lợi ích cho mọi nhóm."
+        ],
+        "answer": 1,
+        "explanation": "Các xu hướng không loại trừ lẫn nhau; lịch sử cần theo dõi cách chúng tương tác ở từng thời điểm."
+      },
+      "sources": [
+        {
+          "title": "Liên hợp quốc — Lịch sử hình thành",
+          "url": "https://www.un.org/about-us/history-of-the-un"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-04",
+      "grade": 12,
+      "order": 4,
+      "title": "ASEAN: hình thành và mở rộng",
+      "topic": "ASEAN — những chặng đường lịch sử",
+      "scope": "southeast-asia",
+      "period": "1967–2025",
+      "summary": "ASEAN ra đời từ nhu cầu hợp tác và ổn định khu vực trong bối cảnh quốc tế phức tạp. Từ năm nước sáng lập, tổ chức mở rộng thành viên qua nhiều giai đoạn, từng bước xây dựng cơ chế đối thoại và liên kết.",
+      "context": "Đông Nam Á vừa có nhu cầu phát triển vừa chịu tác động của chiến tranh và cạnh tranh quốc tế. Quá trình mở rộng phản ánh sự thay đổi quan hệ giữa các nước, không diễn ra ngay khi tổ chức thành lập.",
+      "keyPoints": [
+        "Tuyên bố Bangkok ngày 08/08/1967 đánh dấu thành lập ASEAN với Indonesia, Malaysia, Philippines, Singapore và Thái Lan.",
+        "Việt Nam gia nhập ngày 28/07/1995; mốc ASEAN 10 được hoàn thành năm 1999.",
+        "Timor-Leste gia nhập ngày 26/10/2025; không dùng số 10 như số thành viên hiện hành của năm 2026."
+      ],
+      "significance": "ASEAN tạo khuôn khổ tăng hợp tác giữa các quốc gia có khác biệt lớn. Khi học số liệu thành viên, cần gắn với thời điểm lịch sử, phân biệt mốc trong SGK cũ với diễn biến cập nhật.",
+      "chronology": [
+        {
+          "date": "08/08/1967",
+          "label": "Năm nước ký Tuyên bố Bangkok."
+        },
+        {
+          "date": "28/07/1995",
+          "label": "Việt Nam gia nhập ASEAN."
+        },
+        {
+          "date": "1999",
+          "label": "Campuchia gia nhập, hoàn thành ASEAN 10."
+        },
+        {
+          "date": "26/10/2025",
+          "label": "Timor-Leste trở thành thành viên thứ 11."
+        }
+      ],
+      "check": {
+        "question": "Phát biểu nào phân biệt đúng mốc lịch sử và cập nhật?",
+        "options": [
+          "ASEAN 10 là mốc năm 1999; Timor-Leste gia nhập năm 2025.",
+          "ASEAN có 10 nước ngay năm 1967.",
+          "Việt Nam là một trong năm nước ký Tuyên bố Bangkok.",
+          "Timor-Leste gia nhập ASEAN năm 1995 cùng Việt Nam."
+        ],
+        "answer": 0,
+        "explanation": "Số thành viên là dữ kiện phụ thuộc thời điểm; ghi rõ năm giúp tránh mang một mốc quá khứ áp cho hiện tại."
+      },
+      "sources": [
+        {
+          "title": "ASEAN — Các chặng đường lịch sử",
+          "url": "https://asean.org/asean-milestone/"
+        },
+        {
+          "title": "ASEAN — Giới thiệu tổ chức và thành viên",
+          "url": "https://asean.org/about-asean"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-05",
+      "grade": 12,
+      "order": 5,
+      "title": "Cộng đồng ASEAN: mục tiêu, trụ cột, thách thức",
+      "topic": "ASEAN — những chặng đường lịch sử",
+      "scope": "southeast-asia",
+      "period": "Từ năm 2015",
+      "summary": "Cộng đồng ASEAN được hình thành nhằm thúc đẩy liên kết trên ba trụ cột chính trị – an ninh, kinh tế và văn hóa – xã hội. Liên kết mở ra cơ hội nhưng phải xử lý khoảng cách phát triển và khác biệt lợi ích.",
+      "context": "Sau nhiều thập niên hợp tác, các nước mong muốn cơ chế chặt chẽ hơn để thích ứng môi trường quốc tế. Cộng đồng không biến các thành viên thành một quốc gia hoặc xóa bỏ chủ quyền của từng nước.",
+      "keyPoints": [
+        "Ba trụ cột có quan hệ với nhau; hợp tác kinh tế cần môi trường ổn định và phát triển xã hội.",
+        "Đồng thuận, đối thoại và tôn trọng chủ quyền là đặc điểm quan trọng của phương thức hợp tác.",
+        "Khoảng cách nguồn lực, lợi ích và năng lực thực hiện tạo thách thức đối với mục tiêu chung."
+      ],
+      "significance": "Đối với người học, hội nhập gắn với kỹ năng, ngoại ngữ, hiểu biết khu vực và trách nhiệm công dân. Cần phân biệt mục tiêu công bố với kết quả đã thực hiện và theo dõi tiến trình bằng nguồn có ngày tháng.",
+      "chronology": [
+        {
+          "date": "2007",
+          "label": "Hiến chương ASEAN được ký."
+        },
+        {
+          "date": "2008",
+          "label": "Hiến chương ASEAN có hiệu lực."
+        },
+        {
+          "date": "31/12/2015",
+          "label": "Cộng đồng ASEAN chính thức được hình thành."
+        }
+      ],
+      "check": {
+        "question": "Cộng đồng ASEAN có đồng nghĩa với một nhà nước chung không?",
+        "options": [
+          "Có; mọi chính phủ thành viên chấm dứt hoạt động.",
+          "Có; mọi nước dùng một bộ luật duy nhất.",
+          "Có; mọi khác biệt kinh tế tự động biến mất.",
+          "Không; các quốc gia thành viên vẫn có chủ quyền riêng."
+        ],
+        "answer": 3,
+        "explanation": "Liên kết khu vực là hợp tác theo cam kết, không mặc nhiên chuyển thành hợp nhất nhà nước."
+      },
+      "sources": [
+        {
+          "title": "ASEAN — Các chặng đường lịch sử",
+          "url": "https://asean.org/asean-milestone/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-06",
+      "grade": 12,
+      "order": 6,
+      "title": "Cách mạng tháng Tám năm 1945",
+      "topic": "Cách mạng, giải phóng và bảo vệ Tổ quốc",
+      "scope": "vietnam",
+      "period": "1939–1945",
+      "summary": "Cách mạng tháng Tám là kết quả của quá trình chuẩn bị lực lượng và chớp thời cơ trong biến động cuối Chiến tranh thế giới thứ hai. Việc giành chính quyền ở các địa phương dẫn tới sự thành lập nhà nước Việt Nam Dân chủ Cộng hòa.",
+      "context": "Nhật đảo chính Pháp tháng 3/1945 rồi đầu hàng Đồng minh tháng 8 tạo biến đổi quyền lực. Thời cơ quốc tế chỉ có thể được tận dụng qua tổ chức, lực lượng và quyết định trong nước.",
+      "keyPoints": [
+        "Mặt trận Việt Minh và các lực lượng cách mạng phát triển qua quá trình vận động, tổ chức trước tổng khởi nghĩa.",
+        "Giành chính quyền diễn ra ở nhiều địa phương với cách thức cụ thể khác nhau.",
+        "Tuyên ngôn Độc lập ngày 02/09/1945 xác lập sự ra đời của nước Việt Nam Dân chủ Cộng hòa, nhưng nhiệm vụ bảo vệ độc lập còn tiếp tục."
+      ],
+      "significance": "Sự kiện mở bước ngoặt của lịch sử Việt Nam. Giải thích thắng lợi cần kết hợp chuẩn bị chủ quan và điều kiện khách quan, tránh chỉ nhấn một phía hoặc coi diễn biến là tự động.",
+      "chronology": [
+        {
+          "date": "19/05/1941",
+          "label": "Mặt trận Việt Minh được thành lập."
+        },
+        {
+          "date": "19/08/1945",
+          "label": "Giành chính quyền tại Hà Nội."
+        },
+        {
+          "date": "23–25/08/1945",
+          "label": "Giành chính quyền tại Huế, Sài Gòn."
+        },
+        {
+          "date": "02/09/1945",
+          "label": "Công bố Tuyên ngôn Độc lập tại Ba Đình."
+        }
+      ],
+      "check": {
+        "question": "Mối quan hệ giữa thời cơ và chuẩn bị trong Cách mạng tháng Tám là gì?",
+        "options": [
+          "Không có vai trò của tổ chức trong nước.",
+          "Thời cơ tồn tại vĩnh viễn nên không cần quyết định kịp thời.",
+          "Thời cơ tạo điều kiện, sự chuẩn bị giúp tận dụng điều kiện ấy.",
+          "Chỉ hoàn cảnh quốc tế quyết định toàn bộ."
+        ],
+        "answer": 2,
+        "explanation": "Thắng lợi không chỉ đến từ biến động bên ngoài; phải có khả năng nhận biết, tổ chức và hành động trong thời điểm thuận lợi."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-07",
+      "grade": 12,
+      "order": 7,
+      "title": "Kháng chiến chống Pháp 1945–1954",
+      "topic": "Cách mạng, giải phóng và bảo vệ Tổ quốc",
+      "scope": "vietnam",
+      "period": "1945–1954",
+      "summary": "Nhà nước mới đối diện khó khăn đối nội và nguy cơ chiến tranh trở lại. Cuộc kháng chiến chống Pháp phát triển qua xây dựng lực lượng, tổ chức hậu phương và các chiến dịch, đi tới Điện Biên Phủ và Hội nghị Genève năm 1954.",
+      "context": "Sau năm 1945, quan hệ giữa Việt Nam và Pháp trải qua vừa đàm phán vừa xung đột. Từ cuối năm 1946, kháng chiến toàn quốc diễn ra trong điều kiện chênh lệch nguồn lực và bối cảnh quốc tế thay đổi.",
+      "keyPoints": [
+        "Đường lối kháng chiến nhấn mạnh huy động toàn dân, nhiều mặt và khả năng dựa vào nguồn lực trong nước.",
+        "Thắng lợi quân sự gắn với hậu phương, hậu cần, tổ chức và điều kiện hỗ trợ quốc tế.",
+        "Điện Biên Phủ tác động mạnh tới đàm phán; văn kiện Genève là kết quả tương tác quân sự, chính trị và ngoại giao."
+      ],
+      "significance": "Kết quả làm thay đổi cục diện chiến tranh Đông Dương và phong trào phi thực dân hóa. Cần hiểu giới tuyến quân sự tạm thời trong bối cảnh văn kiện, không đồng nhất với một biên giới quốc gia mới.",
+      "chronology": [
+        {
+          "date": "19/12/1946",
+          "label": "Kháng chiến toàn quốc bùng nổ."
+        },
+        {
+          "date": "1950",
+          "label": "Chiến dịch Biên giới tạo bước chuyển quan trọng."
+        },
+        {
+          "date": "07/05/1954",
+          "label": "Chiến dịch Điện Biên Phủ kết thúc thắng lợi."
+        },
+        {
+          "date": "07/1954",
+          "label": "Các văn kiện Genève về Đông Dương được thông qua, ký kết."
+        }
+      ],
+      "check": {
+        "question": "Vì sao không nên giải thích kết quả Genève chỉ bằng một trận đánh?",
+        "options": [
+          "Kết quả mọi hội nghị đều được quyết định từ trước chiến tranh.",
+          "Đàm phán chịu tác động tổng hợp của quân sự, chính trị và quốc tế.",
+          "Quân sự hoàn toàn không có tác động.",
+          "Các bên không tiến hành đàm phán."
+        ],
+        "answer": 1,
+        "explanation": "Chiến thắng quân sự là yếu tố quan trọng nhưng kết quả ngoại giao còn phụ thuộc lực lượng, mục tiêu và quan hệ giữa nhiều bên."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-08",
+      "grade": 12,
+      "order": 8,
+      "title": "Kháng chiến chống Mỹ và kết thúc chiến tranh 1954–1975",
+      "topic": "Cách mạng, giải phóng và bảo vệ Tổ quốc",
+      "scope": "vietnam",
+      "period": "1954–1975",
+      "summary": "Sau Genève, Việt Nam tạm thời chia cắt và bước vào những nhiệm vụ khác nhau ở hai miền. Chiến tranh mở rộng với sự can dự của Mỹ, để lại tổn thất lớn trước khi Hiệp định Paris và thắng lợi mùa Xuân 1975 tạo bước ngoặt quyết định.",
+      "context": "Chiến tranh Việt Nam gắn với đấu tranh thống nhất đất nước và môi trường Chiến tranh lạnh. Hoạt động quân sự, chính trị, ngoại giao và đời sống dân thường phải được nhìn trong quan hệ tương tác.",
+      "keyPoints": [
+        "Miền Bắc xây dựng và làm hậu phương, đồng thời chịu chiến tranh phá hoại; miền Nam là chiến trường của nhiều hình thức đấu tranh.",
+        "Các chiến lược chiến tranh và cách ứng phó thay đổi theo từng giai đoạn, không thể xem 1954–1975 là một khối bất biến.",
+        "Hiệp định Paris năm 1973 và kết thúc chiến tranh năm 1975 là hai mốc khác nhau; thống nhất về nhà nước được hoàn thành năm 1976."
+      ],
+      "significance": "Thắng lợi năm 1975 kết thúc chiến tranh và mở điều kiện thống nhất đất nước. Nghiên cứu cũng cần quan tâm hậu quả nhân đạo, tái thiết, hòa hợp và bài học bảo vệ hòa bình.",
+      "chronology": [
+        {
+          "date": "1968",
+          "label": "Tổng tiến công và nổi dậy Tết Mậu Thân."
+        },
+        {
+          "date": "27/01/1973",
+          "label": "Hiệp định Paris được ký."
+        },
+        {
+          "date": "30/04/1975",
+          "label": "Chiến dịch Hồ Chí Minh kết thúc thắng lợi."
+        },
+        {
+          "date": "1976",
+          "label": "Hoàn thành thống nhất đất nước về mặt nhà nước."
+        }
+      ],
+      "check": {
+        "question": "Cặp mốc nào cần phân biệt khi học kết thúc chiến tranh và thống nhất?",
+        "options": [
+          "Thắng lợi 30/04/1975 và thống nhất nhà nước năm 1976.",
+          "Paris năm 1973 đã đồng thời hoàn thành mọi nhiệm vụ năm 1976.",
+          "1954 và 1975 là cùng một sự kiện.",
+          "Tuyên ngôn năm 1945 là văn kiện của Hội nghị Paris."
+        ],
+        "answer": 0,
+        "explanation": "Các mốc phản ánh những bước khác nhau của tiến trình; phân biệt giúp tránh đồng nhất kết quả quân sự với tổ chức nhà nước."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-09",
+      "grade": 12,
+      "order": 9,
+      "title": "Bảo vệ Tổ quốc sau 1975 và bài học lịch sử",
+      "topic": "Cách mạng, giải phóng và bảo vệ Tổ quốc",
+      "scope": "vietnam",
+      "period": "Từ năm 1975",
+      "summary": "Sau chiến tranh, Việt Nam vừa tái thiết vừa đối diện xung đột biên giới Tây Nam, phía Bắc và nhiệm vụ bảo vệ chủ quyền biển đảo. Những vấn đề an ninh liên hệ điều kiện khu vực, quan hệ quốc tế và nhu cầu phát triển.",
+      "context": "Hòa bình năm 1975 không đồng nghĩa mọi nguy cơ đã kết thúc. Xung đột gây tổn thất lâu dài đối với quân nhân, dân thường và các cộng đồng biên giới, trong khi ngoại giao góp phần từng bước bình thường hóa quan hệ.",
+      "keyPoints": [
+        "Phân biệt từng cuộc xung đột theo thời điểm, lực lượng và hoàn cảnh; không gộp thành một sự kiện duy nhất.",
+        "Nhiệm vụ bảo vệ đất nước gắn với củng cố quốc phòng, đời sống nhân dân và quan hệ đối ngoại.",
+        "Rút bài học về đoàn kết, chuẩn bị, tự chủ và giải quyết bất đồng bằng biện pháp hòa bình."
+      ],
+      "significance": "Học lịch sử bảo vệ Tổ quốc cần trân trọng hy sinh đồng thời hướng tới hòa bình bền vững. Không quy trách nhiệm tập thể cho nhân dân một quốc gia từ hành động của một chính quyền trong quá khứ.",
+      "chronology": [
+        {
+          "date": "Cuối thập niên 1970",
+          "label": "Chiến tranh biên giới Tây Nam diễn biến quyết liệt."
+        },
+        {
+          "date": "17/02/1979",
+          "label": "Chiến tranh bảo vệ biên giới phía Bắc bùng nổ."
+        },
+        {
+          "date": "1988",
+          "label": "Sự kiện Gạc Ma trong quá trình bảo vệ chủ quyền biển đảo."
+        },
+        {
+          "date": "Từ thập niên 1990",
+          "label": "Quan hệ khu vực từng bước được điều chỉnh, bình thường hóa."
+        }
+      ],
+      "check": {
+        "question": "Thái độ phù hợp khi học lịch sử xung đột là gì?",
+        "options": [
+          "Gán trách nhiệm cho mọi thế hệ của một dân tộc.",
+          "Phủ nhận tổn thất dân thường.",
+          "Bỏ hoàn cảnh quốc tế vì chỉ có một nguyên nhân.",
+          "Tôn trọng sự thật, tưởng nhớ nạn nhân và hướng tới hòa bình."
+        ],
+        "answer": 3,
+        "explanation": "Phân tích trách nhiệm cần dựa vào chủ thể và quyết định cụ thể; nhận thức lịch sử không nên nuôi định kiến với cộng đồng hiện tại."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-10",
+      "grade": 12,
+      "order": 10,
+      "title": "Đường lối Đổi mới từ năm 1986",
+      "topic": "Công cuộc Đổi mới ở Việt Nam",
+      "scope": "vietnam",
+      "period": "Từ năm 1986",
+      "summary": "Đổi mới được đề ra tại Đại hội VI trong bối cảnh khủng hoảng kinh tế – xã hội và yêu cầu điều chỉnh cơ chế quản lý. Quá trình diễn ra từng bước, kết hợp tổng kết thực tiễn với thay đổi chính sách trên nhiều lĩnh vực.",
+      "context": "Khó khăn sản xuất, lưu thông, đời sống và những thử nghiệm ở cơ sở đặt ra nhu cầu thay đổi. Bối cảnh quốc tế tạo sức ép, nhưng lựa chọn cụ thể gắn với thực trạng và mục tiêu trong nước.",
+      "keyPoints": [
+        "Đổi mới kinh tế là trọng tâm trong bước đầu, hướng tới khắc phục cơ chế tập trung quan liêu bao cấp.",
+        "Thừa nhận nền kinh tế nhiều thành phần và vận dụng cơ chế thị trường đi cùng vai trò quản lý của Nhà nước.",
+        "Đổi mới là quá trình điều chỉnh, bổ sung, không phải một quyết định lập tức giải quyết mọi khó khăn."
+      ],
+      "significance": "Bài học nổi bật là xuất phát từ thực tiễn và đặt kết quả phục vụ đời sống làm thước đo. Cần phân biệt thời điểm đề ra đường lối với các bước cụ thể hóa và tác động sau đó.",
+      "chronology": [
+        {
+          "date": "Trước 1986",
+          "label": "Nhiều tìm tòi, thử nghiệm cơ chế được tiến hành."
+        },
+        {
+          "date": "15–18/12/1986",
+          "label": "Đại hội VI đề ra đường lối Đổi mới."
+        },
+        {
+          "date": "Các giai đoạn sau",
+          "label": "Chính sách tiếp tục được bổ sung và thực hiện từng bước."
+        }
+      ],
+      "check": {
+        "question": "Vì sao Đổi mới được xem là một quá trình?",
+        "options": [
+          "Không có liên hệ với khó khăn trước 1986.",
+          "Chỉ đổi tên cơ quan mà không đổi cơ chế.",
+          "Đường lối được cụ thể hóa, điều chỉnh và triển khai qua nhiều giai đoạn.",
+          "Mọi thay đổi đã hoàn tất trong một ngày."
+        ],
+        "answer": 2,
+        "explanation": "Nghiên cứu tiến trình giúp nhận ra khoảng cách giữa quyết định, thực hiện và kết quả, cùng vai trò của phản hồi thực tiễn."
+      },
+      "sources": [
+        {
+          "title": "Cổng Chính phủ — Giai đoạn Đổi mới 1986–2003",
+          "url": "https://vanban.chinhphu.vn/giai-doan-1986-2003-muoi-tam-nam-su-nghiep-doi-moi/muoi-tam-nam-doi-moi-1986-2003-2957"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-11",
+      "grade": 12,
+      "order": 11,
+      "title": "Đổi mới: thành tựu, giới hạn và bài học",
+      "topic": "Công cuộc Đổi mới ở Việt Nam",
+      "scope": "vietnam",
+      "period": "Từ năm 1986",
+      "summary": "Đổi mới tạo chuyển biến về sản xuất, đời sống và quan hệ kinh tế quốc tế. Những thành tựu cần được đánh giá cùng chất lượng tăng trưởng, chênh lệch phát triển, môi trường và khả năng chống chịu trước biến động.",
+      "context": "Nền kinh tế chuyển đổi trong điều kiện nguồn lực hạn chế và hội nhập sâu hơn. Các giai đoạn có cơ hội và sức ép khác nhau; số liệu phải ghi thời điểm, đơn vị và nguồn để tránh so sánh sai.",
+      "keyPoints": [
+        "Tăng trưởng, giảm nghèo, mở rộng thị trường và cải thiện tiếp cận dịch vụ là những mặt cần khảo sát bằng dữ liệu.",
+        "Không đồng nhất tăng GDP với mọi mặt của chất lượng sống hoặc lợi ích của mọi nhóm xã hội.",
+        "Các bài học liên quan vai trò nhân dân, thực tiễn, điều chỉnh thể chế và kết hợp nội lực với hợp tác quốc tế."
+      ],
+      "significance": "Đánh giá có căn cứ không chỉ liệt kê thành tích hoặc khó khăn. Cần xác định chỉ báo, đối tượng được hưởng lợi, chi phí và bối cảnh để hiểu vì sao chính sách có hiệu quả khác nhau.",
+      "chronology": [
+        {
+          "date": "1986",
+          "label": "Đường lối Đổi mới được đề ra."
+        },
+        {
+          "date": "Thập niên 1990",
+          "label": "Sản xuất và quan hệ kinh tế quốc tế mở rộng."
+        },
+        {
+          "date": "2007",
+          "label": "Việt Nam trở thành thành viên WTO."
+        }
+      ],
+      "check": {
+        "question": "Khi so sánh thành tựu kinh tế qua thời gian, điều gì cần kiểm tra?",
+        "options": [
+          "Bỏ qua thay đổi dân số và mặt bằng giá.",
+          "Nguồn, thời điểm, đơn vị và cách tính số liệu.",
+          "Chỉ chọn con số lớn nhất.",
+          "Gộp mọi loại tiền và giá vào một bảng."
+        ],
+        "answer": 1,
+        "explanation": "Số liệu có thể phản ánh khái niệm khác nhau; so sánh cần cùng cơ sở hoặc phải giải thích cách điều chỉnh."
+      },
+      "sources": [
+        {
+          "title": "Cổng Chính phủ — Giai đoạn Đổi mới 1986–2003",
+          "url": "https://vanban.chinhphu.vn/giai-doan-1986-2003-muoi-tam-nam-su-nghiep-doi-moi/muoi-tam-nam-doi-moi-1986-2003-2957"
+        },
+        {
+          "title": "Bộ Công Thương — Giai đoạn 1986–2006",
+          "url": "https://moit.gov.vn/gioi-thieu/cac-thoi-ky-phat-trien/giai-doan-1986-2006.html"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-12",
+      "grade": 12,
+      "order": 12,
+      "title": "Đối ngoại trong vận động giành độc lập",
+      "topic": "Lịch sử đối ngoại Việt Nam thời cận – hiện đại",
+      "scope": "vietnam",
+      "period": "Đầu thế kỷ XX – 1945",
+      "summary": "Các lực lượng yêu nước tìm kiếm sự ủng hộ và tiếp xúc tư tưởng mới trong khi đấu tranh giành độc lập. Con đường đối ngoại của Phan Bội Châu, Phan Châu Trinh và Nguyễn Ái Quốc thể hiện lựa chọn khác nhau trước hoàn cảnh quốc tế.",
+      "context": "Chủ nghĩa thực dân, các chuyển biến ở châu Á và phong trào quốc tế tác động tới cách tìm đường cứu nước. Hoạt động ở nước ngoài không tự thay thế tổ chức lực lượng và đấu tranh trong nước.",
+      "keyPoints": [
+        "Phân biệt mục tiêu, đối tác và phương pháp vận động của từng nhân vật, tổ chức.",
+        "Nguyễn Ái Quốc kết nối vấn đề thuộc địa với phong trào cách mạng quốc tế và hoạt động tuyên truyền, tổ chức.",
+        "Quan hệ với lực lượng chống phát xít trong Chiến tranh thế giới thứ hai cần đặt trong nhiệm vụ giành độc lập."
+      ],
+      "significance": "Đối ngoại là một mặt của cuộc vận động dân tộc, gắn với lựa chọn đường lối và lực lượng trong nước. Không đồng nhất tìm kiếm hỗ trợ với lệ thuộc hoặc bảo đảm chắc chắn được giúp đỡ.",
+      "chronology": [
+        {
+          "date": "Đầu thế kỷ XX",
+          "label": "Các xu hướng yêu nước tăng cường hoạt động ở nước ngoài."
+        },
+        {
+          "date": "1919",
+          "label": "Nguyễn Ái Quốc đưa yêu sách tới Hội nghị Versailles."
+        },
+        {
+          "date": "1920",
+          "label": "Nguyễn Ái Quốc tham gia Đại hội Tours."
+        },
+        {
+          "date": "1941–1945",
+          "label": "Vận động quốc tế gắn với chuẩn bị giành độc lập."
+        }
+      ],
+      "check": {
+        "question": "Vì sao cần so sánh các xu hướng đối ngoại đầu thế kỷ XX?",
+        "options": [
+          "Để thấy khác biệt mục tiêu, đối tác và phương pháp trong cùng hoàn cảnh thuộc địa.",
+          "Để khẳng định mọi nhân vật có cùng đường lối.",
+          "Vì hoạt động trong nước hoàn toàn không quan trọng.",
+          "Vì mọi lời hứa hỗ trợ đều được thực hiện đầy đủ."
+        ],
+        "answer": 0,
+        "explanation": "Lựa chọn đối ngoại phản ánh cách đánh giá thế giới và con đường cứu nước; cần xét hành động, kết quả và giới hạn cụ thể."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-13",
+      "grade": 12,
+      "order": 13,
+      "title": "Đối ngoại trong hai cuộc kháng chiến",
+      "topic": "Lịch sử đối ngoại Việt Nam thời cận – hiện đại",
+      "scope": "vietnam",
+      "period": "1945–1975",
+      "summary": "Từ bảo vệ nhà nước mới đến hai cuộc kháng chiến, đối ngoại nhằm bảo vệ độc lập, tranh thủ ủng hộ và tìm giải pháp kết thúc chiến tranh. Đàm phán gắn với diễn biến trong nước và biến đổi tương quan quốc tế.",
+      "context": "Việt Nam phải xử lý quan hệ với nhiều lực lượng có lợi ích khác nhau. Sự ủng hộ quốc tế và khả năng tự chủ cần được xem đồng thời, không tuyệt đối hóa một yếu tố.",
+      "keyPoints": [
+        "Các hoạt động thương lượng 1945–1946 diễn ra trong thế khó khăn nhằm bảo vệ nhà nước và tranh thủ thời gian.",
+        "Genève 1954 và Paris 1973 có đối tượng, hoàn cảnh, nội dung và tác động khác nhau.",
+        "Ngoại giao nhà nước, đối ngoại nhân dân và vận động dư luận có quan hệ với đấu tranh quân sự, chính trị."
+      ],
+      "significance": "Nghiên cứu ngoại giao đòi hỏi đọc văn kiện và phân biệt mục tiêu với cam kết thực tế. Các kết quả là sản phẩm thương lượng trong tương quan cụ thể, không chỉ là lời tuyên bố của một bên.",
+      "chronology": [
+        {
+          "date": "1946",
+          "label": "Nhiều hoạt động thương lượng Việt – Pháp diễn ra."
+        },
+        {
+          "date": "1954",
+          "label": "Hội nghị Genève về Đông Dương."
+        },
+        {
+          "date": "1968",
+          "label": "Đàm phán Paris bắt đầu."
+        },
+        {
+          "date": "27/01/1973",
+          "label": "Hiệp định Paris được ký."
+        }
+      ],
+      "check": {
+        "question": "Cách đối chiếu hai hội nghị Genève và Paris phù hợp là gì?",
+        "options": [
+          "Chỉ học tên địa điểm tổ chức.",
+          "Coi hai hội nghị có văn kiện giống hệt nhau.",
+          "Tách hoàn toàn đàm phán khỏi diễn biến chiến trường.",
+          "So sánh bối cảnh, bên tham gia, nội dung và việc thực hiện."
+        ],
+        "answer": 3,
+        "explanation": "So sánh theo tiêu chí giúp hiểu ngoại giao như một quá trình có điều kiện và kết quả cụ thể."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-14",
+      "grade": 12,
+      "order": 14,
+      "title": "Đối ngoại từ thống nhất đến hội nhập",
+      "topic": "Lịch sử đối ngoại Việt Nam thời cận – hiện đại",
+      "scope": "vietnam",
+      "period": "Từ năm 1975",
+      "summary": "Sau thống nhất, đối ngoại Việt Nam trải qua khó khăn, điều chỉnh và mở rộng quan hệ. Từ quá trình bình thường hóa tới tham gia các tổ chức quốc tế, hội nhập gắn với yêu cầu phát triển, bảo vệ đất nước và giữ quyền tự chủ.",
+      "context": "Di sản chiến tranh, xung đột khu vực và chuyển biến cuối Chiến tranh lạnh tạo bối cảnh phức tạp. Đổi mới trong nước thúc đẩy nhu cầu mở rộng hợp tác kinh tế và chính trị.",
+      "keyPoints": [
+        "Đa phương hóa và đa dạng hóa giúp mở rộng đối tác nhưng không xóa mọi khác biệt lợi ích.",
+        "Tham gia tổ chức quốc tế đem lại cơ hội đồng thời đặt ra nghĩa vụ và yêu cầu nâng năng lực thực hiện.",
+        "Phân biệt gia nhập, ký kết, có hiệu lực và thực hiện cam kết khi học các mốc hội nhập."
+      ],
+      "significance": "Đối ngoại liên hệ trực tiếp môi trường hòa bình và nguồn lực phát triển. Đánh giá thành quả cần xem cả quan hệ chính trị, lợi ích xã hội và khả năng chủ động thích ứng.",
+      "chronology": [
+        {
+          "date": "1977",
+          "label": "Việt Nam gia nhập Liên hợp quốc."
+        },
+        {
+          "date": "1991",
+          "label": "Việt Nam và Trung Quốc bình thường hóa quan hệ."
+        },
+        {
+          "date": "1995",
+          "label": "Gia nhập ASEAN, bình thường hóa quan hệ với Hoa Kỳ."
+        },
+        {
+          "date": "2007",
+          "label": "Việt Nam gia nhập WTO."
+        }
+      ],
+      "check": {
+        "question": "Hội nhập quốc tế đặt ra yêu cầu nào?",
+        "options": [
+          "Từ bỏ mọi lợi ích quốc gia.",
+          "Chỉ ký văn kiện, không cần tổ chức thực hiện.",
+          "Kết hợp tận dụng cơ hội với thực hiện cam kết và nâng năng lực tự chủ.",
+          "Tự động đạt mọi mục tiêu không cần điều chỉnh."
+        ],
+        "answer": 2,
+        "explanation": "Hội nhập là quá trình thực thi và thích ứng; lợi ích phụ thuộc năng lực trong nước và chất lượng hợp tác."
+      },
+      "sources": [
+        {
+          "title": "ASEAN — Các chặng đường lịch sử",
+          "url": "https://asean.org/asean-milestone/"
+        },
+        {
+          "title": "Cổng Chính phủ — Giai đoạn Đổi mới 1986–2003",
+          "url": "https://vanban.chinhphu.vn/giai-doan-1986-2003-muoi-tam-nam-su-nghiep-doi-moi/muoi-tam-nam-doi-moi-1986-2003-2957"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-15",
+      "grade": 12,
+      "order": 15,
+      "title": "Hồ Chí Minh: hành trình và những dấu mốc",
+      "topic": "Hồ Chí Minh trong lịch sử Việt Nam",
+      "scope": "vietnam",
+      "period": "1890–1969",
+      "summary": "Hành trình từ Nguyễn Tất Thành đến Nguyễn Ái Quốc, Hồ Chí Minh gắn với tìm đường cứu nước, hoạt động quốc tế và lãnh đạo cách mạng Việt Nam. Mỗi tên gọi và giai đoạn cần đặt đúng thời điểm, nhiệm vụ và hoàn cảnh.",
+      "context": "Việt Nam cuối thế kỷ XIX, đầu XX chịu ách thực dân và khủng hoảng con đường giành độc lập. Tiếp xúc nhiều xã hội, phong trào và tư tưởng góp phần hình thành lựa chọn chính trị.",
+      "keyPoints": [
+        "Năm 1911, Nguyễn Tất Thành rời Việt Nam, bắt đầu quá trình hoạt động ở nhiều nước.",
+        "Những hoạt động giai đoạn 1919–1930 liên hệ vận động quốc tế và chuẩn bị thành lập Đảng.",
+        "Năm 1941 trở về nước; từ 1945 giữ vai trò lãnh đạo nhà nước và cách mạng trong điều kiện chiến tranh."
+      ],
+      "significance": "Học tiểu sử cần nối trải nghiệm cá nhân với bối cảnh xã hội và lực lượng cộng đồng. Không giải thích toàn bộ lịch sử chỉ bằng ý chí của một cá nhân hoặc tách cá nhân khỏi tổ chức.",
+      "chronology": [
+        {
+          "date": "19/05/1890",
+          "label": "Nguyễn Sinh Cung ra đời."
+        },
+        {
+          "date": "05/06/1911",
+          "label": "Nguyễn Tất Thành rời bến cảng Sài Gòn."
+        },
+        {
+          "date": "28/01/1941",
+          "label": "Nguyễn Ái Quốc trở về nước."
+        },
+        {
+          "date": "02/09/1969",
+          "label": "Chủ tịch Hồ Chí Minh qua đời."
+        }
+      ],
+      "check": {
+        "question": "Cách học tiểu sử có ý nghĩa hơn việc chỉ thuộc ngày tháng là gì?",
+        "options": [
+          "Dùng một tên gọi cho mọi thời điểm mà không giải thích.",
+          "Nối hoạt động của nhân vật với hoàn cảnh và nhiệm vụ từng giai đoạn.",
+          "Cho mọi hành động đều đã được định trước từ khi sinh ra.",
+          "Bỏ qua các tổ chức và lực lượng cộng đồng."
+        ],
+        "answer": 1,
+        "explanation": "Tiểu sử lịch sử cần lý giải lựa chọn và ảnh hưởng trong bối cảnh, đồng thời chỉ ra vai trò của những chủ thể khác."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-16",
+      "grade": 12,
+      "order": 16,
+      "title": "Vai trò Hồ Chí Minh trong cách mạng Việt Nam",
+      "topic": "Hồ Chí Minh trong lịch sử Việt Nam",
+      "scope": "vietnam",
+      "period": "1919–1969",
+      "summary": "Vai trò của Hồ Chí Minh thể hiện trong lựa chọn con đường đấu tranh, chuẩn bị và thành lập Đảng, xây dựng mặt trận và nhà nước, cùng lãnh đạo kháng chiến. Phân tích phải gắn hoạt động cá nhân với tổ chức và sức mạnh xã hội.",
+      "context": "Từ bối cảnh thuộc địa tới nhà nước độc lập và chiến tranh, nhiệm vụ cách mạng thay đổi. Tính linh hoạt của quyết định chỉ có thể được hiểu khi xem tình thế, mục tiêu và nguồn lực ở từng thời điểm.",
+      "keyPoints": [
+        "Hoạt động truyền bá, tổ chức và đào tạo cán bộ góp phần chuẩn bị điều kiện thành lập Đảng năm 1930.",
+        "Vai trò xây dựng Việt Minh, chuẩn bị lực lượng và chớp thời cơ gắn với Cách mạng tháng Tám.",
+        "Lãnh đạo nhà nước và đối ngoại đòi hỏi xử lý quan hệ giữa độc lập, đoàn kết, chiến tranh và hòa bình."
+      ],
+      "significance": "Đánh giá vai trò lịch sử cần dựa trên hành động, tác động và các nguồn đối chiếu. Ghi nhận cá nhân không có nghĩa phủ nhận vai trò của nhân dân, tập thể lãnh đạo và bối cảnh quốc tế.",
+      "chronology": [
+        {
+          "date": "1930",
+          "label": "Chủ trì hội nghị hợp nhất các tổ chức cộng sản."
+        },
+        {
+          "date": "1941",
+          "label": "Lãnh đạo chuyển hướng nhiệm vụ và xây dựng Việt Minh."
+        },
+        {
+          "date": "1945",
+          "label": "Cùng lực lượng cách mạng lãnh đạo giành chính quyền, thành lập nhà nước."
+        },
+        {
+          "date": "1946–1969",
+          "label": "Tiếp tục lãnh đạo nhà nước và kháng chiến."
+        }
+      ],
+      "check": {
+        "question": "Đánh giá vai trò cá nhân trong lịch sử cần nguyên tắc nào?",
+        "options": [
+          "Đặt cá nhân trong quan hệ với tổ chức, nhân dân và hoàn cảnh.",
+          "Coi cá nhân là nguyên nhân duy nhất của mọi kết quả.",
+          "Chỉ kể danh hiệu thay cho hành động cụ thể.",
+          "Bỏ qua mọi tư liệu không trùng nhận định ban đầu."
+        ],
+        "answer": 0,
+        "explanation": "Lịch sử được tạo bởi nhiều chủ thể; vai trò cá nhân cần được chứng minh trong tương tác cụ thể."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-17",
+      "grade": 12,
+      "order": 17,
+      "title": "Di sản Hồ Chí Minh và ký ức lịch sử",
+      "topic": "Hồ Chí Minh trong lịch sử Việt Nam",
+      "scope": "vietnam",
+      "period": "Di sản, tưởng niệm & thực hành",
+      "summary": "Di sản Hồ Chí Minh được lưu giữ qua văn kiện, tác phẩm, hiện vật, di tích và thực hành tưởng niệm. Tìm hiểu di sản cần phân biệt tư liệu cùng thời với cách diễn giải, tôn vinh và sử dụng ở các giai đoạn sau.",
+      "context": "Bảo tàng, trường học và không gian công cộng tham gia truyền lại ký ức. Các hình thức tưởng niệm có lịch sử riêng; nghiên cứu cần xác định ai tạo lập, vì mục đích gì và trong hoàn cảnh nào.",
+      "keyPoints": [
+        "Đọc tác phẩm phải ghi rõ phiên bản, thời điểm, đối tượng và hoàn cảnh ra đời.",
+        "Hiện vật và di tích cần hồ sơ xuất xứ; ảnh phục dựng phải được phân biệt với tư liệu gốc.",
+        "Liên hệ giá trị học tập với hành vi cụ thể như trách nhiệm, tự học, tôn trọng con người và phụng sự cộng đồng."
+      ],
+      "significance": "Ký ức lịch sử không chỉ là thuộc lời ca ngợi mà còn là khả năng hiểu và kiểm chứng nguồn. Việc gìn giữ di sản có ý nghĩa khi mở rộng hiểu biết, đối thoại và trách nhiệm của người học.",
+      "chronology": [
+        {
+          "date": "Trong cuộc đời hoạt động",
+          "label": "Văn kiện, tác phẩm và hiện vật được tạo lập."
+        },
+        {
+          "date": "Sau năm 1969",
+          "label": "Các hình thức bảo tồn, nghiên cứu và tưởng niệm phát triển."
+        },
+        {
+          "date": "Khi học tập",
+          "label": "Đối chiếu nguồn và chuyển nhận thức thành hành động có trách nhiệm."
+        }
+      ],
+      "check": {
+        "question": "Khi gặp một câu trích dẫn gán cho Hồ Chí Minh, nên làm gì trước?",
+        "options": [
+          "Chia sẻ ngay vì phù hợp cảm xúc.",
+          "Cho rằng ảnh chân dung là bằng chứng tác giả.",
+          "Tự sửa câu chữ nhưng vẫn ghi nguyên văn.",
+          "Tìm tác phẩm, thời điểm và bản xuất bản có thể kiểm tra."
+        ],
+        "answer": 3,
+        "explanation": "Trích dẫn cần nguồn có thể truy hồi; sự phổ biến và tính thuyết phục không xác nhận được tác giả hay nguyên văn."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        }
+      ],
+      "type": "core"
+    },
+    {
+      "id": "g12-18",
+      "grade": 12,
+      "order": 18,
+      "title": "Lịch sử tín ngưỡng và tôn giáo ở Việt Nam",
+      "topic": "Chuyên đề 12.1 — Trải nghiệm thực tế",
+      "scope": "vietnam",
+      "period": "Đa dạng, giao lưu và đời sống cộng đồng",
+      "summary": "Tín ngưỡng và tôn giáo là những thành tố quan trọng của đời sống Việt Nam. Tìm hiểu lịch sử cần xem nguồn gốc, quá trình giao lưu, sự biến đổi trong thực hành và mối quan hệ với cộng đồng, không đánh đồng mọi niềm tin.",
+      "context": "Thờ cúng tổ tiên, thờ Mẫu, thờ Thành hoàng và các truyền thống tôn giáo cùng tồn tại trong nhiều không gian. Một cá nhân hoặc cộng đồng có thể tham gia những thực hành khác nhau theo thời điểm và hoàn cảnh.",
+      "keyPoints": [
+        "Phân biệt khái niệm tín ngưỡng, tôn giáo và thực hành văn hóa; không áp nhãn thay cho tìm hiểu chủ thể.",
+        "Phật giáo, Đạo giáo, Kitô giáo và các truyền thống khác có lịch sử du nhập, bản địa hóa và đóng góp khác nhau.",
+        "Tham quan nơi thờ tự cần tôn trọng quy tắc, quyền tự do tín ngưỡng và quyền không theo tôn giáo."
+      ],
+      "significance": "Chuyên đề xây dựng hiểu biết và thái độ tôn trọng đa dạng. Sự khác biệt niềm tin không phải căn cứ xếp hạng con người; nghiên cứu lịch sử cũng không đòi hỏi người học phải chấp nhận một niềm tin tôn giáo.",
+      "chronology": [
+        {
+          "date": "Trong lịch sử",
+          "label": "Các truyền thống bản địa và tôn giáo du nhập tiếp xúc."
+        },
+        {
+          "date": "Qua nhiều thế hệ",
+          "label": "Nghi lễ, không gian và quan hệ cộng đồng biến đổi."
+        },
+        {
+          "date": "Khi khảo sát",
+          "label": "Quan sát có sự đồng thuận, đối chiếu và trình bày tôn trọng."
+        }
+      ],
+      "check": {
+        "question": "Cách ứng xử phù hợp khi tìm hiểu một thực hành tín ngưỡng là gì?",
+        "options": [
+          "Ghi hình mọi nghi lễ bất kể quy định.",
+          "Coi một cuộc tham quan đủ đại diện cho mọi cộng đồng.",
+          "Hỏi ý nghĩa từ chủ thể và tôn trọng người có hoặc không có niềm tin ấy.",
+          "Cho rằng ai khác niềm tin đều kém văn minh."
+        ],
+        "answer": 2,
+        "explanation": "Tôn trọng quyền và bối cảnh giúp tìm hiểu chính xác hơn, tránh biến sự khác biệt thành định kiến."
+      },
+      "sources": [
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    },
+    {
+      "id": "g12-19",
+      "grade": 12,
+      "order": 19,
+      "title": "Nhật Bản: hành trình lịch sử từ năm 1945",
+      "topic": "Chuyên đề 12.2 — Nâng cao kiến thức",
+      "scope": "world",
+      "period": "Từ năm 1945",
+      "summary": "Từ thất bại và tàn phá chiến tranh, Nhật Bản trải qua chiếm đóng, cải cách rồi tăng trưởng kinh tế mạnh. Những thập niên sau tiếp tục đặt ra vấn đề điều chỉnh mô hình phát triển, quan hệ đối ngoại và thay đổi dân số.",
+      "context": "Phục hồi của Nhật Bản gắn với cải cách trong nước, nguồn nhân lực, kỹ thuật, thị trường và môi trường quốc tế. Không thể giải thích kết quả chỉ bằng một đặc tính dân tộc hoặc một nguồn viện trợ.",
+      "keyPoints": [
+        "Giai đoạn chiếm đóng 1945–1952 có các cải cách quan trọng về thể chế và kinh tế – xã hội; Hiến pháp mới có hiệu lực năm 1947.",
+        "Tăng trưởng nhanh sau chiến tranh dựa trên tương tác chính sách, doanh nghiệp, lao động, công nghệ và điều kiện bên ngoài.",
+        "Từ cú sốc dầu mỏ và những biến động tài chính, Nhật Bản phải điều chỉnh; phát triển kinh tế không xóa mọi thách thức xã hội."
+      ],
+      "significance": "Chuyên đề giúp so sánh tái thiết và hiện đại hóa với điều kiện cụ thể. Bài học quốc tế cần được phân tích khả năng áp dụng, không sao chép mô hình hay suy ra tương lai từ thành công quá khứ.",
+      "chronology": [
+        {
+          "date": "1945",
+          "label": "Chiến tranh kết thúc, Nhật Bản bước vào thời kỳ chiếm đóng."
+        },
+        {
+          "date": "1947",
+          "label": "Hiến pháp sau chiến tranh có hiệu lực."
+        },
+        {
+          "date": "1952",
+          "label": "Thời kỳ chiếm đóng chính kết thúc."
+        },
+        {
+          "date": "1973",
+          "label": "Khủng hoảng dầu mỏ tạo sức ép điều chỉnh kinh tế."
+        }
+      ],
+      "check": {
+        "question": "Cách giải thích tăng trưởng sau chiến tranh của Nhật Bản có căn cứ hơn là gì?",
+        "options": [
+          "Coi thành công kinh tế loại bỏ mọi vấn đề xã hội.",
+          "Kết hợp các yếu tố chính sách, nguồn lực, công nghệ và môi trường quốc tế.",
+          "Chỉ dựa vào một phẩm chất bất biến của dân tộc.",
+          "Cho rằng không cần thị trường và lao động."
+        ],
+        "answer": 1,
+        "explanation": "Một kết quả lớn thường hình thành từ nhiều điều kiện tương tác; phải xét cơ chế và thời điểm tác động của từng yếu tố."
+      },
+      "sources": [
+        {
+          "title": "Thư viện Quốc hội Nhật Bản — Sự ra đời Hiến pháp",
+          "url": "https://www.ndl.go.jp/constitution/e/"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    },
+    {
+      "id": "g12-20",
+      "grade": 12,
+      "order": 20,
+      "title": "Quá trình hội nhập quốc tế của Việt Nam",
+      "topic": "Chuyên đề 12.3 — Nâng cao kiến thức",
+      "scope": "vietnam",
+      "period": "Hội nhập, cơ hội và năng lực thực hiện",
+      "summary": "Hội nhập là quá trình tham gia và thực hiện các cơ chế, cam kết quốc tế trên nhiều lĩnh vực. Với Việt Nam, quá trình này gắn Đổi mới, mở rộng quan hệ và điều chỉnh năng lực trong nước nhằm phát triển và bảo vệ lợi ích quốc gia.",
+      "context": "Toàn cầu hóa làm tăng kết nối hàng hóa, vốn, con người và thông tin. Kết nối có thể tạo cơ hội cũng như lan truyền rủi ro; mức độ hưởng lợi khác nhau giữa các ngành, địa phương và nhóm xã hội.",
+      "keyPoints": [
+        "Phân biệt hội nhập kinh tế với các mặt chính trị, văn hóa, xã hội, khoa học; chúng liên hệ nhưng không đồng nhất.",
+        "Gia nhập ASEAN, WTO và tham gia các hiệp định tạo khuôn khổ hợp tác kèm nghĩa vụ thực thi.",
+        "Năng lực thể chế, nhân lực, doanh nghiệp và bảo vệ môi trường ảnh hưởng khả năng tận dụng cam kết."
+      ],
+      "significance": "Chuyên đề khuyến khích đánh giá tác động trên chứng cứ, không mặc định hội nhập luôn tốt hoặc xấu cho mọi người. Học sinh có thể chuẩn bị bằng năng lực số, ngoại ngữ, hiểu biết văn hóa và trách nhiệm cộng đồng.",
+      "chronology": [
+        {
+          "date": "1986",
+          "label": "Đổi mới tạo động lực mở rộng hợp tác."
+        },
+        {
+          "date": "1995",
+          "label": "Việt Nam gia nhập ASEAN."
+        },
+        {
+          "date": "2007",
+          "label": "Việt Nam trở thành thành viên WTO."
+        },
+        {
+          "date": "Các giai đoạn sau",
+          "label": "Phạm vi cam kết và yêu cầu thực hiện tiếp tục mở rộng."
+        }
+      ],
+      "check": {
+        "question": "Vì sao cùng một cam kết hội nhập có thể tác động khác nhau tới các nhóm?",
+        "options": [
+          "Các nhóm khác về nguồn lực, kỹ năng, vị thế và khả năng thích ứng.",
+          "Vì mọi người luôn nhận lợi ích giống nhau.",
+          "Vì việc thực hiện trong nước không có vai trò.",
+          "Vì ký văn kiện tự động xóa mọi rủi ro."
+        ],
+        "answer": 0,
+        "explanation": "Phân tích tác động cần xác định ai hưởng lợi, ai chịu chi phí và có chính sách hỗ trợ nào trong quá trình chuyển đổi."
+      },
+      "sources": [
+        {
+          "title": "ASEAN — Các chặng đường lịch sử",
+          "url": "https://asean.org/asean-milestone/"
+        },
+        {
+          "title": "Cổng Chính phủ — Giai đoạn Đổi mới 1986–2003",
+          "url": "https://vanban.chinhphu.vn/giai-doan-1986-2003-muoi-tam-nam-su-nghiep-doi-moi/muoi-tam-nam-doi-moi-1986-2003-2957"
+        },
+        {
+          "title": "Bộ GDĐT — Chương trình môn Lịch sử THPT (2022)",
+          "url": "https://chinhphu.vn/?pageid=27160&docid=206343"
+        },
+        {
+          "title": "Chương trình hợp nhất 2022 — Danh mục chín chuyên đề lựa chọn",
+          "url": "https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-10-VBHN-BGDDT-2022-Thong-tu-Chuong-trinh-giao-duc-pho-thong-553381.aspx"
+        }
+      ],
+      "type": "elective"
+    }
+  ]
+}

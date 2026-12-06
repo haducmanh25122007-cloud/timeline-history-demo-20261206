@@ -4,6 +4,16 @@ Bản demo Frontend cho BTL-09, học phần CSE122. Nguyên mẫu giúp khám p
 
 **Trạng thái: bản demo để xem và chỉnh sửa. Chưa nộp lên hệ thống môn học.**
 
+## Bản nâng cấp 4.0 — Lịch sử THPT trên nhiều thiết bị
+
+- Mở `curriculum.html`: 59 bài đọc tự biên soạn theo các mạch chương trình lớp 10–11–12, gồm 50 mô-đun cốt lõi và 9 bài khái quát chuyên đề lựa chọn. Lọc theo lớp, Việt Nam/thế giới/Đông Nam Á/phương pháp, nội dung cốt lõi/chuyên đề; tìm không dấu; tự kiểm tra có giải thích; đánh dấu tiến độ và in bài đọc.
+- 132 sự kiện, 132 câu hỏi, 13 giai đoạn; thêm văn minh cổ – trung đại, Phục hưng, công nghiệp, quan hệ quốc tế sau 1945, Đông Nam Á và các nền văn minh cổ trên đất Việt. Niên đại ước định ghi rõ, không biến một quá trình thành ngày tháng chính xác.
+- 23 ảnh WebP tuyển chọn lưu cùng website, khoảng 2,7 MB; trang chủ, trục thời gian, phòng đọc và bảo tàng dùng ảnh có nguồn, tác giả và giấy phép. Ảnh cùng chủ đề, tranh, bản đồ hồi cố và ảnh di sản đương đại đều có nhãn riêng.
+- Sửa menu, bàn phím, vùng đọc, sổ tay, ảnh tư liệu, bảng quản trị và thao tác cảm ứng trên màn hình hẹp. Bộ kiểm tra trải từ 320 đến 1920 px, có cả chiều ngang và các vai trò học sinh/giáo viên/quản trị.
+- Bản mới tự bổ sung học liệu khi mở lại trang. Chỉ thay hồ sơ cũ khớp nguyên vẹn bản đã phát hành; giữ các bản đã chỉnh, bài làm, ghi chú và tài khoản. Toàn bộ chuỗi module được gắn phiên bản khi build để tránh dùng mã cũ trong bộ nhớ đệm.
+
+Nội dung là bài tóm tắt và bài đọc theo chủ đề, không phải bản sao toàn văn SGK hoặc chứng nhận đã kiểm định học thuật từng câu. Chuyên đề lựa chọn hiện ở mức khái quát. Phạm vi, nguồn và kiểm chứng: `docs/curriculum-sources.md`, `docs/browser-research-4.md`, `docs/image-sources-4.md` và `docs/upgrade-4-verification.md`.
+
 ## Bản nâng cấp 3.0 — Archive 03
 
 Phản hồi về phông chữ, màu sắc và chuyển động được xử lý bằng hệ thị giác mới: Playfair Display + Be Vietnam Pro tự lưu trong dự án, nền obsidian, gold/ember/mineral mint, hero toàn khung và thanh điều hướng gọn ở không gian triển lãm.
@@ -71,7 +81,7 @@ Không có yêu cầu HTTP nào gửi bài làm, email, mật khẩu hoặc hồ
 
 ## Dữ liệu
 
-`assets/data/seed.json` là nguồn mẫu; `db.json` là bản sao được tạo khi build để tiện dùng JSON Server nếu muốn mở rộng. Có 104 sự kiện, 8 thời kỳ và 104 câu hỏi; giai đoạn lịch sử thế giới được mở rộng lên 20 mốc từ 1776 đến 1991.
+`assets/data/seed.json` là nguồn mẫu; `db.json` là bản sao được tạo khi build để tiện dùng JSON Server nếu muốn mở rộng. Có 132 sự kiện, 13 thời kỳ và 132 câu hỏi. Phòng đọc `assets/data/curriculum.json` có thêm 59 bài cùng câu tự kiểm tra và giải thích; lịch sử thế giới được mở rộng từ văn minh cổ đại đến các tiến trình hiện đại.
 
 Triển lãm tra cứu ảnh theo hồ sơ từ Wikimedia Commons và hiển thị chú thích nguồn/giấy phép; ảnh dự phòng được ghi rõ là đồ họa minh họa. Một đoạn phim Apollo 11 chỉ tải khi người xem chủ động phát. Trợ lý lịch sử hiện tìm trong hồ sơ cục bộ, không phải mô hình AI được huấn luyện và không tự sinh sự kiện.
 

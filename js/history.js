@@ -10,6 +10,19 @@ function finiteYear(value) {
   return Number.isInteger(year) ? year : null;
 }
 
+export function formatHistoricalYear(value) {
+  const year = finiteYear(value);
+  if (year === null) return 'Chưa rõ năm';
+  return year < 0 ? `${Math.abs(year)} TCN` : String(year);
+}
+
+export function historicalDateLabel(event) {
+  // Keep a period's uncertainty visible; a later teacher date edit invalidates
+  // its old display label rather than leaving a misleading stale caption.
+  return event?.dateLabel && event.date === String(event.year) && event.dateAnchorYear === Number(event.year)
+    ? event.dateLabel : null;
+}
+
 function validDay(year, month, day) {
   if (month < 1 || month > 12 || day < 1) return false;
   const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);

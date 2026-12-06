@@ -13,6 +13,8 @@ const errors = [];
   await fs.mkdir(out, { recursive:true });
   const browser = await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHANNEL ? {channel:process.env.PLAYWRIGHT_CHANNEL} : {})});
   const context = await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
+  // Isolate the optional remote provider from the separately tested curated local collection.
+  await context.route('**/assets/data/media-manifest.json', route => route.fulfill({json:{items:[]}}));
   let scenario = 'empty';
   let releasePhoto;
   let photoRequested;

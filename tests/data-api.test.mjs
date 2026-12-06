@@ -26,10 +26,10 @@ test('seed has complete collections, unique IDs, timestamps, valid references an
   const { api } = await repository();
   const database = await api.exportData();
   const has = (collection, id) => database[collection].some((record) => record.id === id);
-  assert.equal(database.events.length, 104);
-  assert.equal(database.periods.length, 8);
+  assert.equal(database.events.length, 132);
+  assert.equal(database.periods.length, 13);
   assert.equal(database.events.filter(event => event.periodId === 'p8').length, 20);
-  assert.equal(database.quizQuestions.length, 104);
+  assert.equal(database.quizQuestions.length, 132);
   assert.equal(database.meta.isDemo, true);
   for (const collection of api.collections) {
     assert.ok(database[collection].length >= 5, collection);
@@ -115,7 +115,7 @@ test('create, update and archive are persisted without hard deleting records', a
   const reloaded = (await repository(store)).api;
   assert.equal((await reloaded.get('events', created.id)).name, 'Đã cập nhật');
   await reloaded.archive('events', created.id);
-  assert.equal((await reloaded.list('events')).length, 104);
+  assert.equal((await reloaded.list('events')).length, seed.events.length);
   const archived = await reloaded.list('events', { status: 'archived' });
   assert.equal(archived.length, 1);
   assert.equal(archived[0].id, created.id);
@@ -149,7 +149,7 @@ test('validation rejects invalid fields, missing references and self-referential
   await assert.rejects(api.create('quizQuestions', { prompt: 'Invalid key', options: ['a', 'b'], correctIndex: 8 }));
   await assert.rejects(api.update('events', 'missing', { name: 'Test' }));
   await assert.rejects(api.list('__proto__'));
-  assert.equal((await api.list('events')).length, 104);
+  assert.equal((await api.list('events')).length, seed.events.length);
 });
 
 test('invalid imports leave the database unchanged and valid imports persist', async () => {

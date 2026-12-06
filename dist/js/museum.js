@@ -1,6 +1,8 @@
-import { exhibitionEvents, displayDate, constellation, comparePair, safeSource, isExhibited } from './museum-model.js';
-import { searchCommonsMedia } from './commons-media.js';
-import { groundedHistoryAnswer } from './history-assistant.js';
+import { formatHistoricalYear } from './history.js?v=4.0.0';
+import { exhibitionEvents, displayDate, constellation, comparePair, safeSource, isExhibited } from './museum-model.js?v=4.0.0';
+import { searchCommonsMedia } from './commons-media.js?v=4.0.0';
+import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt } from './event-media.js?v=4.0.0';
+import { groundedHistoryAnswer } from './history-assistant.js?v=4.0.0';
 
 const STORAGE_KEY = 'timeline-museum-v2';
 const MODES = [
@@ -18,7 +20,7 @@ export async function renderMuseum(ctx) {
   const { root, api, ui } = ctx;
   const e = ui.escape;
   const [allEvents, rawPeriods, allLinks] = await Promise.all([
-    api.list('events'), api.list('periods'), api.list('causalityLinks'),
+    api.list('events'), api.list('periods'), api.list('causalityLinks'), loadMediaManifest(),
   ]);
   const events = exhibitionEvents(allEvents);
   const periods = rawPeriods.filter(isExhibited);
@@ -70,7 +72,7 @@ export async function renderMuseum(ctx) {
       <div id="museum-stage" class="museum-stage" role="tabpanel" tabindex="0"></div>
       <details class="museum-history-assistant"><summary><span><strong>Trợ lý tra cứu lịch sử</strong><small>Hỏi theo ${events.length} hồ sơ trong bộ học liệu</small></span>${ui.icon('sparkles', 17)}</summary><div class="museum-history-assistant-body"><p>Tra cứu cục bộ theo sự kiện, bối cảnh và ý nghĩa đã biên tập. Đây chưa phải mô hình AI được huấn luyện; khi thiếu hồ sơ, trợ lý sẽ báo chưa tìm thấy.</p><form data-history-assistant-form><label class="museum-sr-only" for="museum-history-question">Câu hỏi lịch sử</label><input id="museum-history-question" name="question" maxlength="180" placeholder="Ví dụ: Apollo 11 đã mở ra điều gì?" required><button class="museum-button" type="submit">Tra cứu ${ui.icon('arrow', 15)}</button></form><div class="museum-history-answer" data-history-answer aria-live="polite"></div></div></details>
       <footer class="museum-footnote"><span>${ui.icon('info', 14)} Ảnh và phim có nguồn, giấy phép và chú thích riêng; tranh tái hiện không phải ảnh chụp trực tiếp sự kiện.</span><a href="./student-quiz.html">Kiểm tra cách hiểu ${ui.icon('arrow', 15)}</a></footer>
-      <details class="museum-credit"><summary>Nguồn ảnh & giấy phép</summary><div data-museum-credit><p>Ảnh tư liệu được truy xuất theo từng hồ sơ từ Wikimedia Commons; giấy phép và tác giả hiển thị cạnh ảnh.</p></div></details>
+      <details class="museum-credit"><summary>Nguồn ảnh & giấy phép</summary><div data-museum-credit><p>Bộ ảnh tuyển chọn được lưu cùng website; tác giả, giấy phép, nguồn và bản chất tư liệu hiển thị cạnh ảnh. Tìm thêm qua Wikimedia Commons chỉ dùng khi chưa có ảnh tuyển chọn.</p></div></details>
       <p class="museum-announcement museum-sr-only" aria-live="polite" aria-atomic="true"></p>
     </section>`;
   const museum = root.querySelector('.museum');
@@ -209,7 +211,7 @@ export async function renderMuseum(ctx) {
     if (!image || !label || !credit) return;
     const isCurrent = () => !destroyed && !mediaSignal.aborted && requestId === mediaRequestId && selectedId === event.id && mode === 'exhibit' && image.isConnected;
     const showFallback = () => {
-      image.src = event.image || './assets/archive.svg';
+      image.src = './assets/archive.svg';
       image.alt = `Đồ họa minh họa cho ${event.name}; chưa phải ảnh tư liệu xác minh.`;
       label.textContent = 'Đồ họa minh họa · không phải ảnh tư liệu';
       credit.textContent = event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.';
@@ -238,7 +240,15 @@ export async function renderMuseum(ctx) {
     label.textContent = 'Đồ họa minh họa · không phải ảnh tư liệu';
     credit.textContent = event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.';
     const query = event.mediaQuery || [event.name, event.location, event.year].filter(Boolean).join(' ');
-    if (query) {
+    const curated = curatedEventMedia(event);
+    if (curated) {
+      image.src = curated.url;
+      image.alt = curated.caption;
+      image.addEventListener('error', showFallback, { once:true, signal:mediaSignal });
+      label.textContent = `${curated.kind} · ${curated.license}`;
+      credit.textContent = `${curated.caption} · ${curated.author}`;
+      if (sourceLink) { sourceLink.href = curated.source; sourceLink.textContent = 'Nguồn ảnh & giấy phép'; sourceLink.hidden = false; }
+    } else if (query) {
       let still = mediaCache.get(`image:${event.id}`);
       if (still === undefined) {
         still = await searchCommonsMedia(query, { kind: 'image', excludeIds: [...usedMediaIds], signal:mediaSignal });
@@ -303,7 +313,7 @@ export async function renderMuseum(ctx) {
     stage.innerHTML = `
       <div class="museum-exhibit">
         <figure class="museum-visual" data-tilt>
-          <div class="museum-visual-media"><img src="${e(event.image || './assets/archive.svg')}" data-museum-media alt="Đồ họa minh họa cho ${e(event.name)}; chưa phải ảnh tư liệu xác minh." fetchpriority="high"><video data-museum-video controls playsinline preload="none" hidden aria-label="Phim tư liệu cho ${e(event.name)}"></video></div>
+          <div class="museum-visual-media"><img src="${e(eventImage(event))}" data-museum-media alt="${e(eventImageAlt(event))}" fetchpriority="high"><video data-museum-video controls playsinline preload="none" hidden aria-label="Phim tư liệu cho ${e(event.name)}"></video></div>
           <figcaption class="museum-media-caption"><div><span class="museum-media-label" data-museum-media-label>Đồ họa minh họa · không phải ảnh tư liệu</span><p data-museum-media-credit>${e(event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.')}</p><a data-museum-media-source hidden target="_blank" rel="noopener noreferrer"></a><a data-museum-video-source hidden target="_blank" rel="noopener noreferrer"></a></div><div class="museum-media-actions"><button class="museum-button" type="button" data-museum-media-fullscreen>Phóng ảnh ${ui.icon('fullscreen', 15)}</button><button class="museum-button" type="button" data-museum-video-open hidden>${ui.icon('play', 15)}Phát phim tư liệu</button><button class="museum-button" type="button" data-museum-video-close hidden>Đóng phim · Xem ảnh</button></div></figcaption>
         </figure>
         <article class="museum-story">
@@ -446,7 +456,7 @@ export async function renderMuseum(ctx) {
     stage.innerHTML = `
       <header class="museum-compare-heading"><p class="museum-kicker">THE COMPARATIVE LENS</p><h2>Đặt hai dấu mốc<br><em>cạnh nhau để hiểu sâu hơn.</em></h2><p>Đọc bối cảnh, nhận ra thay đổi và kiểm tra những điều bạn đang liên tưởng.</p></header>
       <div class="museum-compare-selects"><label><span>HỒ SƠ A</span><select aria-label="Sự kiện đối chiếu A" data-compare-left>${eventOptions(left.id)}</select></label><span class="museum-compare-symbol" aria-hidden="true">↔</span><label><span>HỒ SƠ B</span><select aria-label="Sự kiện đối chiếu B" data-compare-right>${eventOptions(right?.id)}</select></label></div>
-      ${pair.valid ? `<div class="museum-compare-insights"><div><strong>${pair.gap === null ? '—' : pair.gap}</strong><span>năm chênh lệch<br><small>tính theo năm được ghi nhận</small></span></div><div><strong>${left.periodId === right.periodId ? '01' : '02'}</strong><span>giai đoạn lịch sử<br><small>${left.periodId === right.periodId ? 'cùng một bối cảnh thời kỳ' : 'hai bối cảnh thời kỳ khác nhau'}</small></span></div><div><strong>${String(pair.links.length).padStart(2, '0')}</strong><span>liên hệ trực tiếp<br><small>đã có trong bộ học liệu</small></span></div></div><div class="museum-compare-grid">${[left, right].map((event, index) => `<article class="museum-compare-card"><div class="museum-compare-card-id"><span>HỒ SƠ ${index ? 'B' : 'A'}</span><strong>${e(event.year)}</strong></div>${eventCopy(event)}<div class="museum-actions">${actionMarkup(event)}</div><a class="museum-text-link" href="./visitor-preview.html?event=${encodeURIComponent(event.id)}">Đặt lên trục thời gian ${ui.icon('arrow', 15)}</a></article>`).join('')}</div><section class="museum-comparison-note"><h3>${ui.icon('network', 18)} Kết nối nào được ghi nhận?</h3>${pair.links.length ? pair.links.map((link) => `<p><strong>${e(link.label)}</strong> — ${e(link.description || '')}</p>`).join('') : '<p>Chưa có liên kết trực tiếp giữa hai hồ sơ trong bộ học liệu. Việc xảy ra trước hoặc sau nhau chưa đủ để kết luận quan hệ nhân quả.</p>'}${pair.sharedPeople.length ? `<p>Nhân vật xuất hiện trong cả hai hồ sơ: <strong>${pair.sharedPeople.map(e).join(', ')}</strong>.</p>` : ''}<div class="museum-question"><span>GỢI Ý TỰ SUY NGẪM</span><p>Bối cảnh của hai thời điểm khác nhau ở đâu? Điều gì đã thay đổi, điều gì còn tiếp nối? Bằng chứng nào giúp bảo vệ cách giải thích của bạn?</p></div></section>` : '<div class="museum-empty-copy museum-compare-empty"><h3>Chọn hai sự kiện khác nhau</h3><p>Hãy đổi hồ sơ A hoặc B để bắt đầu đối chiếu. Giai đoạn chỉ có một sự kiện sẽ cần mở rộng bộ lọc.</p></div>'}`;
+      ${pair.valid ? `<div class="museum-compare-insights"><div><strong>${pair.gap === null ? '—' : pair.gap}</strong><span>năm chênh lệch<br><small>tính theo năm được ghi nhận</small></span></div><div><strong>${left.periodId === right.periodId ? '01' : '02'}</strong><span>giai đoạn lịch sử<br><small>${left.periodId === right.periodId ? 'cùng một bối cảnh thời kỳ' : 'hai bối cảnh thời kỳ khác nhau'}</small></span></div><div><strong>${String(pair.links.length).padStart(2, '0')}</strong><span>liên hệ trực tiếp<br><small>đã có trong bộ học liệu</small></span></div></div><div class="museum-compare-grid">${[left, right].map((event, index) => `<article class="museum-compare-card"><div class="museum-compare-card-id"><span>HỒ SƠ ${index ? 'B' : 'A'}</span><strong>${e(formatHistoricalYear(event.year))}</strong></div>${eventCopy(event)}<div class="museum-actions">${actionMarkup(event)}</div><a class="museum-text-link" href="./visitor-preview.html?event=${encodeURIComponent(event.id)}">Đặt lên trục thời gian ${ui.icon('arrow', 15)}</a></article>`).join('')}</div><section class="museum-comparison-note"><h3>${ui.icon('network', 18)} Kết nối nào được ghi nhận?</h3>${pair.links.length ? pair.links.map((link) => `<p><strong>${e(link.label)}</strong> — ${e(link.description || '')}</p>`).join('') : '<p>Chưa có liên kết trực tiếp giữa hai hồ sơ trong bộ học liệu. Việc xảy ra trước hoặc sau nhau chưa đủ để kết luận quan hệ nhân quả.</p>'}${pair.sharedPeople.length ? `<p>Nhân vật xuất hiện trong cả hai hồ sơ: <strong>${pair.sharedPeople.map(e).join(', ')}</strong>.</p>` : ''}<div class="museum-question"><span>GỢI Ý TỰ SUY NGẪM</span><p>Bối cảnh của hai thời điểm khác nhau ở đâu? Điều gì đã thay đổi, điều gì còn tiếp nối? Bằng chứng nào giúp bảo vệ cách giải thích của bạn?</p></div></section>` : '<div class="museum-empty-copy museum-compare-empty"><h3>Chọn hai sự kiện khác nhau</h3><p>Hãy đổi hồ sơ A hoặc B để bắt đầu đối chiếu. Giai đoạn chỉ có một sự kiện sẽ cần mở rộng bộ lọc.</p></div>'}`;
     on(stage.querySelector('[data-compare-left]'), 'change', (event) => { compareLeft = event.target.value; draw(); stage.querySelector('[data-compare-left]')?.focus(); });
     on(stage.querySelector('[data-compare-right]'), 'change', (event) => { compareRight = event.target.value; draw(); stage.querySelector('[data-compare-right]')?.focus(); });
   }

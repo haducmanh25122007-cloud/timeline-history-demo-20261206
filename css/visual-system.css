@@ -162,3 +162,98 @@ body:is([data-page=index],[data-page=museum]) .rail-edition{display:flex}
   .app-dialog{max-width:calc(100vw - 28px)}.dialog-content{padding:21px}.dialog-heading{padding:20px}.dialog-heading h2{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){body,.btn,.btn-icon,.nav-item,.role-option,.app-sidebar{transition:none!important}.app-dialog[open]{animation:none!important}}
+
+/* Responsive reading and navigation repairs, including narrow and short screens. */
+.app-layout,.main-content,.topbar-breadcrumb,.topbar-breadcrumb strong{min-width:0}
+.topbar-breadcrumb strong{overflow:hidden;text-overflow:ellipsis}
+.topbar-controls{flex-shrink:0}
+.app-sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.app-sidebar>:not(.sidebar-bottom){flex-shrink:0}
+.sidebar-close,.sidebar-search,.nav-scrim{display:none}
+.mobile-search-form{display:grid;gap:14px}.mobile-search-form label{font-size:13px}.mobile-search-form .search-input{width:100%;min-width:0}.mobile-search-form>.btn{justify-self:start}
+.study-notebook-toolbar{flex-wrap:wrap}
+.study-notebook-toolbar>.study-search-wrap{flex:1 1 180px;min-width:0}
+.manage-page>*{min-width:0}
+.table-wrap{position:relative;min-width:0;max-width:100%;overscroll-behavior-x:contain}
+.manage-tabs{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.manage-tabs>button{flex-shrink:0;min-height:44px}
+.app-dialog{max-height:calc(100dvh - 32px);overscroll-behavior:contain;scrollbar-gutter:stable}
+.dialog-heading{gap:12px}
+.dialog-heading h2{min-width:0;overflow-wrap:anywhere}
+.dialog-heading>[data-modal-close]{flex-shrink:0;min-width:44px;min-height:44px}
+.dialog-content{overflow-wrap:anywhere}
+.dialog-content :is(img,video,iframe){max-width:100%}
+.study-source,.study-related>button{overflow-wrap:anywhere}
+.study-period-tabs,.study-timeline-scroll,.study-graph-scroll,.museum-filmstrip{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.study-period-tabs{scroll-padding-inline:4px}
+.study-period-tab{scroll-snap-align:start}
+.museum-exhibit>*,.museum-media-caption>*,.museum-story>*{min-width:0}
+.museum-media-actions{flex-shrink:1}
+.museum-story,.museum-media-caption{overflow-wrap:anywhere}
+@media(max-width:1020px){
+  /* A plain 1fr track inherited its media's minimum content width and clipped the story. */
+  .museum-exhibit{grid-template-columns:minmax(0,1fr)}
+  .study-notebook-banner{flex-wrap:wrap}
+  .study-notebook-banner>div:nth-child(2){flex:1 1 220px;min-width:0}
+}
+@media(min-width:681px) and (max-width:1100px){
+  .study-bookmark-grid,.study-notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  body.nav-open{overflow:hidden}
+  .app-topbar,body:is([data-page=index],[data-page=museum]) .app-topbar{padding-inline:max(12px,env(safe-area-inset-left));gap:6px}
+  .topbar-breadcrumb{flex:1;overflow:hidden;gap:0;margin:0;font-size:10px}
+  .topbar-controls{gap:0}
+  .app-topbar :is(.mobile-menu,.demo-trigger,.motion-toggle,.profile-trigger),.topbar-controls>.btn-icon[data-theme-toggle]{width:44px;height:44px;min-width:44px;min-height:44px;justify-content:center}
+  .demo-trigger,.motion-toggle{border-color:transparent;background:transparent}
+  .demo-trigger>svg:first-child,.motion-toggle>svg{width:18px;height:18px}
+  .profile-trigger .avatar{width:34px;height:34px}
+  .app-sidebar,body:is([data-page=index],[data-page=museum]) .app-sidebar{width:min(300px,calc(100vw - 44px));max-height:100dvh;padding:24px 18px calc(24px + env(safe-area-inset-bottom));z-index:60}
+  .sidebar-close{display:inline-grid;position:absolute;top:17px;right:9px;width:44px;height:44px}
+  .app-sidebar .brand{padding-right:30px}
+  .sidebar-search{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;margin:0 0 19px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);color:var(--ink);font-size:12px;text-align:left}
+  .nav-scrim:not([hidden]){display:block;position:fixed;inset:0;z-index:55;border:0;border-radius:0;background:#04090baa;backdrop-filter:blur(3px)}
+  .main-content{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px}
+  .museum :is(select,.museum-jump select),.museum-history-assistant-body input{font-size:16px}
+  /* Preserve the full historical photograph on a narrow screen. */
+  .museum .museum-visual-media>img,.museum .museum-visual-media:hover>img{object-fit:contain;animation:none;transform:none}
+  .study-search-wrap{min-width:0}
+  .study-view-switch>button,.helper-modes button,.study-filter-tab{min-height:44px}
+  .study-period-tabs{scroll-snap-type:x proximity}
+  .study-period-tab{min-height:88px}
+  .study-period-tab strong{font-size:12px;line-height:1.6}
+  .study-period-tab span,.study-stop-date,.study-stop-link{font-size:11px}
+  .study-stop-card p,.study-timeline-summary p:not(.eyebrow),.study-gallery-tile-copy>p:not(.eyebrow),.study-learning-callout p{font-size:13px;line-height:1.8}
+  .study-gallery-tile-copy h3{font-size:15px}
+  .study-gallery-tile-copy>small,.study-gallery-tile-copy .eyebrow{font-size:11px}
+  .app-dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+  .dialog-heading{padding:14px 16px}
+  .dialog-heading h2{font-size:23px;max-width:none}
+  .dialog-content{padding:18px 16px}
+  .dialog-actions{flex-wrap:wrap}
+  .dialog-actions .btn,.study-detail-actions .btn{white-space:normal;text-align:center}
+  .study-detail-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .learning-helper{padding:16px}
+  .helper-modes{gap:6px}
+  .helper-output{font-size:13px}
+  .study-source{font-size:12px}
+}
+@media(max-width:380px){
+  .main-content{padding-inline:16px}
+  .study-page-heading h1,.page-heading h1{font-size:34px}
+  .study-timeline-toolbar{padding:13px}
+  .study-view-switch{max-width:100%}
+  .study-view-switch>button{white-space:normal;line-height:1.5}
+  .study-notebook-toolbar .study-view-switch{flex-wrap:wrap}
+  .study-notebook-toolbar .study-view-switch>button{flex-basis:100%}
+  .museum-prev-next>span{display:none}
+  .museum-exhibit-controls{grid-template-columns:auto minmax(0,1fr) 44px}
+  .museum-reading p,.museum-source-note{overflow-wrap:anywhere}
+  .museum-story-number{gap:8px;flex-wrap:wrap}
+}
+@media(max-height:600px) and (min-width:761px){
+  .app-sidebar{padding-top:16px;padding-bottom:16px}
+  .sidebar-bottom{padding-top:16px}
+  .sidebar-note{display:none}
+}

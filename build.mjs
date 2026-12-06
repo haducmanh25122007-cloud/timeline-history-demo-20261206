@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { routes } from "./js/routes.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const {version} = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 const html = (title, page) => `<!doctype html>
 <html lang="vi" data-theme="dark">
 <head>
@@ -22,15 +23,15 @@ const html = (title, page) => `<!doctype html>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/PlayfairDisplay.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./assets/fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./css/style.css?v=3.0.0">
-  <link rel="stylesheet" href="./css/student.css?v=3.0.0">
-  <link rel="stylesheet" href="./css/manage.css?v=3.0.0">
-  <link rel="stylesheet" href="./css/editorial.css?v=3.0.0">
-  <link rel="stylesheet" href="./css/museum.css?v=3.0.0">
-  <link rel="stylesheet" href="./css/insights.css?v=3.0.0">
-  <link rel="stylesheet" href="./css/visual-system.css?v=3.0.0">
-  <link rel="stylesheet" href="./css/motion.css?v=3.0.0">
-  <script type="module" src="./js/app.js?v=3.0.0"></script>
+  <link rel="stylesheet" href="./css/style.css?v=${version}">
+  <link rel="stylesheet" href="./css/student.css?v=${version}">
+  <link rel="stylesheet" href="./css/manage.css?v=${version}">
+  <link rel="stylesheet" href="./css/editorial.css?v=${version}">
+  <link rel="stylesheet" href="./css/museum.css?v=${version}">
+  <link rel="stylesheet" href="./css/insights.css?v=${version}">
+  <link rel="stylesheet" href="./css/visual-system.css?v=${version}">
+  <link rel="stylesheet" href="./css/motion.css?v=${version}">
+  <script type="module" src="./js/app.js?v=${version}"></script>
 </head>
 <body data-page="${page}">
   <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
@@ -49,6 +50,17 @@ for (const name of ["assets", "css", "js"])
   await cp(path.join(root, name), path.join(destination, name), {
     recursive: true,
   });
+// Version the entire ES module graph, including children of the entrypoint.
+// A changed HTML script query alone leaves cached child modules stale on Pages.
+for (const entry of await readdir(path.join(destination, 'js'))) {
+  if (!entry.endsWith('.js')) continue;
+  const file = path.join(destination, 'js', entry);
+  const source = await readFile(file, 'utf8');
+  const revised = source
+    .replace(/(\bfrom\s*['"])(\.{1,2}\/[^'"?]+\.js)(?:\?[^'"]*)?(['"])/g, `$1$2?v=${version}$3`)
+    .replace(/(\bimport\s*\(\s*['"])(\.{1,2}\/[^'"?]+\.js)(?:\?[^'"]*)?(['"])/g, `$1$2?v=${version}$3`);
+  await writeFile(file, revised);
+}
 for (const route of routes)
   await cp(
     path.join(root, `${route.id}.html`),
@@ -76,6 +88,7 @@ async function count(dir) {
 }
 await count(root);
 const report = {
+  version,
   routes: routes.length,
   events: db.events.length,
   questions: db.quizQuestions.length,

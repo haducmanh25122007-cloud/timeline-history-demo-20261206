@@ -3,6 +3,8 @@
  * All mutations stay inside this browser. This module never sends submissions
  * to a school, LMS, teacher account, or a remote API.
  */
+import { upgradeCatalog } from './catalog-upgrade.js';
+
 const DATABASE_KEY = 'timeline-demo-database-v1';
 const SESSION_KEY = 'timeline-demo-session-v1';
 const MODE_KEY = 'timeline-demo-mode-v1';
@@ -242,14 +244,21 @@ async function init() {
   if (database) return clone(database);
   if (initPromise) return initPromise;
   initPromise = (async () => {
-    const response = await fetch(new URL('../assets/data/seed.json', import.meta.url));
+    const response = await fetch(new URL('../assets/data/seed.json?v=4.0.0', import.meta.url), { cache: 'no-cache' });
     if (!response.ok) fail('Không tìm thấy dữ liệu mẫu. Hãy chạy trang bằng máy chủ HTTP.', 'SEED_LOAD_ERROR');
     seedDatabase = validateDatabase(await response.json());
     const stored = safeRead(DATABASE_KEY);
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        database = validateDatabase(parsed);
+        const previous = validateDatabase(parsed);
+        database = previous;
+        try {
+          database = validateDatabase(await upgradeCatalog(previous, seedDatabase));
+        } catch (upgradeError) {
+          // A catalog failure must never erase an existing learner workspace.
+          console.warn('TimeLine giữ nguyên dữ liệu học tập:', upgradeError.message);
+        }
       } catch (error) {
         console.warn('TimeLine khôi phục dữ liệu mẫu:', error.message);
         database = clone(seedDatabase);

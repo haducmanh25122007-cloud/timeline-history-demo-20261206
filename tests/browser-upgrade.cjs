@@ -21,7 +21,7 @@ const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.previ
     await go('index.html');
     await page.getByRole('heading',{name:'Lịch sử, từ một góc nhìn khác.'}).waitFor();
     await page.locator('.ed-hero-photo').evaluate(img=>img.decode());
-    assert.equal(await page.locator('.ed-chapter').count(),8);
+    assert.equal(await page.locator('.ed-chapter').count(),13);
     assert.equal(await page.locator('.ed-footer').getByRole('link',{name:'CC BY-SA 3.0'}).count(),1);
     await width('home desktop');
     await page.screenshot({path:path.join(out,'home-desktop.png')});
@@ -62,7 +62,7 @@ const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.previ
     await page.locator('.museum-exhibit').waitFor();
     assert.notEqual(new URL(page.url()).searchParams.get('event'),before);
     checks.push({label:'museum keyboard, graph, compare, 14s autoplay and URL reload',pass:true});
-    assert.match(await page.locator('[data-museum-media-label]').textContent(), /Đồ họa minh họa/);
+    assert.match(await page.locator('[data-museum-media-label]').textContent(), /Ảnh|Tranh|Bản đồ|Đồ họa/);
     assert.match(await page.locator('.museum-footnote').innerText(), /Ảnh và phim có nguồn/);
     assert.doesNotMatch(await page.locator('[data-museum-credit]').innerText(), /Ngọ Môn/);
     await page.getByRole('button',{name:'Bản demo',exact:true}).click();
