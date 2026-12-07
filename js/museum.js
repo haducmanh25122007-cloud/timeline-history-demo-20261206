@@ -1,11 +1,21 @@
 import { formatHistoricalYear } from './history.js';
-import { exhibitionEvents, displayDate, constellation, comparePair, safeSource, isExhibited } from './museum-model.js';
+import {
+  exhibitionEvents,
+  resolveExhibitionSelection,
+  displayDate,
+  constellation,
+  comparePair,
+  safeSource,
+  isExhibited,
+} from './museum-model.js';
 import { searchCommonsMedia } from './commons-media.js';
 import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt } from './event-media.js';
 import { groundedHistoryAnswer } from './history-assistant.js';
 import { eventVideo } from './curated-video.js';
 
 const STORAGE_KEY = 'timeline-museum-v2';
+const AUTOPLAY_DELAY_MS = 14000;
+const IMAGE_PRELOAD_TIMEOUT_MS = 12000;
 const MODES = [
   ['exhibit', 'Triển lãm', 'image'],
   ['stars', 'Chòm sao sự kiện', 'network'],
@@ -13,32 +23,42 @@ const MODES = [
 ];
 
 function readState() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
-  catch { return {}; }
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+  } catch {
+    return {};
+  }
 }
 
 export async function renderMuseum(ctx) {
   const { root, api, ui } = ctx;
-  const e = ui.escape;
+  const escapeHtml = ui.escape;
   const [allEvents, rawPeriods, allLinks] = await Promise.all([
-    api.list('events'), api.list('periods'), api.list('causalityLinks'), loadMediaManifest(),
+    api.list('events'),
+    api.list('periods'),
+    api.list('causalityLinks'),
+    loadMediaManifest(),
   ]);
   const events = exhibitionEvents(allEvents);
   const periods = rawPeriods.filter(isExhibited);
   const links = allLinks.filter(isExhibited);
   const user = api.currentUser();
   if (!events.length) {
-    root.innerHTML = ui.empty('Phòng triển lãm đang được chuẩn bị', 'Chưa có sự kiện đã xuất bản để trưng bày.', '<a href="./settings.html" class="btn btn-secondary">Kiểm tra dữ liệu demo</a>');
+    root.innerHTML = ui.empty(
+      'Phòng triển lãm đang được chuẩn bị',
+      'Chưa có sự kiện đã xuất bản để trưng bày.',
+      '<a href="./settings.html" class="btn btn-secondary">Kiểm tra dữ liệu demo</a>',
+    );
     return;
   }
   const stored = readState();
   const params = new URLSearchParams(location.search);
-  const requestedEvent = events.find((item) => item.id === params.get('event'));
-  const requestedPeriod = params.get('period') ?? requestedEvent?.periodId ?? stored.period;
-  let period = requestedPeriod === 'all' || requestedPeriod === '' ? '' : periods.some((item) => item.id === requestedPeriod) ? requestedPeriod : periods.find((item) => item.id === 'p4')?.id || periods[0]?.id || '';
-  let filtered = exhibitionEvents(events, period);
-  if (!filtered.length) { period = ''; filtered = events; }
-  let selectedId = filtered.some((item) => item.id === requestedEvent?.id) ? requestedEvent.id : filtered.some((item) => item.id === stored.event) ? stored.event : filtered[0].id;
+  let { period, filtered, selectedId } = resolveExhibitionSelection(events, periods, {
+    eventId: params.get('event'),
+    periodId: params.get('period'),
+    storedPeriodId: stored.period,
+    storedEventId: stored.event,
+  });
   let mode = MODES.some(([id]) => id === params.get('mode')) ? params.get('mode') : 'exhibit';
   let compareLeft = selectedId;
   let compareRight = filtered.find((item) => item.id !== compareLeft)?.id || '';
@@ -51,7 +71,8 @@ export async function renderMuseum(ctx) {
   const signal = control.signal;
   let stageControl = new AbortController();
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-  const reducedMotion = () => motionQuery.matches || document.body.classList.contains('reduce-motion');
+  const reducedMotion = () =>
+    motionQuery.matches || document.body.classList.contains('reduce-motion');
   let sceneKey = '';
   let sceneDirection = 1;
   let sceneAnimations = [];
@@ -68,7 +89,7 @@ export async function renderMuseum(ctx) {
       </header>
       <div class="museum-console">
         <div class="museum-mode-tabs" role="tablist" aria-label="Góc nhìn bảo tàng"><span class="museum-tab-indicator" aria-hidden="true"></span>${MODES.map(([id, label, icon], index) => `<button role="tab" id="museum-tab-${id}" aria-label="${label}" aria-controls="museum-stage" data-mode="${id}"><small aria-hidden="true">0${index + 1}</small>${ui.icon(icon, 17)}<span>${label}</span></button>`).join('')}</div>
-        <label class="museum-period"><span>GIAI ĐOẠN</span><select aria-label="Giai đoạn triển lãm" data-museum-period><option value="">Toàn bộ bộ sưu tập</option>${periods.map((item) => `<option value="${e(item.id)}" ${item.id === period ? 'selected' : ''}>${e(item.name)}</option>`).join('')}</select></label>
+        <label class="museum-period"><span>GIAI ĐOẠN</span><select aria-label="Giai đoạn triển lãm" data-museum-period><option value="">Toàn bộ bộ sưu tập</option>${periods.map((item) => `<option value="${escapeHtml(item.id)}" ${item.id === period ? 'selected' : ''}>${escapeHtml(item.name)}</option>`).join('')}</select></label>
       </div>
       <div id="museum-stage" class="museum-stage" role="tabpanel" tabindex="0"></div>
       <details class="museum-history-assistant"><summary><span><strong>Tra cứu học liệu cục bộ</strong><small>Tìm trong ${events.length} hồ sơ · không cần khóa API</small></span>${ui.icon('search', 17)}</summary><div class="museum-history-assistant-body"><p>Phần tra cứu này lấy trích đoạn đã biên tập, không sinh câu trả lời bằng AI. Để trò chuyện và nhờ giải thích bài, mở Trợ lý TimeLine.</p><button class="museum-button" type="button" data-museum-ask-ai>${ui.icon('sparkles', 16)}Hỏi AI về hồ sơ đang xem</button><form data-history-assistant-form><label class="museum-sr-only" for="museum-history-question">Câu hỏi lịch sử</label><input id="museum-history-question" name="question" maxlength="180" placeholder="Ví dụ: Apollo 11 đã mở ra điều gì?" required><button class="museum-button" type="submit">Tra cứu ${ui.icon('arrow', 15)}</button></form><div class="museum-history-answer" data-history-answer aria-live="polite"></div></div></details>
@@ -78,8 +99,16 @@ export async function renderMuseum(ctx) {
     </section>`;
   const museum = root.querySelector('.museum');
   const stage = root.querySelector('#museum-stage');
-  const announce = (text) => { root.querySelector('.museum-announcement').textContent = text; };
-  const on = (element, type, listener) => element?.addEventListener(type, listener, { signal: element instanceof Node && element !== stage && stage.contains(element) ? stageControl.signal : signal });
+  const announce = (text) => {
+    root.querySelector('.museum-announcement').textContent = text;
+  };
+  // Stage controls are replaced on each draw; page controls live until cleanup.
+  const on = (element, type, listener) => {
+    const isStageControl = element instanceof Node && element !== stage && stage.contains(element);
+    element?.addEventListener(type, listener, {
+      signal: isStageControl ? stageControl.signal : signal,
+    });
+  };
   on(root.querySelector('[data-history-assistant-form]'), 'submit', (submitEvent) => {
     submitEvent.preventDefault();
     const form = submitEvent.currentTarget;
@@ -87,21 +116,42 @@ export async function renderMuseum(ctx) {
     const result = groundedHistoryAnswer(question, events);
     const output = root.querySelector('[data-history-answer]');
     if (!output) return;
-    output.innerHTML = `<p>${e(result.note)}</p>${result.matches.length ? `<ol>${result.matches.map(({ event, source }) => `<li><strong>${e(event.name)} · ${e(displayDate(event))}</strong><p>${e(event.description || 'Hồ sơ chưa có diễn biến.')}</p>${event.context ? `<p><span>Bối cảnh:</span> ${e(event.context)}</p>` : ''}${event.significance ? `<p><span>Ý nghĩa:</span> ${e(event.significance)}</p>` : ''}${source ? `<a href="${e(source)}" target="_blank" rel="noopener noreferrer">${e(event.sourceLabel || 'Mở nguồn tham khảo')}</a>` : '<span>Chưa có đường dẫn HTTPS trong hồ sơ này.</span>'}</li>`).join('')}</ol>` : ''}`;
+    output.innerHTML = `<p>${escapeHtml(result.note)}</p>${result.matches.length ? `<ol>${result.matches.map(({ event, source }) => `<li><strong>${escapeHtml(event.name)} · ${escapeHtml(displayDate(event))}</strong><p>${escapeHtml(event.description || 'Hồ sơ chưa có diễn biến.')}</p>${event.context ? `<p><span>Bối cảnh:</span> ${escapeHtml(event.context)}</p>` : ''}${event.significance ? `<p><span>Ý nghĩa:</span> ${escapeHtml(event.significance)}</p>` : ''}${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(event.sourceLabel || 'Mở nguồn tham khảo')}</a>` : '<span>Chưa có đường dẫn HTTPS trong hồ sơ này.</span>'}</li>`).join('')}</ol>` : ''}`;
   });
   const selected = () => filtered.find((event) => event.id === selectedId) || filtered[0];
   on(root.querySelector('[data-museum-ask-ai]'), 'click', () => {
     const event = selected();
     if (!event) return;
-    document.dispatchEvent(new CustomEvent('timeline:ask-ai', { detail:{ question:`Giải thích bối cảnh và ý nghĩa của sự kiện “${event.name}”.`, eventId:event.id } }));
+    document.dispatchEvent(
+      new CustomEvent('timeline:ask-ai', {
+        detail: {
+          question: `Giải thích bối cảnh và ý nghĩa của sự kiện “${event.name}”.`,
+          eventId: event.id,
+        },
+      }),
+    );
   });
   const currentPeriod = () => periods.find((item) => item.id === period);
-  const isComplete = (id) => progress.some((item) => item.userId === user?.id && item.eventId === id && item.completed && item.status !== 'archived');
-  const isSaved = (id) => bookmarks.some((item) => item.userId === user?.id && item.eventId === id && item.status !== 'archived');
+  const isComplete = (id) =>
+    progress.some(
+      (item) =>
+        item.userId === user?.id &&
+        item.eventId === id &&
+        item.completed &&
+        item.status !== 'archived',
+    );
+  const isSaved = (id) =>
+    bookmarks.some(
+      (item) => item.userId === user?.id && item.eventId === id && item.status !== 'archived',
+    );
 
   function syncTabIndicator() {
     const consoleBar = root.querySelector('.museum-console');
-    if (consoleBar && !destroyed) museum.style.setProperty('--museum-console-height', `${Math.ceil(consoleBar.getBoundingClientRect().height)}px`);
+    if (consoleBar && !destroyed)
+      museum.style.setProperty(
+        '--museum-console-height',
+        `${Math.ceil(consoleBar.getBoundingClientRect().height)}px`,
+      );
     const tab = root.querySelector('[data-mode][aria-selected="true"]');
     const indicator = root.querySelector('.museum-tab-indicator');
     if (!tab || !indicator || destroyed) return;
@@ -121,31 +171,92 @@ export async function renderMuseum(ctx) {
     if (!changed || reducedMotion() || !stage.animate) return;
     const play = (element, keyframes, options = {}) => {
       if (!element?.animate) return;
-      sceneAnimations.push(element.animate(keyframes, { duration: 720, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards', ...options }));
+      sceneAnimations.push(
+        element.animate(keyframes, {
+          duration: 720,
+          easing: 'cubic-bezier(.22,1,.36,1)',
+          fill: 'backwards',
+          ...options,
+        }),
+      );
     };
-    play(stage, [{ opacity: .18 }, { opacity: 1 }], { duration: 460 });
-    play(stage.querySelector('.museum-visual img'), [{ transform: 'scale(1.075)' }, { transform: 'scale(1)' }], { duration: 1600 });
-    play(stage.querySelector('.museum-visual-year'), [{ opacity: 0, transform: `translateX(${sceneDirection * 42}px)` }, { opacity: 1, transform: 'translateX(0)' }], { duration: 1100, delay: 70 });
-    const story = stage.querySelector('.museum-story') || stage.querySelector('.museum-star-detail');
-    if (story) [...story.children].slice(0, 11).forEach((element, index) => {
-      play(element, [{ opacity: 0, transform: `translateY(${20 + index % 3 * 3}px)` }, { opacity: 1, transform: 'translateY(0)' }], { delay: 90 + index * 48, duration: 760 });
-    });
-    stage.querySelectorAll('.museum-compare-card,.museum-compare-insights>div,.museum-comparison-note').forEach((element, index) => {
-      play(element, [{ opacity: 0, transform: `translateY(${25 + index % 2 * 8}px)` }, { opacity: 1, transform: 'translateY(0)' }], { delay: Math.min(index * 85, 400), duration: 880 });
-    });
+    play(stage, [{ opacity: 0.18 }, { opacity: 1 }], { duration: 460 });
+    play(
+      stage.querySelector('.museum-visual img'),
+      [{ transform: 'scale(1.075)' }, { transform: 'scale(1)' }],
+      { duration: 1600 },
+    );
+    play(
+      stage.querySelector('.museum-visual-year'),
+      [
+        { opacity: 0, transform: `translateX(${sceneDirection * 42}px)` },
+        { opacity: 1, transform: 'translateX(0)' },
+      ],
+      { duration: 1100, delay: 70 },
+    );
+    const story =
+      stage.querySelector('.museum-story') || stage.querySelector('.museum-star-detail');
+    if (story)
+      [...story.children].slice(0, 11).forEach((element, index) => {
+        play(
+          element,
+          [
+            { opacity: 0, transform: `translateY(${20 + (index % 3) * 3}px)` },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { delay: 90 + index * 48, duration: 760 },
+        );
+      });
+    stage
+      .querySelectorAll('.museum-compare-card,.museum-compare-insights>div,.museum-comparison-note')
+      .forEach((element, index) => {
+        play(
+          element,
+          [
+            { opacity: 0, transform: `translateY(${25 + (index % 2) * 8}px)` },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { delay: Math.min(index * 85, 400), duration: 880 },
+        );
+      });
     stage.querySelectorAll('.museum-edge').forEach((path, index) => {
       const length = path.getTotalLength?.() || 800;
-      play(path, [{ strokeDasharray: `${length}`, strokeDashoffset: `${length}`, opacity: .1 }, { strokeDasharray: `${length}`, strokeDashoffset: '0', opacity: 1 }], { delay: index * 35 + 220, duration: 1300 });
+      play(
+        path,
+        [
+          { strokeDasharray: `${length}`, strokeDashoffset: `${length}`, opacity: 0.1 },
+          { strokeDasharray: `${length}`, strokeDashoffset: '0', opacity: 1 },
+        ],
+        { delay: index * 35 + 220, duration: 1300 },
+      );
     });
-    stage.querySelectorAll('.museum-node').forEach((node, index) => play(node, [{ opacity: 0 }, { opacity: 1 }], { delay: index * 34, duration: 600 }));
-    stage.querySelectorAll('.museum-orbit').forEach((orbit, index) => play(orbit, [{ opacity: 0, strokeDashoffset: '120' }, { opacity: 1, strokeDashoffset: '0' }], { duration: 1800, delay: index * 100 }));
+    stage
+      .querySelectorAll('.museum-node')
+      .forEach((node, index) =>
+        play(node, [{ opacity: 0 }, { opacity: 1 }], { delay: index * 34, duration: 600 }),
+      );
+    stage.querySelectorAll('.museum-orbit').forEach((orbit, index) =>
+      play(
+        orbit,
+        [
+          { opacity: 0, strokeDashoffset: '120' },
+          { opacity: 1, strokeDashoffset: '0' },
+        ],
+        { duration: 1800, delay: index * 100 },
+      ),
+    );
   }
 
   function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ period, event: selectedId })); } catch { /* Storage is optional for viewing. */ }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ period, event: selectedId }));
+    } catch {
+      /* Storage is optional for viewing. */
+    }
     const url = new URL(location.href);
     url.searchParams.set('period', period || 'all');
-    if (filtered.length) url.searchParams.set('event', selectedId); else url.searchParams.delete('event');
+    if (filtered.length) url.searchParams.set('event', selectedId);
+    else url.searchParams.delete('event');
     url.searchParams.set('mode', mode);
     history.replaceState(null, '', url.href);
   }
@@ -174,7 +285,10 @@ export async function renderMuseum(ctx) {
     clearTimeout(timer);
     if (!playing || destroyed || document.hidden) return;
     timer = setTimeout(() => {
-      if (!root.isConnected) { cleanup(); return; }
+      if (!root.isConnected) {
+        cleanup();
+        return;
+      }
       const index = filtered.findIndex((event) => event.id === selectedId);
       if (index >= filtered.length - 1) {
         pause();
@@ -184,25 +298,31 @@ export async function renderMuseum(ctx) {
       selectedId = filtered[index + 1].id;
       draw();
       schedule();
-    }, 14000);
+    }, AUTOPLAY_DELAY_MS);
   }
 
   function sourceMarkup(event) {
     const source = safeSource(event.source);
-    return `${source ? `<a class="museum-source" href="${e(source)}" target="_blank" rel="noopener noreferrer">${ui.icon('external-link', 14)} ${e(event.sourceLabel || 'Mở nguồn tham khảo')}</a>` : '<span class="museum-source">Chưa có đường dẫn nguồn tham khảo.</span>'}<p class="museum-source-note">${e(event.sourceNote || 'Học liệu tóm lược cho demo. Đối chiếu nguồn trước khi sử dụng chính thức.')}</p>`;
+    return `${source ? `<a class="museum-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${ui.icon('external-link', 14)} ${escapeHtml(event.sourceLabel || 'Mở nguồn tham khảo')}</a>` : '<span class="museum-source">Chưa có đường dẫn nguồn tham khảo.</span>'}<p class="museum-source-note">${escapeHtml(event.sourceNote || 'Học liệu tóm lược cho demo. Đối chiếu nguồn trước khi sử dụng chính thức.')}</p>`;
   }
 
   function actionMarkup(event) {
-    if (!user) return `<a class="museum-button" href="./login.html">${ui.icon('bookmark', 16)} Đăng nhập để lưu hành trình</a>`;
-    return `<button class="museum-button ${isSaved(event.id) ? 'is-selected' : ''}" data-museum-save="${e(event.id)}" aria-pressed="${isSaved(event.id)}">${ui.icon('bookmark', 16)}${isSaved(event.id) ? 'Đã lưu sổ tay' : 'Lưu sổ tay'}</button><button class="museum-button" data-museum-complete="${e(event.id)}" ${isComplete(event.id) ? 'disabled' : ''}>${ui.icon('check', 16)}${isComplete(event.id) ? 'Đã khám phá' : 'Đánh dấu đã học'}</button>`;
+    if (!user)
+      return `<a class="museum-button" href="./login.html">${ui.icon('bookmark', 16)} Đăng nhập để lưu hành trình</a>`;
+    return `<button class="museum-button ${isSaved(event.id) ? 'is-selected' : ''}" data-museum-save="${escapeHtml(event.id)}" aria-pressed="${isSaved(event.id)}">${ui.icon('bookmark', 16)}${isSaved(event.id) ? 'Đã lưu sổ tay' : 'Lưu sổ tay'}</button><button class="museum-button" data-museum-complete="${escapeHtml(event.id)}" ${isComplete(event.id) ? 'disabled' : ''}>${ui.icon('check', 16)}${isComplete(event.id) ? 'Đã khám phá' : 'Đánh dấu đã học'}</button>`;
   }
 
   function eventOptions(chosen) {
-    return filtered.map((event) => `<option value="${e(event.id)}" ${event.id === chosen ? 'selected' : ''}>${e(displayDate(event))} · ${e(event.name)}</option>`).join('');
+    return filtered
+      .map(
+        (event) =>
+          `<option value="${escapeHtml(event.id)}" ${event.id === chosen ? 'selected' : ''}>${escapeHtml(displayDate(event))} · ${escapeHtml(event.name)}</option>`,
+      )
+      .join('');
   }
 
   function eventCopy(event, compact = false) {
-    return `<p class="museum-kicker">${e(event.location || 'HỒ SƠ SỰ KIỆN')} / ${e(displayDate(event))}</p><h2>${e(event.name)}</h2><p class="museum-lead">${e(event.description)}</p>${!compact && event.context ? `<section class="museum-reading"><h3>Bối cảnh</h3><p>${e(event.context)}</p></section>` : ''}${event.significance ? `<section class="museum-reading museum-insight"><h3>Điều gì đã thay đổi?</h3><p>${e(event.significance)}</p></section>` : ''}${event.people?.length ? `<div class="museum-people">${event.people.map((person) => `<span>${e(person)}</span>`).join('')}</div>` : ''}${sourceMarkup(event)}`;
+    return `<p class="museum-kicker">${escapeHtml(event.location || 'HỒ SƠ SỰ KIỆN')} / ${escapeHtml(displayDate(event))}</p><h2>${escapeHtml(event.name)}</h2><p class="museum-lead">${escapeHtml(event.description)}</p>${!compact && event.context ? `<section class="museum-reading"><h3>Bối cảnh</h3><p>${escapeHtml(event.context)}</p></section>` : ''}${event.significance ? `<section class="museum-reading museum-insight"><h3>Điều gì đã thay đổi?</h3><p>${escapeHtml(event.significance)}</p></section>` : ''}${event.people?.length ? `<div class="museum-people">${event.people.map((person) => `<span>${escapeHtml(person)}</span>`).join('')}</div>` : ''}${sourceMarkup(event)}`;
   }
 
   async function loadExhibitMedia(event, { search = false } = {}) {
@@ -223,61 +343,87 @@ export async function renderMuseum(ctx) {
         videoSource.hidden = false;
       }
       const note = stage.querySelector('[data-museum-film-note]');
-      if (note) { note.textContent = film.caption; note.hidden = false; }
+      if (note) {
+        note.textContent = film.caption;
+        note.hidden = false;
+      }
       if (film.type === 'external') {
-        if (externalVideo) { externalVideo.href = film.source; externalVideo.hidden = false; }
+        if (externalVideo) {
+          externalVideo.href = film.source;
+          externalVideo.hidden = false;
+        }
       } else if (videoButton && (film.url || film.type === 'youtube')) {
-        if (film.type === 'youtube' && /^[a-zA-Z0-9_-]{11}$/.test(film.youtubeId || '')) videoButton.dataset.youtubeId = film.youtubeId;
+        if (film.type === 'youtube' && /^[a-zA-Z0-9_-]{11}$/.test(film.youtubeId || ''))
+          videoButton.dataset.youtubeId = film.youtubeId;
         else if (film.url) videoButton.dataset.mediaUrl = film.url;
         videoButton.textContent = 'Xem phim tư liệu';
         videoButton.hidden = false;
       }
     }
     if (!image || !label || !credit) return;
-    const isCurrent = () => !destroyed && !mediaSignal.aborted && requestId === mediaRequestId && selectedId === event.id && mode === 'exhibit' && image.isConnected;
+    const isCurrent = () =>
+      !destroyed &&
+      !mediaSignal.aborted &&
+      requestId === mediaRequestId &&
+      selectedId === event.id &&
+      mode === 'exhibit' &&
+      image.isConnected;
     const showFallback = () => {
       image.src = './assets/archive.svg';
       image.alt = `Đồ họa minh họa cho ${event.name}; chưa phải ảnh tư liệu xác minh.`;
       label.textContent = 'Đồ họa minh họa · không phải ảnh tư liệu';
-      credit.textContent = event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.';
+      credit.textContent =
+        event.mediaLabel ||
+        'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.';
       if (sourceLink) sourceLink.hidden = true;
     };
-    const preloadImage = url => new Promise(resolve => {
-      const preload = new Image();
-      let settled = false;
-      const finish = loaded => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timeout);
-        preload.onload = preload.onerror = null;
-        mediaSignal.removeEventListener('abort', cancel);
-        if (!loaded) preload.src = '';
-        resolve(loaded);
-      };
-      const cancel = () => finish(false);
-      const timeout = setTimeout(cancel, 12000);
-      preload.onload = () => finish(preload.naturalWidth > 0);
-      preload.onerror = cancel;
-      mediaSignal.addEventListener('abort', cancel, { once:true });
-      if (mediaSignal.aborted) cancel();
-      else preload.src = url;
-    });
+    const preloadImage = (url) =>
+      new Promise((resolve) => {
+        const preload = new Image();
+        let settled = false;
+        const finish = (loaded) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          preload.onload = preload.onerror = null;
+          mediaSignal.removeEventListener('abort', cancel);
+          if (!loaded) preload.src = '';
+          resolve(loaded);
+        };
+        const cancel = () => finish(false);
+        const timeout = setTimeout(cancel, IMAGE_PRELOAD_TIMEOUT_MS);
+        preload.onload = () => finish(preload.naturalWidth > 0);
+        preload.onerror = cancel;
+        mediaSignal.addEventListener('abort', cancel, { once: true });
+        if (mediaSignal.aborted) cancel();
+        else preload.src = url;
+      });
     label.textContent = 'Đồ họa minh họa · không phải ảnh tư liệu';
-    credit.textContent = event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.';
-    const query = event.mediaQuery || [event.name, event.location, event.year].filter(Boolean).join(' ');
+    credit.textContent =
+      event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.';
+    const query =
+      event.mediaQuery || [event.name, event.location, event.year].filter(Boolean).join(' ');
     const curated = curatedEventMedia(event);
     if (curated) {
       image.src = curated.url;
       image.alt = curated.caption;
-      image.addEventListener('error', showFallback, { once:true, signal:mediaSignal });
+      image.addEventListener('error', showFallback, { once: true, signal: mediaSignal });
       label.textContent = `${curated.contextual ? 'CÙNG CHỦ ĐỀ · ' : ''}${curated.kind} · ${curated.license}`;
       credit.textContent = `${curated.caption} · ${curated.author}`;
-      if (sourceLink) { sourceLink.href = curated.source; sourceLink.textContent = 'Nguồn ảnh & giấy phép'; sourceLink.hidden = false; }
+      if (sourceLink) {
+        sourceLink.href = curated.source;
+        sourceLink.textContent = 'Nguồn ảnh & giấy phép';
+        sourceLink.hidden = false;
+      }
     }
     if (search && query) {
       let still = mediaCache.get(`image:${event.id}`);
       if (still === undefined) {
-        still = await searchCommonsMedia(query, { kind: 'image', excludeIds: [...usedMediaIds], signal:mediaSignal });
+        still = await searchCommonsMedia(query, {
+          kind: 'image',
+          excludeIds: [...usedMediaIds],
+          signal: mediaSignal,
+        });
         if (!isCurrent()) return;
         mediaCache.set(`image:${event.id}`, still || null);
       }
@@ -286,7 +432,7 @@ export async function renderMuseum(ctx) {
       if (!isCurrent()) return;
       if (still && ready) {
         usedMediaIds.add(still.pageid);
-        image.addEventListener('error', showFallback, { once:true, signal:mediaSignal });
+        image.addEventListener('error', showFallback, { once: true, signal: mediaSignal });
         image.src = still.url;
         image.alt = `${still.description}; tư liệu Wikimedia Commons, không mặc định là ảnh chụp trực tiếp sự kiện.`;
         label.textContent = `Kết quả tra cứu tự động · ${still.license}`;
@@ -301,7 +447,7 @@ export async function renderMuseum(ctx) {
     if (search && !film && event.videoQuery && videoButton) {
       let film = mediaCache.get(`video:${event.id}`);
       if (film === undefined) {
-        film = await searchCommonsMedia(event.videoQuery, { kind: 'video', signal:mediaSignal });
+        film = await searchCommonsMedia(event.videoQuery, { kind: 'video', signal: mediaSignal });
         if (!isCurrent()) return;
         mediaCache.set(`video:${event.id}`, film || null);
       }
@@ -341,12 +487,12 @@ export async function renderMuseum(ctx) {
       <div class="museum-exhibit">
         <figure class="museum-visual">
           <div class="museum-document-bar"><span>${ui.icon('image', 14)}<b>PHÒNG TƯ LIỆU</b></span><div class="museum-media-actions"><button class="museum-button" type="button" data-museum-video-close hidden>${ui.icon('image', 14)}Về ảnh</button><button class="museum-button" type="button" data-museum-video-open hidden>${ui.icon('play', 14)}Xem phim tư liệu</button><a class="museum-button" data-museum-video-external hidden target="_blank" rel="noopener noreferrer">${ui.icon('play', 14)}Xem phim tại nguồn ${ui.icon('external-link', 13)}</a><button class="museum-button" type="button" data-museum-media-fullscreen aria-label="Phóng ảnh toàn màn hình">${ui.icon('fullscreen', 15)}</button></div></div>
-          <div class="museum-visual-media"><img src="${e(eventImage(event))}" data-museum-media alt="${e(eventImageAlt(event))}" fetchpriority="high"><video data-museum-video controls playsinline preload="none" hidden aria-label="Phim tư liệu cho ${e(event.name)}"></video></div>
-          <figcaption class="museum-media-caption"><div><span class="museum-media-label" data-museum-media-label>Đồ họa minh họa · không phải ảnh tư liệu</span><p data-museum-media-credit>${e(event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.')}</p><a data-museum-media-source hidden target="_blank" rel="noopener noreferrer"></a><p class="museum-film-note" data-museum-film-note hidden></p><a data-museum-video-source hidden target="_blank" rel="noopener noreferrer"></a><details class="museum-search-disclosure"><summary>Tra cứu thêm tư liệu</summary><p>Kết quả tự động từ Wikimedia Commons cần được đối chiếu với hồ sơ đang đọc.</p><button class="museum-button" type="button" data-museum-search-media>Tìm ảnh & phim trên Commons ${ui.icon('search', 13)}</button></details></div></figcaption>
+          <div class="museum-visual-media"><img src="${escapeHtml(eventImage(event))}" data-museum-media alt="${escapeHtml(eventImageAlt(event))}" fetchpriority="high"><video data-museum-video controls playsinline preload="none" hidden aria-label="Phim tư liệu cho ${escapeHtml(event.name)}"></video></div>
+          <figcaption class="museum-media-caption"><div><span class="museum-media-label" data-museum-media-label>Đồ họa minh họa · không phải ảnh tư liệu</span><p data-museum-media-credit>${escapeHtml(event.mediaLabel || 'Ảnh minh họa chung; chưa có tư liệu riêng được xác minh cho hồ sơ này.')}</p><a data-museum-media-source hidden target="_blank" rel="noopener noreferrer"></a><p class="museum-film-note" data-museum-film-note hidden></p><a data-museum-video-source hidden target="_blank" rel="noopener noreferrer"></a><details class="museum-search-disclosure"><summary>Tra cứu thêm tư liệu</summary><p>Kết quả tự động từ Wikimedia Commons cần được đối chiếu với hồ sơ đang đọc.</p><button class="museum-button" type="button" data-museum-search-media>Tìm ảnh & phim trên Commons ${ui.icon('search', 13)}</button></details></div></figcaption>
         </figure>
         <article class="museum-story">
-          <div class="museum-story-number"><span>${e(currentPeriod()?.name || 'BỘ SƯU TẬP MỞ')}</span><span>${String(index + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}</span></div>
-          <p class="museum-scene-year" aria-hidden="true">${e(formatHistoricalYear(event.year))}</p>
+          <div class="museum-story-number"><span>${escapeHtml(currentPeriod()?.name || 'BỘ SƯU TẬP MỞ')}</span><span>${String(index + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}</span></div>
+          <p class="museum-scene-year" aria-hidden="true">${escapeHtml(formatHistoricalYear(event.year))}</p>
           ${eventCopy(event)}
           <div class="museum-actions">${actionMarkup(event)}<a class="museum-text-link" href="./visitor-preview.html?event=${encodeURIComponent(event.id)}">Xem trên trục thời gian ${ui.icon('arrow', 15)}</a></div>
         </article>
@@ -357,7 +503,7 @@ export async function renderMuseum(ctx) {
         <button class="museum-button" data-museum-play aria-pressed="${playing}" ${filtered.length < 2 ? 'disabled' : ''}></button>
       </div>
       <div class="museum-playback ${playing ? 'is-playing' : ''}" aria-hidden="true"><span></span></div>
-      <div class="museum-filmstrip" aria-label="Danh mục sự kiện triển lãm">${filtered.map((item, position) => `<button class="museum-frame ${item.id === event.id ? 'is-current' : ''}" data-museum-frame="${e(item.id)}" ${item.id === event.id ? 'aria-current="true"' : ''}><small>${String(position + 1).padStart(2, '0')}</small><strong>${e(item.year)}</strong><span>${e(item.name)}</span>${isComplete(item.id) ? ui.icon('check', 13) : ''}</button>`).join('')}</div>
+      <div class="museum-filmstrip" aria-label="Danh mục sự kiện triển lãm">${filtered.map((item, position) => `<button class="museum-frame ${item.id === event.id ? 'is-current' : ''}" data-museum-frame="${escapeHtml(item.id)}" ${item.id === event.id ? 'aria-current="true"' : ''}><small>${String(position + 1).padStart(2, '0')}</small><strong>${escapeHtml(item.year)}</strong><span>${escapeHtml(item.name)}</span>${isComplete(item.id) ? ui.icon('check', 13) : ''}</button>`).join('')}</div>
       <p class="museum-instruction">Dùng ← → khi đang ở trong triển lãm để đổi hồ sơ. Trình chiếu tự động: 14 giây mỗi hồ sơ, dừng khi rời tab hoặc đến cuối giai đoạn.</p>`;
     stage.prepend(stage.querySelector('.museum-exhibit-controls'));
     void loadExhibitMedia(event);
@@ -365,12 +511,21 @@ export async function renderMuseum(ctx) {
       const button = clickEvent.currentTarget;
       button.disabled = true;
       button.textContent = 'Đang tra cứu…';
-      try { await loadExhibitMedia(event, { search:true }); }
-      finally { if (button.isConnected) { button.disabled = false; button.textContent = 'Tra cứu lại trên Commons'; announce('Đã tra cứu. Kết quả có sẵn và nguồn được hiển thị cạnh ảnh.'); } }
+      try {
+        await loadExhibitMedia(event, { search: true });
+      } finally {
+        if (button.isConnected) {
+          button.disabled = false;
+          button.textContent = 'Tra cứu lại trên Commons';
+          announce('Đã tra cứu. Kết quả có sẵn và nguồn được hiển thị cạnh ảnh.');
+        }
+      }
     });
     on(stage.querySelector('[data-museum-prev]'), 'click', () => step(-1));
     on(stage.querySelector('[data-museum-next]'), 'click', () => step(1));
-    on(stage.querySelector('[data-museum-jump]'), 'change', (event) => chooseEvent(event.target.value));
+    on(stage.querySelector('[data-museum-jump]'), 'change', (event) =>
+      chooseEvent(event.target.value),
+    );
     on(stage.querySelector('[data-museum-media-fullscreen]'), 'click', async () => {
       const figure = stage.querySelector('.museum-visual');
       if (!figure) return;
@@ -378,11 +533,14 @@ export async function renderMuseum(ctx) {
       try {
         if (document.fullscreenElement === figure) await document.exitFullscreen();
         else if (figure.requestFullscreen) await figure.requestFullscreen();
-      } catch { announce('Không thể mở toàn màn hình trên thiết bị này.'); }
+      } catch {
+        announce('Không thể mở toàn màn hình trên thiết bị này.');
+      }
     });
     const videoError = () => {
       releaseExhibitVideo();
-      const message = 'Không tải được phim tư liệu. Ảnh đã được khôi phục; bạn có thể thử phát lại hoặc mở nguồn phim.';
+      const message =
+        'Không tải được phim tư liệu. Ảnh đã được khôi phục; bạn có thể thử phát lại hoặc mở nguồn phim.';
       announce(message);
       ui.toast(message, 'error');
     };
@@ -415,15 +573,23 @@ export async function renderMuseum(ctx) {
       video.poster = stage.querySelector('[data-museum-media]')?.currentSrc || '';
       video.hidden = false;
       video.load();
-      try { await video.play(); }
-      catch (error) {
+      try {
+        await video.play();
+      } catch (error) {
         if (!video.isConnected || video.hidden || !video.hasAttribute('src')) return;
         if (video.error || error.name === 'NotSupportedError') videoError();
-        else { video.focus(); announce('Phim đã sẵn sàng. Nhấn nút phát trong trình phát để xem.'); }
+        else {
+          video.focus();
+          announce('Phim đã sẵn sàng. Nhấn nút phát trong trình phát để xem.');
+        }
       }
     });
     on(stage.querySelector('[data-museum-play]'), 'click', () => {
-      if (playing) { pause(); announce('Đã dừng trình chiếu.'); return; }
+      if (playing) {
+        pause();
+        announce('Đã dừng trình chiếu.');
+        return;
+      }
       if (filtered.findIndex((item) => item.id === selectedId) === filtered.length - 1) {
         selectedId = filtered[0].id;
         draw();
@@ -433,10 +599,19 @@ export async function renderMuseum(ctx) {
       schedule();
       announce('Đã bật trình chiếu. Mỗi hồ sơ được giữ trong 14 giây.');
     });
-    stage.querySelectorAll('[data-museum-frame]').forEach((button) => on(button, 'click', () => chooseEvent(button.dataset.museumFrame)));
+    stage
+      .querySelectorAll('[data-museum-frame]')
+      .forEach((button) => on(button, 'click', () => chooseEvent(button.dataset.museumFrame)));
     const strip = stage.querySelector('.museum-filmstrip');
     const currentFrame = strip.querySelector('.is-current');
-    if (currentFrame) strip.scrollLeft = Math.max(0, currentFrame.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + currentFrame.offsetWidth / 2);
+    if (currentFrame)
+      strip.scrollLeft = Math.max(
+        0,
+        currentFrame.offsetLeft -
+          strip.offsetLeft -
+          strip.clientWidth / 2 +
+          currentFrame.offsetWidth / 2,
+      );
     updatePlayback();
   }
 
@@ -445,7 +620,9 @@ export async function renderMuseum(ctx) {
     const nodeLimit = matchMedia('(max-width:640px)').matches ? 9 : 18;
     const graph = constellation(filtered, links, event.id, nodeLimit);
     const positions = new Map(graph.nodes.map((node) => [node.id, node]));
-    const related = graph.links.filter((link) => link.fromEventId === event.id || link.toEventId === event.id);
+    const related = graph.links.filter(
+      (link) => link.fromEventId === event.id || link.toEventId === event.id,
+    );
     const neighbors = new Set(related.flatMap((link) => [link.fromEventId, link.toEventId]));
     stage.innerHTML = `
       <div class="museum-stars-layout">
@@ -455,20 +632,38 @@ export async function renderMuseum(ctx) {
             <defs><marker id="museum-arrow" viewBox="0 0 10 10" refX="20" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="currentColor"/></marker><pattern id="museum-star-dots" width="37" height="37" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".65" fill="#b6c4bd" opacity=".35"/></pattern></defs>
             <rect width="760" height="480" fill="url(#museum-star-dots)"/>
             <ellipse cx="380" cy="240" rx="275" ry="170" class="museum-orbit"/><ellipse cx="380" cy="240" rx="160" ry="97" class="museum-orbit"/>
-            ${graph.links.map((link) => { const a = positions.get(link.fromEventId); const b = positions.get(link.toEventId); return `<path class="museum-edge ${related.includes(link) ? 'is-connected' : ''}" d="M${a.x} ${a.y} Q380 240 ${b.x} ${b.y}" marker-end="url(#museum-arrow)"><title>${e(link.label)}</title></path>`; }).join('')}
-            ${graph.nodes.map((node) => `<g class="museum-node ${node.id === event.id ? 'is-current' : neighbors.has(node.id) ? 'is-connected' : ''}" transform="translate(${node.x} ${node.y})" role="button" tabindex="0" aria-label="${e(displayDate(node))}: ${e(node.name)}" aria-pressed="${node.id === event.id}" data-museum-node="${e(node.id)}"><title>${e(node.name)}</title><circle class="museum-node-hit" r="${nodeLimit === 9 ? 60 : 40}"/><circle class="museum-node-halo" r="25"/><circle class="museum-node-dot" r="${node.id === event.id ? 9 : 5}"/><text y="${node.id === event.id ? 47 : 33}" text-anchor="middle">${e(node.year)}</text></g>`).join('')}
+            ${graph.links
+              .map((link) => {
+                const a = positions.get(link.fromEventId);
+                const b = positions.get(link.toEventId);
+                return `<path class="museum-edge ${related.includes(link) ? 'is-connected' : ''}" d="M${a.x} ${a.y} Q380 240 ${b.x} ${b.y}" marker-end="url(#museum-arrow)"><title>${escapeHtml(link.label)}</title></path>`;
+              })
+              .join('')}
+            ${graph.nodes.map((node) => `<g class="museum-node ${node.id === event.id ? 'is-current' : neighbors.has(node.id) ? 'is-connected' : ''}" transform="translate(${node.x} ${node.y})" role="button" tabindex="0" aria-label="${escapeHtml(displayDate(node))}: ${escapeHtml(node.name)}" aria-pressed="${node.id === event.id}" data-museum-node="${escapeHtml(node.id)}"><title>${escapeHtml(node.name)}</title><circle class="museum-node-hit" r="${nodeLimit === 9 ? 60 : 40}"/><circle class="museum-node-halo" r="25"/><circle class="museum-node-dot" r="${node.id === event.id ? 9 : 5}"/><text y="${node.id === event.id ? 47 : 33}" text-anchor="middle">${escapeHtml(node.year)}</text></g>`).join('')}
           </svg>
           <div class="museum-node-tooltip" id="museum-node-tooltip" role="tooltip" hidden></div>
           <div class="museum-star-legend"><span><i></i>Hồ sơ đang chọn</span><span><i></i>Liên hệ được biên soạn</span><span>${graph.truncated ? `Đang hiển thị tối đa ${nodeLimit}/${filtered.length} sự kiện. Chọn hồ sơ bên dưới để đổi tâm.` : 'Mỗi nút là một hồ sơ trong giai đoạn.'}</span></div>
           <label class="museum-jump"><span>CHỌN TÂM CHÒM SAO</span><select aria-label="Chọn sự kiện trung tâm" data-museum-center>${eventOptions(event.id)}</select></label>
         </section>
-        <article class="museum-star-detail">${eventCopy(event, true)}<div class="museum-actions">${actionMarkup(event)}</div><h3 class="museum-relations-title">Những mạch liên hệ</h3><div class="museum-relations">${related.length ? related.map((link) => {
-          const next = filtered.find((item) => item.id === (link.fromEventId === event.id ? link.toEventId : link.fromEventId));
-          return `<button data-museum-related="${e(next.id)}"><span>${link.fromEventId === event.id ? 'DẪN TỚI' : 'TỪ BỐI CẢNH'} / ${e(next.year)}</span><strong>${e(next.name)}</strong><em>${e(link.label)}</em><small>${e(link.description || '')}</small>${ui.icon('arrow', 16)}</button>`;
-        }).join('') : '<p class="museum-empty-copy">Chưa có liên hệ được biên soạn trong giai đoạn này. Vị trí gần nhau trên bản đồ không tự tạo ra quan hệ nhân quả.</p>'}</div></article>
+        <article class="museum-star-detail">${eventCopy(event, true)}<div class="museum-actions">${actionMarkup(event)}</div><h3 class="museum-relations-title">Những mạch liên hệ</h3><div class="museum-relations">${
+          related.length
+            ? related
+                .map((link) => {
+                  const next = filtered.find(
+                    (item) =>
+                      item.id ===
+                      (link.fromEventId === event.id ? link.toEventId : link.fromEventId),
+                  );
+                  return `<button data-museum-related="${escapeHtml(next.id)}"><span>${link.fromEventId === event.id ? 'DẪN TỚI' : 'TỪ BỐI CẢNH'} / ${escapeHtml(next.year)}</span><strong>${escapeHtml(next.name)}</strong><em>${escapeHtml(link.label)}</em><small>${escapeHtml(link.description || '')}</small>${ui.icon('arrow', 16)}</button>`;
+                })
+                .join('')
+            : '<p class="museum-empty-copy">Chưa có liên hệ được biên soạn trong giai đoạn này. Vị trí gần nhau trên bản đồ không tự tạo ra quan hệ nhân quả.</p>'
+        }</div></article>
       </div>
       <p class="museum-instruction">Các đường nối lấy từ bộ sơ đồ nhân quả của học liệu; chúng gợi mở thảo luận, không khẳng định một nguyên nhân duy nhất. Vị trí nút là bố cục trực quan, không phải bản đồ địa lý.</p>`;
-    on(stage.querySelector('[data-museum-center]'), 'change', (event) => chooseEvent(event.target.value));
+    on(stage.querySelector('[data-museum-center]'), 'change', (event) =>
+      chooseEvent(event.target.value),
+    );
     const tip = stage.querySelector('.museum-node-tooltip');
     const field = stage.querySelector('.museum-starfield');
     stage.querySelectorAll('[data-museum-node]').forEach((node) => {
@@ -484,17 +679,33 @@ export async function renderMuseum(ctx) {
         tip.style.top = `${above > 80 ? above : anchor.bottom - bounds.top + 12}px`;
         node.setAttribute('aria-describedby', 'museum-node-tooltip');
       };
-      const hideTip = () => { tip.hidden = true; node.removeAttribute('aria-describedby'); };
+      const hideTip = () => {
+        tip.hidden = true;
+        node.removeAttribute('aria-describedby');
+      };
       on(node, 'pointerenter', showTip);
       on(node, 'pointerleave', hideTip);
       on(node, 'focus', showTip);
       on(node, 'blur', hideTip);
-      on(node, 'click', () => { chooseEvent(node.dataset.museumNode); stage.querySelector('[data-museum-node].is-current')?.focus(); });
+      on(node, 'click', () => {
+        chooseEvent(node.dataset.museumNode);
+        stage.querySelector('[data-museum-node].is-current')?.focus();
+      });
       on(node, 'keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); node.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
       });
     });
-    stage.querySelectorAll('[data-museum-related]').forEach((button) => on(button, 'click', () => { chooseEvent(button.dataset.museumRelated); stage.querySelector('.museum-star-detail h2')?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'instant' : 'smooth' }); }));
+    stage.querySelectorAll('[data-museum-related]').forEach((button) =>
+      on(button, 'click', () => {
+        chooseEvent(button.dataset.museumRelated);
+        stage
+          .querySelector('.museum-star-detail h2')
+          ?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'instant' : 'smooth' });
+      }),
+    );
   }
 
   function drawCompare() {
@@ -504,46 +715,83 @@ export async function renderMuseum(ctx) {
     stage.innerHTML = `
       <header class="museum-compare-heading"><p class="museum-kicker">THE COMPARATIVE LENS</p><h2>Đặt hai dấu mốc<br><em>cạnh nhau để hiểu sâu hơn.</em></h2><p>Đọc bối cảnh, nhận ra thay đổi và kiểm tra những điều bạn đang liên tưởng.</p></header>
       <div class="museum-compare-selects"><label><span>HỒ SƠ A</span><select aria-label="Sự kiện đối chiếu A" data-compare-left>${eventOptions(left.id)}</select></label><span class="museum-compare-symbol" aria-hidden="true">↔</span><label><span>HỒ SƠ B</span><select aria-label="Sự kiện đối chiếu B" data-compare-right>${eventOptions(right?.id)}</select></label></div>
-      ${pair.valid ? `<div class="museum-compare-insights"><div><strong>${pair.gap === null ? '—' : pair.gap}</strong><span>năm chênh lệch<br><small>tính theo năm được ghi nhận</small></span></div><div><strong>${left.periodId === right.periodId ? '01' : '02'}</strong><span>giai đoạn lịch sử<br><small>${left.periodId === right.periodId ? 'cùng một bối cảnh thời kỳ' : 'hai bối cảnh thời kỳ khác nhau'}</small></span></div><div><strong>${String(pair.links.length).padStart(2, '0')}</strong><span>liên hệ trực tiếp<br><small>đã có trong bộ học liệu</small></span></div></div><div class="museum-compare-grid">${[left, right].map((event, index) => `<article class="museum-compare-card"><div class="museum-compare-card-id"><span>HỒ SƠ ${index ? 'B' : 'A'}</span><strong>${e(formatHistoricalYear(event.year))}</strong></div>${eventCopy(event)}<div class="museum-actions">${actionMarkup(event)}</div><a class="museum-text-link" href="./visitor-preview.html?event=${encodeURIComponent(event.id)}">Đặt lên trục thời gian ${ui.icon('arrow', 15)}</a></article>`).join('')}</div><section class="museum-comparison-note"><h3>${ui.icon('network', 18)} Kết nối nào được ghi nhận?</h3>${pair.links.length ? pair.links.map((link) => `<p><strong>${e(link.label)}</strong> — ${e(link.description || '')}</p>`).join('') : '<p>Chưa có liên kết trực tiếp giữa hai hồ sơ trong bộ học liệu. Việc xảy ra trước hoặc sau nhau chưa đủ để kết luận quan hệ nhân quả.</p>'}${pair.sharedPeople.length ? `<p>Nhân vật xuất hiện trong cả hai hồ sơ: <strong>${pair.sharedPeople.map(e).join(', ')}</strong>.</p>` : ''}<div class="museum-question"><span>GỢI Ý TỰ SUY NGẪM</span><p>Bối cảnh của hai thời điểm khác nhau ở đâu? Điều gì đã thay đổi, điều gì còn tiếp nối? Bằng chứng nào giúp bảo vệ cách giải thích của bạn?</p></div></section>` : '<div class="museum-empty-copy museum-compare-empty"><h3>Chọn hai sự kiện khác nhau</h3><p>Hãy đổi hồ sơ A hoặc B để bắt đầu đối chiếu. Giai đoạn chỉ có một sự kiện sẽ cần mở rộng bộ lọc.</p></div>'}`;
-    on(stage.querySelector('[data-compare-left]'), 'change', (event) => { compareLeft = event.target.value; draw(); stage.querySelector('[data-compare-left]')?.focus(); });
-    on(stage.querySelector('[data-compare-right]'), 'change', (event) => { compareRight = event.target.value; draw(); stage.querySelector('[data-compare-right]')?.focus(); });
+      ${pair.valid ? `<div class="museum-compare-insights"><div><strong>${pair.gap === null ? '—' : pair.gap}</strong><span>năm chênh lệch<br><small>tính theo năm được ghi nhận</small></span></div><div><strong>${left.periodId === right.periodId ? '01' : '02'}</strong><span>giai đoạn lịch sử<br><small>${left.periodId === right.periodId ? 'cùng một bối cảnh thời kỳ' : 'hai bối cảnh thời kỳ khác nhau'}</small></span></div><div><strong>${String(pair.links.length).padStart(2, '0')}</strong><span>liên hệ trực tiếp<br><small>đã có trong bộ học liệu</small></span></div></div><div class="museum-compare-grid">${[left, right].map((event, index) => `<article class="museum-compare-card"><div class="museum-compare-card-id"><span>HỒ SƠ ${index ? 'B' : 'A'}</span><strong>${escapeHtml(formatHistoricalYear(event.year))}</strong></div>${eventCopy(event)}<div class="museum-actions">${actionMarkup(event)}</div><a class="museum-text-link" href="./visitor-preview.html?event=${encodeURIComponent(event.id)}">Đặt lên trục thời gian ${ui.icon('arrow', 15)}</a></article>`).join('')}</div><section class="museum-comparison-note"><h3>${ui.icon('network', 18)} Kết nối nào được ghi nhận?</h3>${pair.links.length ? pair.links.map((link) => `<p><strong>${escapeHtml(link.label)}</strong> — ${escapeHtml(link.description || '')}</p>`).join('') : '<p>Chưa có liên kết trực tiếp giữa hai hồ sơ trong bộ học liệu. Việc xảy ra trước hoặc sau nhau chưa đủ để kết luận quan hệ nhân quả.</p>'}${pair.sharedPeople.length ? `<p>Nhân vật xuất hiện trong cả hai hồ sơ: <strong>${pair.sharedPeople.map(escapeHtml).join(', ')}</strong>.</p>` : ''}<div class="museum-question"><span>GỢI Ý TỰ SUY NGẪM</span><p>Bối cảnh của hai thời điểm khác nhau ở đâu? Điều gì đã thay đổi, điều gì còn tiếp nối? Bằng chứng nào giúp bảo vệ cách giải thích của bạn?</p></div></section>` : '<div class="museum-empty-copy museum-compare-empty"><h3>Chọn hai sự kiện khác nhau</h3><p>Hãy đổi hồ sơ A hoặc B để bắt đầu đối chiếu. Giai đoạn chỉ có một sự kiện sẽ cần mở rộng bộ lọc.</p></div>'}`;
+    on(stage.querySelector('[data-compare-left]'), 'change', (event) => {
+      compareLeft = event.target.value;
+      draw();
+      stage.querySelector('[data-compare-left]')?.focus();
+    });
+    on(stage.querySelector('[data-compare-right]'), 'change', (event) => {
+      compareRight = event.target.value;
+      draw();
+      stage.querySelector('[data-compare-right]')?.focus();
+    });
   }
 
   function bindActions() {
-    stage.querySelectorAll('[data-museum-save]').forEach((button) => on(button, 'click', async () => {
-      if (!user || button.disabled) return;
-      pause();
-      const id = button.dataset.museumSave;
-      button.disabled = true;
-      try {
-        const existing = bookmarks.find((item) => item.userId === user.id && item.eventId === id && item.status !== 'archived');
-        if (existing) { await api.archive('bookmarks', existing.id); existing.status = 'archived'; }
-        else bookmarks.push(await api.create('bookmarks', { userId: user.id, eventId: id, status: 'active' }));
-        if (destroyed) return;
-        draw();
-        ui.toast(existing ? 'Đã bỏ lưu hồ sơ.' : 'Đã lưu hồ sơ vào sổ tay.');
-      } catch (error) { ui.toast(error.message, 'error'); button.disabled = false; }
-    }));
-    stage.querySelectorAll('[data-museum-complete]').forEach((button) => on(button, 'click', async () => {
-      if (!user || button.disabled) return;
-      pause();
-      const id = button.dataset.museumComplete;
-      button.disabled = true;
-      try {
-        const existing = progress.find((item) => item.userId === user.id && item.eventId === id);
-        if (existing) { await api.update('progress', existing.id, { completed: true, status: 'active' }); existing.completed = true; existing.status = 'active'; }
-        else progress.push(await api.create('progress', { userId: user.id, eventId: id, completed: true, status: 'active' }));
-        if (destroyed) return;
-        draw();
-        ui.toast('Đã ghi nhận một dấu mốc trên hành trình.');
-      } catch (error) { ui.toast(error.message, 'error'); button.disabled = false; }
-    }));
+    stage.querySelectorAll('[data-museum-save]').forEach((button) =>
+      on(button, 'click', async () => {
+        if (!user || button.disabled) return;
+        pause();
+        const id = button.dataset.museumSave;
+        button.disabled = true;
+        try {
+          const existing = bookmarks.find(
+            (item) => item.userId === user.id && item.eventId === id && item.status !== 'archived',
+          );
+          if (existing) {
+            await api.archive('bookmarks', existing.id);
+            existing.status = 'archived';
+          } else
+            bookmarks.push(
+              await api.create('bookmarks', { userId: user.id, eventId: id, status: 'active' }),
+            );
+          if (destroyed) return;
+          draw();
+          ui.toast(existing ? 'Đã bỏ lưu hồ sơ.' : 'Đã lưu hồ sơ vào sổ tay.');
+        } catch (error) {
+          ui.toast(error.message, 'error');
+          button.disabled = false;
+        }
+      }),
+    );
+    stage.querySelectorAll('[data-museum-complete]').forEach((button) =>
+      on(button, 'click', async () => {
+        if (!user || button.disabled) return;
+        pause();
+        const id = button.dataset.museumComplete;
+        button.disabled = true;
+        try {
+          const existing = progress.find((item) => item.userId === user.id && item.eventId === id);
+          if (existing) {
+            await api.update('progress', existing.id, { completed: true, status: 'active' });
+            existing.completed = true;
+            existing.status = 'active';
+          } else
+            progress.push(
+              await api.create('progress', {
+                userId: user.id,
+                eventId: id,
+                completed: true,
+                status: 'active',
+              }),
+            );
+          if (destroyed) return;
+          draw();
+          ui.toast('Đã ghi nhận một dấu mốc trên hành trình.');
+        } catch (error) {
+          ui.toast(error.message, 'error');
+          button.disabled = false;
+        }
+      }),
+    );
   }
 
   function revealManualScene() {
     if (mode !== 'exhibit') return;
     const consoleHeight = root.querySelector('.museum-console').getBoundingClientRect().height;
-    const topbarHeight = parseFloat(getComputedStyle(museum).getPropertyValue('--museum-topbar-height')) || 0;
+    const topbarHeight =
+      parseFloat(getComputedStyle(museum).getPropertyValue('--museum-topbar-height')) || 0;
     const viewportTop = topbarHeight + consoleHeight + 8;
     const sceneTop = stage.getBoundingClientRect().top;
     if (sceneTop >= viewportTop - 8) return;
@@ -551,12 +799,19 @@ export async function renderMuseum(ctx) {
     const scrollRoot = inFullscreen ? museum : window;
     const currentTop = inFullscreen ? museum.scrollTop : window.scrollY;
     const containerTop = inFullscreen ? museum.getBoundingClientRect().top : 0;
-    scrollRoot.scrollTo({ top: Math.max(0, currentTop + sceneTop - containerTop - viewportTop), behavior: reducedMotion() ? 'instant' : 'smooth' });
+    scrollRoot.scrollTo({
+      top: Math.max(0, currentTop + sceneTop - containerTop - viewportTop),
+      behavior: reducedMotion() ? 'instant' : 'smooth',
+    });
   }
 
   function chooseEvent(id) {
     if (!filtered.some((event) => event.id === id)) return;
-    sceneDirection = filtered.findIndex((event) => event.id === id) >= filtered.findIndex((event) => event.id === selectedId) ? 1 : -1;
+    sceneDirection =
+      filtered.findIndex((event) => event.id === id) >=
+      filtered.findIndex((event) => event.id === selectedId)
+        ? 1
+        : -1;
     pause();
     selectedId = id;
     draw();
@@ -567,7 +822,10 @@ export async function renderMuseum(ctx) {
   function step(direction) {
     const index = filtered.findIndex((item) => item.id === selectedId);
     const next = filtered[index + direction];
-    if (next) { chooseEvent(next.id); stage.focus({ preventScroll: true }); }
+    if (next) {
+      chooseEvent(next.id);
+      stage.focus({ preventScroll: true });
+    }
   }
 
   function draw() {
@@ -586,7 +844,8 @@ export async function renderMuseum(ctx) {
     stage.setAttribute('aria-labelledby', `museum-tab-${mode}`);
     stage.dataset.mode = mode;
     if (!filtered.length) {
-      stage.innerHTML = '<div class="museum-empty-copy museum-compare-empty"><h2>Giai đoạn này chưa có hồ sơ đã xuất bản.</h2><p>Chọn giai đoạn khác để tiếp tục khám phá.</p></div>';
+      stage.innerHTML =
+        '<div class="museum-empty-copy museum-compare-empty"><h2>Giai đoạn này chưa có hồ sơ đã xuất bản.</h2><p>Chọn giai đoạn khác để tiếp tục khám phá.</p></div>';
       persist();
       return;
     }
@@ -613,7 +872,11 @@ export async function renderMuseum(ctx) {
     announce(`${filtered.length} hồ sơ trong giai đoạn được chọn.`);
   });
   root.querySelectorAll('[data-mode]').forEach((button, index, buttons) => {
-    const selectMode = () => { pause(); mode = button.dataset.mode; draw(); };
+    const selectMode = () => {
+      pause();
+      mode = button.dataset.mode;
+      draw();
+    };
     on(button, 'click', selectMode);
     on(button, 'keydown', (event) => {
       let next;
@@ -621,25 +884,46 @@ export async function renderMuseum(ctx) {
       if (event.key === 'ArrowLeft') next = (index + buttons.length - 1) % buttons.length;
       if (event.key === 'Home') next = 0;
       if (event.key === 'End') next = buttons.length - 1;
-      if (next !== undefined) { event.preventDefault(); buttons[next].click(); buttons[next].focus(); }
+      if (next !== undefined) {
+        event.preventDefault();
+        buttons[next].click();
+        buttons[next].focus();
+      }
     });
   });
   on(stage, 'keydown', (event) => {
-    if (mode !== 'exhibit' || event.target.closest('input,select,textarea,button,a,video,audio,summary,[contenteditable="true"]') || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); step(event.key === 'ArrowLeft' ? -1 : 1); }
+    if (
+      mode !== 'exhibit' ||
+      event.target.closest(
+        'input,select,textarea,button,a,video,audio,summary,[contenteditable="true"]',
+      ) ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    )
+      return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
   });
   on(root.querySelector('[data-museum-fullscreen]'), 'click', async () => {
     try {
       if (document.fullscreenElement === museum) await document.exitFullscreen();
       else if (museum.requestFullscreen) await museum.requestFullscreen();
       else ui.toast('Trình duyệt này chưa hỗ trợ toàn màn hình.', 'info');
-    } catch { ui.toast('Chưa thể mở toàn màn hình trong trình duyệt này.', 'info'); }
+    } catch {
+      ui.toast('Chưa thể mở toàn màn hình trong trình duyệt này.', 'info');
+    }
   });
   on(document, 'fullscreenchange', () => {
     const button = root.querySelector('[data-museum-fullscreen] span');
-    if (button) button.textContent = document.fullscreenElement === museum ? 'Thu gọn' : 'Toàn màn hình';
+    if (button)
+      button.textContent = document.fullscreenElement === museum ? 'Thu gọn' : 'Toàn màn hình';
   });
-  on(document, 'visibilitychange', () => { if (document.hidden) pause(); });
+  on(document, 'visibilitychange', () => {
+    if (document.hidden) pause();
+  });
   function cleanup() {
     if (destroyed) return;
     destroyed = true;
@@ -653,25 +937,36 @@ export async function renderMuseum(ctx) {
     preferenceObserver.disconnect();
     observer.disconnect();
   }
-  const observer = new MutationObserver(() => { if (!museum.isConnected) cleanup(); });
+  const observer = new MutationObserver(() => {
+    if (!museum.isConnected) cleanup();
+  });
   observer.observe(root, { childList: true });
-  const tabResizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(syncTabIndicator) : null;
+  const tabResizeObserver =
+    typeof ResizeObserver === 'function' ? new ResizeObserver(syncTabIndicator) : null;
   tabResizeObserver?.observe(root.querySelector('.museum-mode-tabs'));
   tabResizeObserver?.observe(root.querySelector('.museum-console'));
-  const preferenceObserver = new MutationObserver(() => { if (reducedMotion()) stopSceneAnimations(); });
+  const preferenceObserver = new MutationObserver(() => {
+    if (reducedMotion()) stopSceneAnimations();
+  });
   preferenceObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  on(motionQuery, 'change', () => { if (reducedMotion()) stopSceneAnimations(); });
+  on(motionQuery, 'change', () => {
+    if (reducedMotion()) stopSceneAnimations();
+  });
   on(window, 'pagehide', (event) => {
     if (event.persisted) pause();
     else cleanup();
   });
   draw();
-  document.fonts?.ready.then(() => { if (!destroyed) syncTabIndicator(); });
+  document.fonts?.ready.then(() => {
+    if (!destroyed) syncTabIndicator();
+  });
   if (user) {
     try {
       [progress, bookmarks] = await Promise.all([api.list('progress'), api.list('bookmarks')]);
       if (!destroyed) draw();
-    } catch { ui.toast('Chưa tải được trạng thái sổ tay; bạn vẫn có thể xem triển lãm.', 'info'); }
+    } catch {
+      ui.toast('Chưa tải được trạng thái sổ tay; bạn vẫn có thể xem triển lãm.', 'info');
+    }
   }
   return cleanup;
 }

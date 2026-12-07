@@ -1,15 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { exhibitionEvents, displayDate, constellation, comparePair, safeSource } from '../js/museum-model.js';
+import {
+  exhibitionEvents,
+  resolveExhibitionSelection,
+  displayDate,
+  constellation,
+  comparePair,
+  safeSource,
+} from '../js/museum-model.js';
 
 test('exhibition excludes unpublished events and preserves chronological order', () => {
-  assert.deepEqual(exhibitionEvents([
-    { id: 'later', periodId: 'p', year: 1945, date: '02/09/1945', status: 'published' },
-    { id: 'draft', periodId: 'p', year: 1900, status: 'draft' },
-    { id: 'earlier', periodId: 'p', year: 1945, date: '19/08/1945' },
-    { id: 'other', periodId: 'q', year: 1900 },
-  ], 'p').map((item) => item.id), ['earlier', 'later']);
+  assert.deepEqual(
+    exhibitionEvents(
+      [
+        { id: 'later', periodId: 'p', year: 1945, date: '02/09/1945', status: 'published' },
+        { id: 'draft', periodId: 'p', year: 1900, status: 'draft' },
+        { id: 'earlier', periodId: 'p', year: 1945, date: '19/08/1945' },
+        { id: 'other', periodId: 'q', year: 1900 },
+      ],
+      'p',
+    ).map((item) => item.id),
+    ['earlier', 'later'],
+  );
 });
 
 test('dates keep known precision without inventing day or month', () => {
@@ -19,10 +32,90 @@ test('dates keep known precision without inventing day or month', () => {
   assert.equal(displayDate({ year: -111, date: '-111' }), '111 TCN');
 });
 
+const selectionEvents = [
+  { id: 'early', periodId: 'p1', year: 1900 },
+  { id: 'first', periodId: 'p4', year: 1945 },
+  { id: 'later', periodId: 'p4', year: 1954 },
+];
+const selectionPeriods = [{ id: 'p1' }, { id: 'p4' }, { id: 'empty' }];
+
+test('exhibition selection gives URL choices priority over saved state', () => {
+  const selected = resolveExhibitionSelection(selectionEvents, selectionPeriods, {
+    eventId: 'later',
+    storedPeriodId: 'p1',
+    storedEventId: 'early',
+  });
+  assert.equal(selected.period, 'p4');
+  assert.equal(selected.selectedId, 'later');
+  assert.deepEqual(
+    selected.filtered.map((event) => event.id),
+    ['first', 'later'],
+  );
+
+  const explicitPeriod = resolveExhibitionSelection(selectionEvents, selectionPeriods, {
+    periodId: 'p1',
+    eventId: 'later',
+    storedEventId: 'first',
+  });
+  assert.equal(explicitPeriod.period, 'p1');
+  assert.equal(explicitPeriod.selectedId, 'early');
+});
+
+test('exhibition selection preserves all-periods links and saved selections', () => {
+  for (const periodId of ['all', '']) {
+    const selected = resolveExhibitionSelection(selectionEvents, selectionPeriods, {
+      periodId,
+      storedPeriodId: 'p4',
+      storedEventId: 'early',
+    });
+    assert.equal(selected.period, '');
+    assert.equal(selected.selectedId, 'early');
+    assert.equal(selected.filtered.length, 3);
+  }
+
+  const saved = resolveExhibitionSelection(selectionEvents, selectionPeriods, {
+    storedPeriodId: 'p4',
+    storedEventId: 'later',
+  });
+  assert.equal(saved.selectedId, 'later');
+});
+
+test('exhibition selection handles missing and empty periods without losing events', () => {
+  const fallback = resolveExhibitionSelection(selectionEvents, selectionPeriods, {
+    periodId: 'missing',
+    eventId: 'missing',
+    storedEventId: 'missing',
+  });
+  assert.equal(fallback.period, 'p4');
+  assert.equal(fallback.selectedId, 'first');
+
+  const emptyPeriod = resolveExhibitionSelection(selectionEvents, selectionPeriods, {
+    periodId: 'empty',
+  });
+  assert.equal(emptyPeriod.period, '');
+  assert.equal(emptyPeriod.selectedId, 'early');
+  assert.deepEqual(emptyPeriod.filtered, selectionEvents);
+
+  assert.equal(resolveExhibitionSelection(selectionEvents, [{ id: 'p1' }]).period, 'p1');
+  assert.equal(resolveExhibitionSelection(selectionEvents, []).period, '');
+  assert.deepEqual(resolveExhibitionSelection([], selectionPeriods), {
+    period: '',
+    filtered: [],
+    selectedId: undefined,
+  });
+});
+
 test('constellation is bounded, deterministic and uses only existing valid links', async () => {
-  const db = JSON.parse(await readFile(new URL('../assets/data/seed.json', import.meta.url), 'utf8'));
+  const db = JSON.parse(
+    await readFile(new URL('../assets/data/seed.json', import.meta.url), 'utf8'),
+  );
   const events = exhibitionEvents(db.events);
-  const graph = constellation(events, [...db.causalityLinks, { id: 'invalid', fromEventId: 'missing', toEventId: 'e1' }], 'e43', 12);
+  const graph = constellation(
+    events,
+    [...db.causalityLinks, { id: 'invalid', fromEventId: 'missing', toEventId: 'e1' }],
+    'e43',
+    12,
+  );
   assert.equal(graph.nodes.length, 12);
   assert.equal(graph.nodes[0].id, 'e43');
   assert.equal(graph.truncated, true);

@@ -1,5 +1,5 @@
-import { groundedHistoryAnswer, normalizeHistoryText } from './history-assistant.js?v=4.4.1';
-import { aiApiEndpoint } from './ai-config.js?v=4.4.1';
+import { groundedHistoryAnswer, normalizeHistoryText } from './history-assistant.js?v=4.4.2';
+import { aiApiEndpoint } from './ai-config.js?v=4.4.2';
 
 const MAX_QUESTION = 1200;
 const MAX_TURNS = 8;

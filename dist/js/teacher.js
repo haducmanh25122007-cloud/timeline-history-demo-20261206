@@ -1,5 +1,5 @@
-import { renderTeacherInsights } from "./insights.js?v=4.4.1";
-import { parseHistoricalDate } from './history.js?v=4.4.1';
+import { renderTeacherInsights } from "./insights.js?v=4.4.2";
+import { parseHistoricalDate } from './history.js?v=4.4.2';
 
 const eventFilters = { search: '', periodId: '', status: '' };
 const assignmentFilters = { search: '', status: '', tab: 'assignments' };

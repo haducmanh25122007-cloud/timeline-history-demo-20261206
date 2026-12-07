@@ -1,7 +1,7 @@
-import { formatHistoricalYear } from './history.js?v=4.4.1';
+import { formatHistoricalYear } from './history.js?v=4.4.2';
 /** Editorial entry point. A contemporary heritage photograph sets the scene;
  * event records and source notes retain their separate historical meaning. */
-import { loadMediaManifest, mediaById } from './event-media.js?v=4.4.1';
+import { loadMediaManifest, mediaById } from './event-media.js?v=4.4.2';
 export async function renderEditorialHome(ctx) {
   const { root, api, ui } = ctx;
   const e = ui.escape;

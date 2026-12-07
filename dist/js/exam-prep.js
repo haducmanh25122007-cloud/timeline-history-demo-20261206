@@ -1,5 +1,5 @@
 import {validatePractice, safeExamSource, createExamAttempt, restoreExamAttempt, finishExamAttempt,
-  scorePractice, countAnswered, questionAnswered, remainingSeconds, EXAM_HISTORY_LIMIT} from './exam-model.js?v=4.4.1';
+  scorePractice, countAnswered, questionAnswered, remainingSeconds, EXAM_HISTORY_LIMIT} from './exam-model.js?v=4.4.2';
 
 const ACTIVE_KEY = 'timeline-exam-active-v1';
 const HISTORY_KEY = 'timeline-exam-history-v1';
