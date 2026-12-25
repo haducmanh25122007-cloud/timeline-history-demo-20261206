@@ -1,15 +1,18 @@
-import { api } from "./api.js?v=4.4.2";
-import * as ui from "./ui.js?v=4.4.2";
-import { routes, routeById, dashboardFor } from "./routes.js?v=4.4.2";
-import { renderStudent } from "./student.js?v=4.4.2";
-import { renderTeacher } from "./teacher.js?v=4.4.2";
-import { renderAdmin } from "./admin.js?v=4.4.2";
-import { renderMuseum } from "./museum.js?v=4.4.2";
-import { renderEditorialHome } from "./home.js?v=4.4.2";
-import { initMotion } from "./motion.js?v=4.4.2";
-import { renderCurriculum } from "./curriculum.js?v=4.4.2";
-import { initAiChat } from "./ai-chat.js?v=4.4.2";
-import { renderExamPrep } from "./exam-prep.js?v=4.4.2";
+import { renderPractice } from "./practice.js?v=5.0.0";
+import { renderWorkshop } from "./teacher-workshop.js?v=5.0.0";
+import { renderAccount, passwordPanel } from "./account.js?v=5.0.0";
+import { api } from "./api.js?v=5.0.0";
+import * as ui from "./ui.js?v=5.0.0";
+import { routes, routeById, dashboardFor } from "./routes.js?v=5.0.0";
+import { renderStudent } from "./student.js?v=5.0.0";
+import { renderTeacher } from "./teacher.js?v=5.0.0";
+import { renderAdmin } from "./admin.js?v=5.0.0";
+import { renderMuseum } from "./museum.js?v=5.0.0";
+import { renderEditorialHome } from "./home.js?v=5.0.0";
+import { initMotion } from "./motion.js?v=5.0.0";
+import { renderCurriculum } from "./curriculum.js?v=5.0.0";
+import { initAiChat } from "./ai-chat.js?v=5.0.0";
+import { renderExamPrep } from "./exam-prep.js?v=5.0.0";
 
 const app = document.querySelector("#app");
 const requested =
@@ -22,7 +25,6 @@ const route = routeById(page);
 document.body.dataset.page = page;
 const e = ui.escape;
 const preferenceKey = "timeline-preferences-v1";
-const credentialKey = "timeline-local-credentials-v1";
 let preferences;
 try {
   preferences = JSON.parse(localStorage.getItem(preferenceKey) || "{}");
@@ -86,6 +88,7 @@ function shell() {
     "index",
     "museum",
     "curriculum",
+    "practice",
     "exam-prep",
     "visitor-preview",
     "student-causality",
@@ -96,7 +99,7 @@ function shell() {
   const links =
     role === "guest"
       ? guestLinks
-      : ["museum", "curriculum", "exam-prep", ...routes.filter((item) => item.role === role).map((item) => item.id)];
+      : ["museum", "practice", "curriculum", "exam-prep", ...routes.filter((item) => item.role === role).map((item) => item.id)];
   const subtitle = {
     guest: "HÀNH TRÌNH KHÁM PHÁ",
     student: "KHÔNG GIAN HỌC TẬP",
@@ -121,7 +124,7 @@ function shell() {
       <div class="nav-caption">${subtitle}</div>
       <nav class="nav-items">${links.map((id) => navLink(id, id === "student-quiz" ? '<span class="nav-count">MỚI</span>' : "")).join("")}</nav>
       <div class="nav-caption" style="margin-top:29px">CÙNG TIMELINE</div>
-      <nav class="nav-items">${navLink("about")}${navLink("settings")}</nav>
+      <nav class="nav-items">${user ? navLink("profile") : navLink("register")}${navLink("about")}${navLink("settings")}</nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note">${ui.icon("leaf", 24)}<strong>Hiểu quá khứ.<br>Viết tương lai.</strong><p>Mỗi sự kiện là một câu chuyện.<br>Mỗi khám phá là một góc nhìn mới.</p><a href="./about.html">Câu chuyện TimeLine ${ui.icon("arrow", 13)}</a></div>
         <div class="sidebar-footer"><i></i><span>BTL-09 · THPT 04</span></div>
@@ -135,7 +138,7 @@ function shell() {
         <div class="topbar-breadcrumb"><span>Không gian học tập</span>${ui.icon("chevron", 12)}<strong>${e(route.title)}</strong></div>
         <div class="topbar-controls">
           <form class="global-search" role="search">${ui.icon("search", 16)}<input aria-label="Tìm kiếm sự kiện toàn cục" placeholder="Tìm một dấu mốc…" maxlength="100"><kbd>/</kbd></form>
-          <button class="demo-trigger" data-demo-open aria-label="Bản demo" title="Chọn vai trò trải nghiệm">${ui.icon("bolt", 11)}<span>Bản demo</span>${ui.icon("down", 11)}</button>
+          <button class="demo-trigger" data-account-open aria-label="${user ? 'Bảng điều khiển' : 'Đăng nhập'}" title="${user ? 'Bảng điều khiển' : 'Đăng nhập'}">${ui.icon(user ? 'layout' : 'login', 14)}<span>${user ? 'Tổng quan' : 'Đăng nhập'}</span></button>
           <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" aria-label="Giảm chuyển động" title="Bật hoặc giảm chuyển động">${ui.icon("sparkles", 14)}<span data-motion-label>Chuyển động</span></button>
           <span class="topbar-separator"></span>
           <button class="btn-icon" data-theme-toggle aria-label="Đổi chế độ sáng tối">${ui.icon(preferences.theme === "dark" ? "sun" : "moon", 18)}</button>
@@ -197,17 +200,19 @@ function shell() {
       setNavigationOpen(false);
     }
   });
-  document.querySelector("[data-demo-open]").onclick = openRolePicker;
+  document.querySelector("[data-account-open]").onclick = openAccount;
   document.querySelector("[data-profile-menu]").onclick = () => {
-    if (!user) return openRolePicker();
-    const dialog = ui.modal(
-      "Tài khoản của bạn",
-      `<div class="row"><span class="avatar">${e(initials(user.name))}</span><div><strong>${e(user.name)}</strong><div class="muted tiny">${e(user.email || "")} · ${roleLabel}</div></div></div><div class="dialog-actions"><a class="btn btn-secondary" href="./profile.html">Hồ sơ cá nhân</a><button class="btn btn-secondary" data-change-role>Đổi vai trò demo</button><button class="btn btn-primary" data-logout>Đăng xuất</button></div>`,
-    );
-    dialog.querySelector("[data-change-role]").onclick = openRolePicker;
-    dialog.querySelector("[data-logout]").onclick = () => {
-      api.logout();
-      navigate("index");
+    if (!user) return openAccount();
+    const dialog = ui.modal("Tài khoản của bạn",
+      `<div class="row"><span class="avatar">${e(initials(user.name))}</span><div><strong>${e(user.name)}</strong>
+      <div class="muted tiny">${e(user.email)} · ${roleLabel}</div></div></div>
+      <div class="dialog-actions"><a class="btn btn-secondary" href="./profile.html">Hồ sơ cá nhân</a>
+      <button class="btn btn-primary" data-logout>Đăng xuất</button></div>`);
+    dialog.querySelector("[data-logout]").onclick = async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try { await api.logout(); location.replace("./index.html"); }
+      catch (error) { button.disabled = false; ui.toast(error.message,"error"); }
     };
   };
   document.querySelector("[data-theme-toggle]").onclick = () => {
@@ -242,51 +247,9 @@ function shell() {
   return document.querySelector("#main-content");
 }
 
-async function chooseRole(role) {
-  const id = `${role}-1`;
-  const users = await api.list("users");
-  const available = users.filter(
-    (item) =>
-      item.role === role &&
-      !["archived", "disabled", "inactive"].includes(item.status),
-  );
-  const user = available.find((item) => item.id === id) || available[0];
-  if (!user) {
-    ui.toast(
-      "Không tìm thấy tài khoản mẫu. Hãy đặt lại dữ liệu trong Cài đặt.",
-      "error",
-    );
-    return;
-  }
-  api.setUser(user.id);
-  navigate(dashboardFor(role));
-}
-
-function openRolePicker() {
-  const dialog = ui.modal(
-    "Chọn một góc nhìn",
-    `
-    <p class="muted" style="font-size:12px;margin-bottom:22px">Trải nghiệm toàn bộ hành trình với tài khoản mẫu. Dữ liệu chỉ thay đổi trong trình duyệt của bạn.</p>
-    <div class="role-options">
-      <button class="role-option" data-role="student">${ui.icon("book", 29)}<strong>Học sinh</strong><small>Khám phá · Ôn luyện · Bài tập</small></button>
-      <button class="role-option" data-role="teacher">${ui.icon("users", 29)}<strong>Giáo viên</strong><small>Biên soạn · Giao bài · Phản hồi</small></button>
-      <button class="role-option" data-role="admin">${ui.icon("settings", 29)}<strong>Quản trị viên</strong><small>Tài khoản · Nội dung · Cấu hình</small></button>
-    </div>
-    <div class="demo-notice" style="margin-top:23px;margin-bottom:0">${ui.icon("info", 17)}<span>Đây là bản mô phỏng Frontend theo đề BTL-09. Không kết nối tài khoản trường, không gửi bài lên hệ thống học tập.</span></div>
-    <div class="dialog-actions"><a class="text-link" href="./login.html">Đăng nhập bằng biểu mẫu ${ui.icon("arrow", 15)}</a></div>`,
-  );
-  dialog.querySelectorAll("[data-role]").forEach(
-    (button) =>
-      (button.onclick = async () => {
-        button.disabled = true;
-        try {
-          await chooseRole(button.dataset.role);
-        } catch (error) {
-          button.disabled = false;
-          ui.toast(error.message, "error");
-        }
-      }),
-  );
+function openAccount() {
+  const user = api.currentUser();
+  navigate(user ? dashboardFor(user.role) : "login");
 }
 
 function openSearchPrompt() {
@@ -356,161 +319,17 @@ function authArtwork() {
   return `<aside class="auth-art"><div class="eyebrow">TIMELINE · HỌC ĐỂ HIỂU</div><h2>Quá khứ mở ra<br>những góc nhìn mới.</h2><p>Học lịch sử bằng sự tò mò, qua những câu chuyện có mối liên hệ với nhau.</p><img src="./assets/heritage.svg" alt="Minh họa cổng thành Việt Nam"></aside>`;
 }
 
-async function hashPassword(password, salt) {
-  const encoder = new TextEncoder();
-  const input = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"],
-  );
-  const bits = await crypto.subtle.deriveBits(
-    {
-      name: "PBKDF2",
-      salt: encoder.encode(salt),
-      iterations: 150000,
-      hash: "SHA-256",
-    },
-    input,
-    256,
-  );
-  return Array.from(new Uint8Array(bits))
-    .map((value) => value.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-function getCredentials() {
-  try {
-    return JSON.parse(localStorage.getItem(credentialKey) || "{}");
-  } catch {
-    return {};
-  }
-}
-
-async function renderAuth(root) {
-  if (page === "forgot-password") {
-    root.innerHTML = `<div class="auth-layout">${authArtwork()}<section class="auth-form"><div class="eyebrow">TRỢ GIÚP ĐĂNG NHẬP</div><h1>Tìm lại lối vào<br>hành trình của bạn.</h1><p class="muted tiny">Bản demo không gửi email và không kết nối dịch vụ xác thực.</p><form id="recovery-form"><div class="form-field"><label for="recover-email">Email tài khoản demo</label><input id="recover-email" type="email" required placeholder="ban@example.com" maxlength="120"></div><button class="btn btn-primary">Kiểm tra tài khoản cục bộ ${ui.icon("arrow", 15)}</button></form><div id="recovery-result" style="margin-top:20px" aria-live="polite"></div><div class="auth-bottom"><a href="./login.html">Quay lại đăng nhập</a></div></section></div>`;
-    root.querySelector("form").onsubmit = async (event) => {
-      event.preventDefault();
-      const value = root
-        .querySelector("#recover-email")
-        .value.trim()
-        .toLowerCase();
-      try {
-        const users = await api.list("users");
-        const match = users.find(
-          (user) => String(user.email).toLowerCase() === value,
-        );
-        root.querySelector("#recovery-result").innerHTML =
-          `<div class="demo-notice">${ui.icon("info", 17)}<span>${match ? "Đã tìm thấy tài khoản trong dữ liệu demo. Bạn có thể sử dụng nút chọn vai trò để tiếp tục trải nghiệm. Mật khẩu không được thay đổi." : "Không tìm thấy email trong trình duyệt này. Bạn có thể tạo tài khoản demo mới hoặc sử dụng một vai trò mẫu."}</span></div><button class="btn btn-secondary" data-recover-demo>Mở tài khoản mẫu</button>`;
-        root.querySelector("[data-recover-demo]").onclick = openRolePicker;
-      } catch (error) {
-        root.querySelector("#recovery-result").innerHTML =
-          `<p class="form-error" role="alert">${e(error.message)}</p><a class="text-link" href="./settings.html">Mở cài đặt dữ liệu để thử lại</a>`;
-      }
-    };
-    return;
-  }
-  const registering = page === "register";
-  root.innerHTML = `<div class="auth-layout">${authArtwork()}<section class="auth-form"><div class="eyebrow">${registering ? "VIẾT TIẾP HÀNH TRÌNH" : "CHÀO MỪNG BẠN TRỞ LẠI"}</div><h1>${registering ? "Một tài khoản.<br>Nhiều khám phá mới." : "Hôm nay, bạn muốn<br>khám phá điều gì?"}</h1><p class="muted tiny" style="margin-bottom:23px">${registering ? "Tạo hồ sơ cục bộ để dùng thử các tính năng." : "Dùng tài khoản mẫu hoặc hồ sơ đã tạo trên trình duyệt này."}</p><form id="auth-form">${registering ? `<div class="form-field"><label for="auth-name">Tên hiển thị</label><input id="auth-name" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="Tên bạn muốn sử dụng"></div>` : ""}<div class="form-field"><label for="auth-email">Email</label><input id="auth-email" type="email" name="email" autocomplete="email" required maxlength="120" placeholder="ban@example.com"></div><div class="form-field"><div class="row-between"><label for="auth-password">Mật khẩu</label>${registering ? "" : '<a href="./forgot-password.html" class="text-link tiny">Quên mật khẩu?</a>'}</div><input id="auth-password" type="password" name="password" autocomplete="${registering ? "new-password" : "current-password"}" required minlength="8" maxlength="128" placeholder="Ít nhất 8 ký tự">${registering ? "<small>Mật khẩu được băm PBKDF2 và lưu cục bộ. Chỉ sử dụng mật khẩu dành riêng cho demo.</small>" : "<small>Tài khoản mẫu: student@timeline.demo · Timeline@2026</small>"}</div>${registering ? `<div class="form-grid"><div class="form-field"><label for="auth-role">Tôi là</label><select id="auth-role" name="role"><option value="student">Học sinh</option><option value="teacher">Giáo viên</option></select></div><div class="form-field"><label for="auth-class">Lớp (tùy chọn)</label><input id="auth-class" name="className" maxlength="20" placeholder="12A1"></div></div><label class="checkbox-line"><input type="checkbox" required><span>Tôi hiểu đây là bản demo; dữ liệu được lưu trong trình duyệt này, không phải tài khoản chính thức của trường.</span></label>` : ""}<div class="form-error" id="auth-error" hidden role="alert"></div><button class="btn btn-primary" type="submit">${registering ? "Tạo tài khoản demo" : "Đăng nhập"} ${ui.icon("arrow", 15)}</button></form><div class="auth-divider">hoặc dùng thử nhanh</div><div class="demo-login-row"><button class="btn btn-secondary" data-auth-demo="student">Học sinh</button><button class="btn btn-secondary" data-auth-demo="teacher">Giáo viên</button><button class="btn btn-secondary" data-auth-demo="admin">Quản trị</button></div><p class="auth-bottom">${registering ? 'Đã có tài khoản? <a href="./login.html">Đăng nhập</a>' : 'Chưa có tài khoản? <a href="./register.html">Tạo tài khoản demo</a>'}</p></section></div>`;
-  root
-    .querySelectorAll("[data-auth-demo]")
-    .forEach(
-      (button) => (button.onclick = () => chooseRole(button.dataset.authDemo)),
-    );
-  root.querySelector("#auth-form").onsubmit = async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    const errorNode = root.querySelector("#auth-error");
-    errorNode.hidden = true;
-    const button = form.querySelector("button[type=submit]");
-    button.disabled = true;
-    const data = new FormData(form);
-    const email = String(data.get("email")).trim().toLowerCase();
-    const password = String(data.get("password"));
-    try {
-      const users = await api.list("users");
-      if (registering) {
-        const name = String(data.get("name")).trim();
-        if (name.length < 2)
-          throw new Error("Tên hiển thị cần ít nhất 2 ký tự.");
-        if (users.some((user) => String(user.email).toLowerCase() === email))
-          throw new Error(
-            "Email đã có trong dữ liệu demo của trình duyệt này.",
-          );
-        const role = data.get("role") === "teacher" ? "teacher" : "student";
-        const salt = crypto.randomUUID();
-        const hash = await hashPassword(password, salt);
-        const created = await api.create("users", {
-          name,
-          email,
-          role,
-          className: String(data.get("className") || "").trim(),
-          status: "active",
-          avgScore: 0,
-        });
-        const credentials = getCredentials();
-        credentials[created.id] = { salt, hash };
-        localStorage.setItem(credentialKey, JSON.stringify(credentials));
-        api.setUser(created.id);
-        navigate(dashboardFor(role));
-      } else {
-        let match = users.find(
-          (user) => String(user.email).toLowerCase() === email,
-        );
-        if (!match && email === "student@timeline.demo")
-          match = users.find((user) => user.id === "student-1");
-        if (!match && email === "teacher@timeline.demo")
-          match = users.find((user) => user.id === "teacher-1");
-        if (!match && email === "admin@timeline.demo")
-          match = users.find((user) => user.id === "admin-1");
-        if (!match)
-          throw new Error("Không tìm thấy tài khoản trên trình duyệt này.");
-        if (["disabled", "inactive", "archived"].includes(match.status))
-          throw new Error(
-            "Tài khoản này đang bị vô hiệu hóa. Hãy sử dụng vai trò mẫu khác.",
-          );
-        const credential = getCredentials()[match.id];
-        const valid = credential
-          ? (await hashPassword(password, credential.salt)) === credential.hash
-          : password === "Timeline@2026";
-        if (!valid)
-          throw new Error(
-            "Mật khẩu chưa đúng. Tài khoản mẫu dùng Timeline@2026.",
-          );
-        api.setUser(match.id);
-        navigate(dashboardFor(match.role));
-      }
-    } catch (error) {
-      errorNode.textContent = error.message;
-      errorNode.hidden = false;
-      button.disabled = false;
-    }
-  };
-}
-
 async function renderProfile(root) {
   const user = api.currentUser();
-  if (!user) {
-    root.innerHTML =
-      heading("Góc nhỏ của bạn", "Chọn một vai trò để xem hồ sơ và tiến độ.") +
-      ui.empty(
-        "Hành trình đang chờ người mở",
-        "Đăng nhập hoặc trải nghiệm bằng tài khoản mẫu.",
-        '<button class="btn btn-primary" data-profile-demo>Chọn vai trò trải nghiệm</button>',
-      );
-    root.querySelector("[data-profile-demo]").onclick = openRolePicker;
-    return;
-  }
+  if (!user) return renderAccess(root);
   root.innerHTML =
     heading(
       "Hồ sơ cá nhân",
       "Một chút thông tin để hành trình mang dấu ấn của bạn.",
     ) +
-    `<div class="card" style="padding:0;overflow:hidden"><div class="profile-cover"></div><div class="profile-summary"><span class="avatar">${e(initials(user.name))}</span><div><h2>${e(user.name)}</h2><div class="row">${ui.badge(user.role)}<span class="muted tiny">${e(user.className || "TimeLine Explorer")}</span></div></div></div><form id="profile-form" style="padding:30px"><div class="form-grid"><div class="form-field"><label for="profile-name">Tên hiển thị</label><input id="profile-name" name="name" value="${e(user.name)}" required minlength="2" maxlength="60"></div><div class="form-field"><label for="profile-email">Email</label><input id="profile-email" type="email" value="${e(user.email || "")}" disabled><small>Email và vai trò do quản trị viên demo quản lý.</small></div><div class="form-field"><label for="profile-class">Lớp học</label><input id="profile-class" name="className" value="${e(user.className || "")}" maxlength="20"></div><div class="form-field"><label for="profile-interest">Điều bạn muốn khám phá</label><input id="profile-interest" name="interest" value="${e(user.interest || "")}" maxlength="120" placeholder="Ví dụ: lịch sử Việt Nam cận đại"></div></div><div class="form-field"><label for="profile-bio">Một vài dòng giới thiệu</label><textarea id="profile-bio" name="bio" maxlength="500" placeholder="Điều gì khiến bạn yêu thích lịch sử?">${e(user.bio || "")}</textarea></div><div class="form-actions"><button type="reset" class="btn btn-secondary">Hoàn tác</button><button class="btn btn-primary">Lưu thay đổi ${ui.icon("check", 16)}</button></div></form></div>`;
-  root.querySelector("form").onsubmit = async (event) => {
+    `<div class="card" style="padding:0;overflow:hidden"><div class="profile-cover"></div><div class="profile-summary"><span class="avatar">${e(initials(user.name))}</span><div><h2>${e(user.name)}</h2><div class="row">${ui.badge(user.role)}<span class="muted tiny">${e(user.className || "TimeLine Explorer")}</span></div></div></div><form id="profile-form" style="padding:30px"><div class="form-grid"><div class="form-field"><label for="profile-name">Tên hiển thị</label><input id="profile-name" name="name" value="${e(user.name)}" required minlength="2" maxlength="60"></div><div class="form-field"><label for="profile-email">Email</label><input id="profile-email" type="email" value="${e(user.email || "")}" disabled><small>Liên hệ quản trị viên để thay đổi email, vai trò hoặc lớp.</small></div><div class="form-field"><label for="profile-class">Lớp học</label><input id="profile-class" readonly name="className" value="${e(user.className || "")}" maxlength="20"></div><div class="form-field"><label for="profile-interest">Điều bạn muốn khám phá</label><input id="profile-interest" name="interest" value="${e(user.interest || "")}" maxlength="120" placeholder="Ví dụ: lịch sử Việt Nam cận đại"></div></div><div class="form-field"><label for="profile-bio">Một vài dòng giới thiệu</label><textarea id="profile-bio" name="bio" maxlength="500" placeholder="Điều gì khiến bạn yêu thích lịch sử?">${e(user.bio || "")}</textarea></div><div class="form-actions"><button type="reset" class="btn btn-secondary">Hoàn tác</button><button class="btn btn-primary">Lưu thay đổi ${ui.icon("check", 16)}</button></div></form></div>`;
+  passwordPanel(root);
+  root.querySelector("#profile-form").onsubmit = async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -524,8 +343,7 @@ async function renderProfile(root) {
         interest: String(data.get("interest")).trim(),
         bio: String(data.get("bio")).trim(),
       });
-      api.setUser(user.id);
-      ui.toast("Đã lưu hồ sơ trong trình duyệt này.");
+      ui.toast("Đã lưu hồ sơ.");
       await renderProfile(root);
     } catch (error) {
       ui.toast(error.message, "error");
@@ -537,10 +355,21 @@ async function renderSettings(root) {
   root.innerHTML =
     heading(
       "Để TimeLine hợp với bạn hơn",
-      "Tùy chỉnh không gian đọc và dữ liệu demo.",
+      "Tùy chỉnh cách đọc và quản lý dữ liệu cá nhân.",
       "CÀI ĐẶT TRẢI NGHIỆM",
     ) +
-    `<div class="grid-2"><section class="card"><h2 style="font:23px TimelineSerif, Georgia,serif">Không gian học tập</h2><div class="settings-row"><div><strong>Giao diện</strong><p>Chọn nền giấy ban ngày hoặc không gian đọc buổi tối.</p></div><select id="setting-theme" aria-label="Chế độ giao diện"><option value="light">Ban ngày</option><option value="dark">Buổi tối</option></select></div><div class="settings-row"><div><strong>Chuyển động nhẹ nhàng</strong><p>Giảm hoạt ảnh khi bạn cần tập trung vào nội dung.</p></div><input id="setting-motion" type="checkbox" aria-label="Giảm chuyển động" ${preferences.reducedMotion ? "checked" : ""}></div><div class="settings-row"><div><strong>Chữ lớn dễ đọc</strong><p>Tăng cỡ chữ nội dung, biểu mẫu và văn bản học liệu.</p></div><input id="setting-text" type="checkbox" aria-label="Tăng kích thước chữ" ${preferences.largeText ? "checked" : ""}></div><div class="settings-row"><div><strong>Âm thanh học tập</strong><p>TimeLine giữ không gian yên tĩnh. Không tự phát âm thanh.</p></div>${ui.icon("leaf", 24)}</div></section><section class="card"><h2 style="font:23px TimelineSerif, Georgia,serif">Dữ liệu của bản demo</h2><p class="muted tiny">Dữ liệu chỉ lưu trong LocalStorage trên thiết bị này. Link public không đồng bộ tài khoản giữa các máy.</p><div class="settings-row"><div><strong>Xuất dữ liệu demo</strong><p>Tải bản sao các sự kiện, bài làm và cấu hình cục bộ.</p></div><button class="btn btn-secondary btn-small" id="export-data">${ui.icon("download", 15)}Xuất JSON</button></div><div class="settings-row"><div><strong>Nhập bản sao</strong><p>Thay dữ liệu cục bộ bằng tệp JSON đã xuất. Luôn sao lưu trước khi nhập.</p></div><label class="btn btn-secondary btn-small" for="import-data">${ui.icon("upload", 15)}Nhập JSON</label><input id="import-data" type="file" accept="application/json,.json" hidden></div><div class="settings-row"><div><strong>Đặt lại dữ liệu mẫu</strong><p>Khôi phục trạng thái ban đầu của bản demo trên trình duyệt này.</p></div><button class="btn btn-secondary btn-small" id="reset-data">${ui.icon("refresh", 15)}Đặt lại</button></div></section></div><section class="card" style="margin-top:23px"><h2 style="font:23px TimelineSerif, Georgia,serif">Thử các trạng thái giao diện</h2><p class="muted tiny">Bảng điều khiển cho người xem demo: mô phỏng tải chậm, kết quả rỗng và lỗi dữ liệu. Không làm thay đổi dữ liệu đã lưu.</p><div class="toolbar" style="justify-content:start;margin-top:18px;margin-bottom:0"><select id="api-mode" aria-label="Trạng thái mock API"><option value="normal">Hoạt động bình thường</option><option value="loading">Mạng chậm</option><option value="empty">Dữ liệu rỗng</option><option value="error">Lỗi tải dữ liệu</option></select><button class="btn btn-primary" id="apply-api-mode">Áp dụng & xem thử</button></div></section>`;
+    `<div class="grid-2"><section class="card"><h2 style="font:23px TimelineSerif, Georgia,serif">Không gian học tập</h2><div class="settings-row"><div><strong>Giao diện</strong><p>Chọn nền giấy ban ngày hoặc không gian đọc buổi tối.</p></div><select id="setting-theme" aria-label="Chế độ giao diện"><option value="light">Ban ngày</option><option value="dark">Buổi tối</option></select></div><div class="settings-row"><div><strong>Chuyển động nhẹ nhàng</strong><p>Giảm hoạt ảnh khi bạn cần tập trung vào nội dung.</p></div><input id="setting-motion" type="checkbox" aria-label="Giảm chuyển động" ${preferences.reducedMotion ? "checked" : ""}></div><div class="settings-row"><div><strong>Chữ lớn dễ đọc</strong><p>Tăng cỡ chữ nội dung, biểu mẫu và văn bản học liệu.</p></div><input id="setting-text" type="checkbox" aria-label="Tăng kích thước chữ" ${preferences.largeText ? "checked" : ""}></div><div class="settings-row"><div><strong>Âm thanh học tập</strong><p>TimeLine giữ không gian yên tĩnh. Không tự phát âm thanh.</p></div>${ui.icon("leaf", 24)}</div></section><section class="card"><h2 style="font:23px TimelineSerif, Georgia,serif">Tài khoản và dữ liệu</h2>
+      <p class="muted tiny">Tài khoản, bài tập, điểm quiz, tiến độ sự kiện và sổ tay được lưu trên máy chủ. Cài đặt đọc, đề tự luyện, phiếu thực hành và nháp tự lưu nằm trên thiết bị này.</p>
+      <div class="settings-row"><a class="btn btn-secondary" href="${api.currentUser() ? './profile.html' : './login.html'}">${api.currentUser() ? 'Hồ sơ và mật khẩu' : 'Đăng nhập'}</a></div>
+      <div class="settings-row" id="old-backup" hidden><div><strong>Dữ liệu phiên bản cũ</strong><p>Tải bản sao lưu trên thiết bị này. Dữ liệu cũ không được chuyển lên máy chủ.</p></div><button id="legacy-export" class="btn btn-secondary btn-small">Tải bản sao</button></div></section></div>`;
+  try {
+    const legacy = localStorage.getItem('timeline-demo-database-v1');
+    const notes = localStorage.getItem('timeline.study.notes.v1');
+    if (legacy || notes) {
+      root.querySelector('#old-backup').hidden = false;
+      root.querySelector('#legacy-export').onclick = () => ui.downloadJSON({legacy, notes}, 'timeline-cu.json');
+    }
+  } catch { /* Storage may be disabled. Server accounts still work. */ }
   root.querySelector("#setting-theme").value = preferences.theme || "light";
   root.querySelector("#setting-theme").onchange = (event) => {
     preferences.theme = event.target.value;
@@ -554,49 +383,6 @@ async function renderSettings(root) {
   root.querySelector("#setting-text").onchange = (event) => {
     preferences.largeText = event.target.checked;
     savePreferences();
-  };
-  root.querySelector("#export-data").onclick = async () => {
-    try {
-      ui.downloadJSON(await api.exportData(), "timeline-demo-backup.json");
-      ui.toast("Đã xuất bản sao dữ liệu demo.");
-    } catch (error) {
-      ui.toast(error.message, "error");
-    }
-  };
-  root.querySelector("#import-data").onchange = async (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-    if (file.size > 5 * 1024 * 1024)
-      return ui.toast("Tệp nhập không được lớn hơn 5 MB.", "error");
-    try {
-      const data = JSON.parse(await file.text());
-      ui.confirm(
-        "Thay thế dữ liệu demo?",
-        "Thao tác này chỉ thay dữ liệu trong trình duyệt hiện tại. Bạn nên xuất bản sao trước khi tiếp tục.",
-        async () => {
-          await api.importData(data);
-          ui.toast("Đã nhập dữ liệu hợp lệ.");
-        },
-      );
-    } catch (error) {
-      ui.toast(`Không đọc được dữ liệu: ${error.message}`, "error");
-    }
-    event.target.value = "";
-  };
-  root.querySelector("#reset-data").onclick = () =>
-    ui.confirm(
-      "Khôi phục bản mẫu ban đầu?",
-      "Các chỉnh sửa và bài làm demo trong trình duyệt này sẽ được thay bằng bộ dữ liệu mẫu. Tài khoản trường không bị ảnh hưởng.",
-      async () => {
-        await api.reset();
-        localStorage.removeItem(credentialKey);
-        ui.toast("Đã khôi phục dữ liệu mẫu.");
-      },
-    );
-  root.querySelector("#api-mode").value = api.getMode?.() || "normal";
-  root.querySelector("#apply-api-mode").onclick = () => {
-    api.stateMode(root.querySelector("#api-mode").value);
-    navigate("visitor-preview");
   };
 }
 
@@ -612,14 +398,14 @@ async function renderNotifications(root) {
   root.innerHTML =
     heading(
       "Những điều mới trên hành trình",
-      `${unread} thông báo chưa đọc · cập nhật từ không gian demo`,
+      `${unread} thông báo chưa đọc · cập nhật theo tài khoản`,
       "HỘP THÔNG BÁO",
       '<button class="btn btn-secondary" id="read-all">Đánh dấu tất cả đã đọc</button>',
     ) +
-    `<section class="card" style="padding:0">${notifications.length ? notifications.map((item) => `<article class="notice-item ${item.read ? "" : "unread"}"><span class="notice-icon">${ui.icon(item.type === "assignment" ? "file" : "bell", 20)}</span><div style="flex:1"><h3>${e(item.title)}</h3><p>${e(item.message || item.body || "")}</p><small>${ui.formatDate(item.createdAt)}</small></div><button class="btn-icon" data-notice="${e(item.id)}" ${item.read ? "disabled" : ""} aria-label="Đánh dấu thông báo ${e(item.title)} đã đọc">${ui.icon("check", 16)}</button></article>`).join("") : ui.empty("Hộp thư đang yên tĩnh", user ? "Những thông báo mới sẽ xuất hiện tại đây." : "Chọn vai trò demo để xem thông báo.", !user ? '<button class="btn btn-primary" data-notice-demo>Chọn vai trò</button>' : "")}</section>`;
+    `<section class="card" style="padding:0">${notifications.length ? notifications.map((item) => `<article class="notice-item ${item.read ? "" : "unread"}"><span class="notice-icon">${ui.icon(item.type === "assignment" ? "file" : "bell", 20)}</span><div style="flex:1"><h3>${e(item.title)}</h3><p>${e(item.message || item.body || "")}</p><small>${ui.formatDate(item.createdAt)}</small>${user.role === 'student' ? '<p><a class="text-link" href="./student-submission.html">Xem bài tập</a></p>' : ''}</div><button class="btn-icon" data-notice="${e(item.id)}" ${item.read ? "disabled" : ""} aria-label="Đánh dấu thông báo ${e(item.title)} đã đọc">${ui.icon("check", 16)}</button></article>`).join("") : ui.empty("Hộp thư đang yên tĩnh", user ? "Những thông báo mới sẽ xuất hiện tại đây." : "Đăng nhập để xem thông báo.", !user ? '<button class="btn btn-primary" data-notice-account>Đăng nhập</button>' : "")}</section>`;
   root
-    .querySelector("[data-notice-demo]")
-    ?.addEventListener("click", openRolePicker);
+    .querySelector("[data-notice-account]")
+    ?.addEventListener("click", openAccount);
   root.querySelectorAll("[data-notice]").forEach(
     (button) =>
       (button.onclick = async () => {
@@ -650,20 +436,20 @@ async function renderNotifications(root) {
 }
 
 function renderAbout(root) {
-  root.innerHTML = `<section class="about-hero"><div class="eyebrow">BTL-09 · CSE122 · BẢN DEMO FRONTEND</div><h1>Học quá khứ.<br>Hiểu hiện tại.<br>Mở tương lai.</h1><p>TimeLine kết nối sự kiện, bối cảnh và ý nghĩa để lịch sử trở thành một hành trình khám phá có thể chạm vào.</p><button class="btn btn-primary" data-about-demo>Khám phá 3 vai trò demo ${ui.icon("arrow", 16)}</button></section><div class="grid-3"><article class="card"><div class="feature-icon">${ui.icon("timeline")}</div><h3>Nhìn thấy dòng chảy</h3><p class="muted tiny">Kéo và phóng to trục thời gian, đặt sự kiện trong mạch diễn biến thay vì học các mốc rời rạc.</p></article><article class="card"><div class="feature-icon">${ui.icon("network")}</div><h3>Hiểu những kết nối</h3><p class="muted tiny">Sơ đồ nhân quả cho phép truy vết một chuỗi sự kiện và thảo luận mối liên hệ. Mũi tên là mô hình sư phạm, không khẳng định nguyên nhân duy nhất.</p></article><article class="card"><div class="feature-icon">${ui.icon("sparkles")}</div><h3>Nhớ qua thực hành</h3><p class="muted tiny">Quiz có giải thích, sổ tay cá nhân và phản hồi bài làm giúp người học tự kiểm tra cách hiểu của mình.</p></article></div><div class="grid-2" style="margin-top:23px"><section class="card"><h2 style="font:23px TimelineSerif, Georgia,serif">Từ yêu cầu đến trải nghiệm</h2><p class="muted tiny">Nguyên mẫu nhiều trang, 4 vai trò, dữ liệu học tập lưu cục bộ. Trợ lý AI giúp giải thích và ôn tập khi có kết nối. Câu hỏi và lịch sử hội thoại được gửi đến nhà cung cấp AI khi bạn chọn gửi; hãy đối chiếu nguồn trước khi sử dụng.</p><div class="stack" style="font-size:12px;margin-top:20px"><div class="row">${ui.icon("check", 16)}Trục thời gian, sơ đồ nhân quả, gallery và quiz</div><div class="row">${ui.icon("check", 16)}CRUD sự kiện, thời kỳ, timeline, tài khoản</div><div class="row">${ui.icon("check", 16)}Giao bài → bài làm mô phỏng → chấm → phản hồi</div><div class="row">${ui.icon("check", 16)}Tải, rỗng, lỗi, quyền truy cập và responsive</div></div></section><section class="card"><h2 style="font:23px TimelineSerif, Georgia,serif">Ghi chú học thuật & dữ liệu</h2><p class="muted tiny">Nội dung lịch sử được biên soạn rút gọn để minh họa giao diện. Kiểm chứng lại với SGK, tư liệu gốc và hướng dẫn của giáo viên trước khi dùng cho kiểm tra chính thức.</p><p class="muted tiny">Tranh SVG là minh họa do dự án dựng, không phải ảnh tư liệu gốc. Các mối liên hệ trong sơ đồ dùng để gợi thảo luận, không thay thế phân tích đa nguyên nhân.</p><p class="muted tiny">Mã nguồn và tài liệu có hỗ trợ AI. Chưa có xác nhận review của nhóm, mockup Figma hay video OBS của sinh viên. Bản demo không được coi là bài nộp hoàn chỉnh.</p></section></div><section class="card" style="margin-top:23px"><div class="section-heading" style="margin-top:0"><h2>Bản đồ các màn hình</h2><span class="pill">${routes.length} trang HTML</span></div><div class="screen-list">${routes
+  root.innerHTML = `<section class="about-hero"><div class="eyebrow">BTL-09 · CSE122 · LỊCH SỬ THPT</div><h1>Học quá khứ.<br>Hiểu hiện tại.<br>Mở tương lai.</h1><p>TimeLine kết nối sự kiện, bối cảnh và ý nghĩa để lịch sử trở thành một hành trình khám phá có thể chạm vào.</p><button class="btn btn-primary" data-about-account>Mở không gian của bạn ${ui.icon("arrow", 16)}</button></section><div class="grid-3"><article class="card"><div class="feature-icon">${ui.icon("timeline")}</div><h3>Nhìn thấy dòng chảy</h3><p class="muted tiny">Kéo và phóng to trục thời gian, đặt sự kiện trong mạch diễn biến thay vì học các mốc rời rạc.</p></article><article class="card"><div class="feature-icon">${ui.icon("network")}</div><h3>Hiểu những kết nối</h3><p class="muted tiny">Sơ đồ nhân quả cho phép truy vết một chuỗi sự kiện và thảo luận mối liên hệ. Mũi tên là mô hình sư phạm, không khẳng định nguyên nhân duy nhất.</p></article><article class="card"><div class="feature-icon">${ui.icon("sparkles")}</div><h3>Nhớ qua thực hành</h3><p class="muted tiny">Quiz có giải thích, sổ tay cá nhân và phản hồi bài làm giúp người học tự kiểm tra cách hiểu của mình.</p></article></div><div class="grid-2" style="margin-top:23px"><section class="card"><h2 style="font:23px TimelineSerif, Georgia,serif">Từ yêu cầu đến trải nghiệm</h2><p class="muted tiny">Ứng dụng nhiều trang, 4 vai trò, tài khoản và bài nộp được lưu trên máy chủ. Trợ lý AI giúp giải thích và ôn tập khi có kết nối. Câu hỏi và lịch sử hội thoại được gửi đến nhà cung cấp AI khi bạn chọn gửi; hãy đối chiếu nguồn trước khi sử dụng.</p><div class="stack" style="font-size:12px;margin-top:20px"><div class="row">${ui.icon("check", 16)}Trục thời gian, sơ đồ nhân quả, gallery và quiz</div><div class="row">${ui.icon("check", 16)}CRUD sự kiện, thời kỳ, timeline, tài khoản</div><div class="row">${ui.icon("check", 16)}Giao bài qua liên kết → nhận phiếu → đọc kết quả → nhận xét</div><div class="row">${ui.icon("check", 16)}Tải, rỗng, lỗi, quyền truy cập và responsive</div></div></section><section class="card"><h2 style="font:23px TimelineSerif, Georgia,serif">Ghi chú học thuật & dữ liệu</h2><p class="muted tiny">Nội dung lịch sử được biên soạn rút gọn để minh họa giao diện. Kiểm chứng lại với SGK, tư liệu gốc và hướng dẫn của giáo viên trước khi dùng cho kiểm tra chính thức.</p><p class="muted tiny">Tranh SVG là minh họa do dự án dựng, không phải ảnh tư liệu gốc. Các mối liên hệ trong sơ đồ dùng để gợi thảo luận, không thay thế phân tích đa nguyên nhân.</p><p class="muted tiny">Đăng nhập để đồng bộ bài tập, điểm và sổ tay. Với Phiếu thực hành, học sinh mở liên kết, làm bài và tự chuyển phiếu cho giáo viên. Mã nguồn và tài liệu có hỗ trợ AI.</p></section></div><section class="card" style="margin-top:23px"><div class="section-heading" style="margin-top:0"><h2>Bản đồ các màn hình</h2><span class="pill">${routes.length} trang HTML</span></div><div class="screen-list">${routes
     .filter((item) => !["403", "404"].includes(item.id))
     .map(
       (item) =>
         `<a href="./${item.id}.html">${ui.icon(item.icon, 16)}${e(item.title)}<small class="muted" style="margin-left:auto">${e(item.role)}</small></a>`,
     )
     .join("")}</div></section>`;
-  root.querySelector("[data-about-demo]").onclick = openRolePicker;
+  root.querySelector("[data-about-account]").onclick = openAccount;
 }
 
 function renderAccess(root, code = "403") {
   const missing = code === "404";
-  root.innerHTML = `<section class="error-hero"><span class="error-code">${code}</span><div class="eyebrow">MỘT KHOẢNG DỪNG TRÊN HÀNH TRÌNH</div><h1>${missing ? "Trang sử này chưa được tìm thấy." : "Góc nhìn này dành cho một vai trò khác."}</h1><p>${missing ? "Đường dẫn có thể đã thay đổi. Hãy trở lại trang khám phá và chọn một dấu mốc mới." : "Chọn vai trò mẫu phù hợp để khám phá chức năng học sinh, giáo viên hoặc quản trị viên."}</p><div class="row"><a href="./index.html" class="btn btn-secondary">Về trang khám phá</a><button class="btn btn-primary" data-access-demo>Chọn vai trò ${ui.icon("arrow", 15)}</button></div></section>`;
-  root.querySelector("[data-access-demo]").onclick = openRolePicker;
+  root.innerHTML = `<section class="error-hero"><span class="error-code">${code}</span><div class="eyebrow">MỘT KHOẢNG DỪNG TRÊN HÀNH TRÌNH</div><h1>${missing ? "Trang sử này chưa được tìm thấy." : "Góc nhìn này dành cho một vai trò khác."}</h1><p>${missing ? "Đường dẫn có thể đã thay đổi. Hãy trở lại trang khám phá và chọn một dấu mốc mới." : "Đăng nhập bằng tài khoản có quyền truy cập hoặc trở về trang của bạn."}</p><div class="row"><a href="./index.html" class="btn btn-secondary">Về trang khám phá</a><button class="btn btn-primary" data-access-account>${api.currentUser() ? "Về bảng điều khiển" : "Đăng nhập"} ${ui.icon("arrow", 15)}</button></div></section>`;
+  root.querySelector("[data-access-account]").onclick = openAccount;
 }
 
 function loading(root) {
@@ -673,34 +459,18 @@ function loading(root) {
 
 async function render(root) {
   const user = api.currentUser();
-  if (route.role === "teacher" || route.role === "admin") {
-    if (user?.role !== route.role) return renderAccess(root);
-  }
-  if (
-    ["student-dashboard", "student-submission", "notebook"].includes(page) &&
-    !user
-  ) {
-    root.innerHTML =
-      heading(
-        "Hành trình của riêng bạn",
-        "Chọn tài khoản mẫu để thử tính năng này.",
-      ) +
-      ui.empty(
-        "Một góc học tập đang chờ bạn",
-        "Lưu sự kiện, theo dõi tiến độ và xem bài tập với tài khoản học sinh demo.",
-        '<button class="btn btn-primary" data-start-student>Dùng thử học sinh</button>',
-      );
-    root.querySelector("[data-start-student]").onclick = () =>
-      chooseRole("student");
-    return;
-  }
+  const privatePage = ["teacher", "admin"].includes(route.role) ||
+    ["student-dashboard", "student-submission", "notebook"].includes(page);
+  if (privatePage && user?.role !== route.role) return renderAccess(root);
   const ctx = { root, api, ui, navigate };
   if (page === "index") await renderEditorialHome(ctx);
+  else if (page === "practice") await renderPractice(ctx);
+  else if (page === "teacher-workshop") await renderWorkshop(ctx);
   else if (page === "museum") await renderMuseum(ctx);
   else if (page === "curriculum") await renderCurriculum(ctx);
   else if (page === "exam-prep") await renderExamPrep(ctx);
   else if (["login", "register", "forgot-password"].includes(page))
-    await renderAuth(root);
+    renderAccount(root, page, authArtwork());
   else if (page === "profile") await renderProfile(root);
   else if (page === "settings") await renderSettings(root);
   else if (page === "notifications") await renderNotifications(root);
@@ -711,17 +481,6 @@ async function render(root) {
   }
   else if (page.startsWith("admin-")) await renderAdmin(page, ctx);
   else await renderStudent(page, ctx);
-  if (api.getMode?.() && api.getMode() !== "normal") {
-    const banner = document.createElement("div");
-    banner.className = "demo-mode-banner";
-    banner.innerHTML =
-      '<span>Đang bật mô phỏng dữ liệu. Đổi về bình thường để tiếp tục.</span><button class="btn btn-small btn-secondary">Tắt mô phỏng</button>';
-    banner.querySelector("button").onclick = () => {
-      api.stateMode("normal");
-      location.reload();
-    };
-    root.prepend(banner);
-  }
 }
 
 async function boot() {
@@ -741,7 +500,7 @@ async function boot() {
       root.innerHTML =
         heading(
           "Kết nối dữ liệu cần một chút trợ giúp",
-          "Bản demo chưa thể tải nội dung ở lần thử này.",
+          "Chưa thể tải nội dung ở lần thử này.",
         ) +
         ui.empty(
           "Chưa tải được những trang sử",
@@ -749,7 +508,6 @@ async function boot() {
           '<button class="btn btn-primary" data-retry>Thử lại</button><a class="btn btn-secondary" href="./settings.html">Cài đặt dữ liệu</a>',
         );
       root.querySelector("[data-retry]").onclick = () => {
-        api.stateMode("normal");
         location.reload();
       };
     }
@@ -759,4 +517,7 @@ async function boot() {
   }
 }
 
+window.addEventListener("pageshow",event => {
+  if (event.persisted && (api.currentUser() || ["login","register","forgot-password"].includes(page))) location.reload();
+});
 boot();

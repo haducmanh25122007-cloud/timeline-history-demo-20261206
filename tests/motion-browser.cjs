@@ -155,9 +155,7 @@ async function recordDemo(browser) {
           const overlay = document.querySelector('.motion-transition-screen');
           const state = { leaving: document.documentElement.classList.contains('motion-leaving'), sourceUrl: location.href, visibility: getComputedStyle(overlay).visibility, opacity: Number(getComputedStyle(overlay).opacity), at: performance.now() };
           sessionStorage.setItem('motion-qa-transition', JSON.stringify(state));
-          // View Transition can temporarily suspend painting after its update
-          // callback. Observe a rendered curtain frame rather than sampling an
-          // arbitrary 80ms after the class mutation.
+          // Wait for an actual rendered frame; slow machines can paint late.
           if (state.leaving && state.opacity === 0) requestAnimationFrame(capture);
         };
         requestAnimationFrame(capture);

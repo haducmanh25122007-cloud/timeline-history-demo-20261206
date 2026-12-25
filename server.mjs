@@ -1,3 +1,5 @@
+import {openSchoolDB} from './server/school-db.mjs';
+import {schoolHandler} from './server/school-http.mjs';
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -7,7 +9,7 @@ import { buildHistoryContext } from './server/history-context.mjs';
 import { readGatewayConfig, readListenHost, verifyGatewayRequest, sendGatewayPreflight } from './server/gateway-config.mjs';
 
 const folder=path.dirname(fileURLToPath(import.meta.url));
-const ENV_NAMES=new Set(['AI_PROVIDER','OPENAI_API_KEY','OPENAI_MODEL','GEMINI_API_KEY','GEMINI_MODEL','PORT','HOST','AI_PUBLIC_ORIGIN','AI_ALLOWED_ORIGINS']);
+const ENV_NAMES=new Set(['DATABASE_URL','TIMELINE_SETUP_HASH','SCHOOL_ORIGIN','AI_PROVIDER','OPENAI_API_KEY','OPENAI_MODEL','GEMINI_API_KEY','GEMINI_MODEL','PORT','HOST','AI_PUBLIC_ORIGIN','AI_ALLOWED_ORIGINS']);
 
 /** No interpolation, execution, or environment override when loading .env. */
 export async function loadServerEnv(filename,target=process.env) {
@@ -44,7 +46,7 @@ async function readJSON(req) {
   catch{throw new AIServiceError('INVALID_JSON','Dữ liệu câu hỏi chưa đúng định dạng JSON.',400);}
 }
 
-export async function createTimelineServer({rootDir=folder,env=process.env,fetcher=globalThis.fetch,buildContext=buildHistoryContext,catalog}={}) {
+export async function createTimelineServer({rootDir=folder,env=process.env,fetcher=globalThis.fetch,buildContext=buildHistoryContext,catalog,schoolDB}={}) {
   const root=path.resolve(rootDir);
   const gateway=readGatewayConfig(env);
   if(!catalog) {
@@ -52,10 +54,12 @@ export async function createTimelineServer({rootDir=folder,env=process.env,fetch
     catalog={events:Array.isArray(seed.events)?seed.events:[],lessons:Array.isArray(curriculum.lessons)?curriculum.lessons:[]};
   }
   const service=createAIService({config:readAIConfig(env),fetcher,buildContext,catalog});
+  const school=schoolHandler(schoolDB,env,sendJSON);
   const clients=new Map();let active=0;
   const server=http.createServer(async(req,res)=>{
     let url;
     try{url=new URL(req.url,'http://localhost');}catch{return sendJSON(res,400,{error:{code:'INVALID_URL',message:'Địa chỉ yêu cầu chưa hợp lệ.'}});}
+    if(url.pathname.startsWith('/api/school/')) return school(req,res,url);
     if(url.pathname.startsWith('/api/')) {
       let requestActive=false;let slot;
       const abort=new AbortController();
@@ -90,7 +94,7 @@ export async function createTimelineServer({rootDir=folder,env=process.env,fetch
     try {
       if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);return res.end('Method not allowed');}
       const relative=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);
-      const allowed=/^\/(?:[a-z0-9-]+\.html|db\.json)$/.test(relative) || /^\/(?:assets|css|js)\//.test(relative);
+      const allowed=/^\/[a-z0-9-]+\.html$/.test(relative) || /^\/(?:assets|css|js)\//.test(relative);
       const file=path.resolve(root,`.${relative}`);
       if(!allowed || !file.startsWith(root+path.sep) || /(?:^|[\\/])\./.test(relative) || !Object.hasOwn(types,path.extname(file))){res.writeHead(403);return res.end('Forbidden');}
       const info=await stat(file);
@@ -115,7 +119,9 @@ if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.
   const hostFlag=process.argv.indexOf('--host');
   if(hostFlag>=0 && !process.argv[hostFlag+1])throw new Error('Cần địa chỉ IP sau --host.');
   const host=readListenHost(hostFlag>=0?process.argv[hostFlag+1]:process.env.HOST);
-  const {server}=await createTimelineServer({rootDir:path.join(folder,process.argv.includes('--dist')?'dist':'.'),env:{...process.env,HOST:host}});
+  const useDB = process.env.DATABASE_URL || !process.env.RENDER_EXTERNAL_URL;
+  const schoolDB = useDB ? await openSchoolDB({...process.env,HOST:host}) : null;
+  const {server}=await createTimelineServer({schoolDB,rootDir:path.join(folder,process.argv.includes('--dist')?'dist':'.'),env:{...process.env,HOST:host}});
   server.listen(port,host,()=>console.log(`TimeLine ready: http://${host.includes(':')?`[${host}]`:host}:${port}`));
-  for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(()=>process.exit(0)));
+  for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(async()=>{await schoolDB?.close();process.exit(0);}));
 }

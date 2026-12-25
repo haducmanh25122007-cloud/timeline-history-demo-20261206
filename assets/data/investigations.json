@@ -1,0 +1,405 @@
+[
+  {
+    "id": "p4",
+    "title": "Quảng trường và lời tuyên bố",
+    "media": "independence",
+    "events": [
+      "e43",
+      "e46",
+      "e48"
+    ],
+    "evidence": {
+      "prompt": "Điều gì có thể kiểm tra trực tiếp qua ảnh Ba Đình?",
+      "options": [
+        "Từng câu trong bản Tuyên ngôn",
+        "Quy mô đám đông trong phần quảng trường lọt vào khung hình",
+        "Chính xác có bao nhiêu người ở ngoài khung hình"
+      ],
+      "answer": 1,
+      "why": "Ảnh ghi lại không gian buổi lễ. Muốn trích lời tuyên bố, cần tìm văn bản hoặc bản ghi âm."
+    },
+    "reason": {
+      "prompt": "Vì sao phải phân biệt ngày 19/8 và ngày 2/9/1945?",
+      "options": [
+        "Một mốc là giành chính quyền tại Hà Nội, mốc kia là tuyên bố độc lập.",
+        "Cả hai chỉ cùng một buổi lễ ở Ba Đình.",
+        "Ngày 2/9 là ngày thành lập Mặt trận Việt Minh."
+      ],
+      "answer": 0,
+      "why": "Việt Minh tập hợp lực lượng từ năm 1941. Giành chính quyền ở Hà Nội góp phần vào thắng lợi trên cả nước, tạo điều kiện để tuyên bố độc lập."
+    },
+    "reflection": "Chọn một câu trong Tuyên ngôn và giải thích vì sao bức ảnh không thể thay thế văn bản."
+  },
+  {
+    "id": "p1",
+    "title": "Dấu tích một nền học vấn",
+    "media": "temple",
+    "events": [
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "evidence": {
+      "prompt": "Nếu làm nhãn trưng bày cho bức ảnh, bạn sẽ viết gì?",
+      "options": [
+        "Quang cảnh khoa thi đầu tiên năm 1075",
+        "Kiến trúc nguyên vẹn từ khi lập Văn Miếu",
+        "Khuê Văn Các trong khu Văn Miếu, chụp năm 2014"
+      ],
+      "answer": 2,
+      "why": "Niên đại địa điểm, công trình và bức ảnh là ba thông tin khác nhau. Khuê Văn Các xuất hiện muộn hơn Văn Miếu."
+    },
+    "reason": {
+      "prompt": "Muốn tìm hiểu cách triều Lý chọn người qua thi cử, mốc nào sát câu hỏi nhất?",
+      "options": [
+        "Dời đô ra Thăng Long",
+        "Tổ chức khoa thi Nho học đầu tiên",
+        "Xây dựng Văn Miếu"
+      ],
+      "answer": 1,
+      "why": "Văn Miếu cho thấy vị trí của học vấn. Khoa thi năm 1075 cho thấy tri thức đã được dùng để tuyển chọn người tài."
+    },
+    "reflection": "Phân biệt nơi tôn vinh học vấn với hình thức tuyển chọn người tài bằng hai mốc."
+  },
+  {
+    "id": "p2",
+    "title": "Từ cửa biển vào Gia Định",
+    "media": "tourane",
+    "events": [
+      "e13",
+      "e14",
+      "e15"
+    ],
+    "evidence": {
+      "prompt": "Muốn kiểm tra cách con tàu được thể hiện trong tranh, nên đối chiếu với gì?",
+      "options": [
+        "Hồ sơ tàu và tư liệu độc lập cùng thời",
+        "Một bản in lại chính bức tranh",
+        "Độ tương phản của bản số hóa"
+      ],
+      "answer": 0,
+      "why": "Một bản sao có thể giúp nhìn rõ nét vẽ nhưng không cung cấp lời chứng độc lập về con tàu."
+    },
+    "reason": {
+      "prompt": "Diễn biến nào giải thích việc chiến sự lan vào Nam Kỳ năm 1859?",
+      "options": [
+        "Hiệp ước Nhâm Tuất đã ký trước đó.",
+        "Chiếu Cần Vương đã được ban bố.",
+        "Sau khi bị cầm chân ở Đà Nẵng, quân Pháp chuyển hướng vào Gia Định."
+      ],
+      "answer": 2,
+      "why": "Chiến sự chuyển hướng trước khi triều đình ký Hiệp ước Nhâm Tuất năm 1862. Không thể lấy hiệp ước năm 1862 để giải thích quyết định năm 1859."
+    },
+    "reflection": "Dùng hai địa danh để kể lại sự thay đổi hướng tiến công."
+  },
+  {
+    "id": "p3",
+    "title": "Từ lớp học đến trang sách",
+    "media": "hcm",
+    "events": [
+      "e31",
+      "e32",
+      "e34"
+    ],
+    "evidence": {
+      "prompt": "Hai ghi chú về năm chụp chân dung không thống nhất. Cách ghi nào hợp lý?",
+      "options": [
+        "Ghi năm 1925 vì trùng năm lập Hội",
+        "Ghi khoảng thời gian và nêu điểm chưa thống nhất",
+        "Chọn năm trên tên tệp làm ngày chắc chắn"
+      ],
+      "answer": 1,
+      "why": "Cả hai mốc 1946 và 1947 đều muộn hơn hoạt động ở Quảng Châu. Ảnh giúp nhận diện nhân vật, không ghi lại lớp huấn luyện."
+    },
+    "reason": {
+      "prompt": "Việc xuất bản Đường Kách mệnh có thể hỗ trợ hoạt động của Hội như thế nào?",
+      "options": [
+        "Thay thế hoàn toàn việc đào tạo cán bộ",
+        "Khiến việc lập Hội năm 1925 trở nên cần thiết",
+        "Giúp truyền đạt các nội dung huấn luyện tới nhiều người hơn"
+      ],
+      "answer": 2,
+      "why": "Hội ra đời trước cuốn sách. Văn bản giúp lưu giữ và phổ biến nội dung huấn luyện, bổ sung cho hoạt động tổ chức."
+    },
+    "reflection": "Hãy chọn một mốc về tổ chức và một mốc về truyền bá tư tưởng rồi giải thích mối liên hệ."
+  },
+  {
+    "id": "p5",
+    "title": "Từ chiến trường đến bàn đàm phán",
+    "media": "dienbien",
+    "events": [
+      "e55",
+      "e59",
+      "e60"
+    ],
+    "evidence": {
+      "prompt": "Cần kiểm tra thêm điều gì trước khi gọi đây là ảnh chụp đúng lúc giao chiến?",
+      "options": [
+        "Màu của giao diện bảo tàng",
+        "Vị trí bức ảnh trên trang web",
+        "Thời điểm chụp và khả năng cảnh đã được bố trí lại"
+      ],
+      "answer": 2,
+      "why": "Một hình ảnh biểu tượng có thể được ghi lại sau trận đánh. Hãy kiểm tra chú thích và quá trình hình thành bức ảnh."
+    },
+    "reason": {
+      "prompt": "Giữa Điện Biên Phủ và Genève, nhận định nào chặt chẽ nhất?",
+      "options": [
+        "Thắng lợi quân sự góp phần tạo lợi thế trên bàn đàm phán.",
+        "Hội nghị chỉ khai mạc sau khi hiệp định đã được ký.",
+        "Hai sự kiện là hai tên gọi của cùng một trận đánh."
+      ],
+      "answer": 0,
+      "why": "Ngày 7/5/1954 đánh dấu thắng lợi quân sự. Kết quả ngoại giao tháng 7 còn phụ thuộc vào đàm phán và bối cảnh quốc tế."
+    },
+    "reflection": "Giải thích cách một thay đổi trên chiến trường có thể tác động tới đàm phán."
+  },
+  {
+    "id": "p6",
+    "title": "Một con đường qua hai thập niên",
+    "media": "trail",
+    "events": [
+      "e62",
+      "e70",
+      "e72"
+    ],
+    "evidence": {
+      "prompt": "Ảnh đường Trường Sơn đề năm 1967. Lời giới thiệu nào chính xác?",
+      "options": [
+        "Một đoạn đường được ghi hình sau năm mở tuyến",
+        "Khoảnh khắc mở đường tháng 5/1959",
+        "Toàn bộ mạng lưới vận chuyển năm 1975"
+      ],
+      "answer": 0,
+      "why": "Một đoạn đường ở Khe Sanh không đại diện cho toàn tuyến qua mọi thời kỳ. Cần tách ngày chụp khỏi ngày mở tuyến."
+    },
+    "reason": {
+      "prompt": "Muốn giải thích vai trò hậu cần của tuyến đường, cần tìm thêm tư liệu nào?",
+      "options": [
+        "Danh sách đại biểu ký Hiệp định Paris",
+        "Nhật ký vận chuyển người và hàng qua các cung đường",
+        "Bản tin về lễ kỷ niệm sau chiến tranh"
+      ],
+      "answer": 1,
+      "why": "Các chuyến vận chuyển giúp kiểm tra trực tiếp cách tuyến đường nối hậu phương với tiền tuyến, một yếu tố góp phần vào kết quả năm 1975."
+    },
+    "reflection": "Đặt một câu hỏi mà bạn có thể trả lời bằng nhật ký vận chuyển nhưng chưa thể trả lời bằng ảnh."
+  },
+  {
+    "id": "p7",
+    "title": "Huế trong một thời kỳ mở cửa",
+    "media": "hue",
+    "events": [
+      "e77",
+      "e80",
+      "e82"
+    ],
+    "evidence": {
+      "prompt": "Nên dùng nguồn nào để kiểm tra năm quần thể di tích Cố đô Huế được ghi danh?",
+      "options": [
+        "Năm chụp Ngọ Môn",
+        "Hồ sơ ghi danh của UNESCO",
+        "Năm chuyển ảnh sang định dạng WebP"
+      ],
+      "answer": 1,
+      "why": "Ảnh cho thấy diện mạo di tích vào thời điểm chụp. Quyết định ghi danh thuộc một hồ sơ khác, từ năm 1993."
+    },
+    "reason": {
+      "prompt": "Đặt mốc Huế năm 1993 cạnh mốc ASEAN năm 1995 cho thấy điều gì?",
+      "options": [
+        "UNESCO và ASEAN là cùng một tổ chức.",
+        "Huế được ghi danh là điều kiện bắt buộc để gia nhập ASEAN.",
+        "Giao lưu văn hóa và hợp tác khu vực là hai mặt khác nhau của kết nối quốc tế."
+      ],
+      "answer": 2,
+      "why": "Hai mốc cùng nằm trong thời kỳ Đổi mới, nhưng việc này diễn ra trước việc kia chưa đủ chứng minh quan hệ nhân quả."
+    },
+    "reflection": "Phân biệt hợp tác khu vực với công nhận giá trị di sản bằng hai ví dụ."
+  },
+  {
+    "id": "p8",
+    "title": "Ngày tiếng súng lắng xuống",
+    "media": "armistice",
+    "events": [
+      "e88",
+      "e90",
+      "e98"
+    ],
+    "evidence": {
+      "prompt": "Bức ảnh chụp đám đông tại London cho phép kết luận đến đâu?",
+      "options": [
+        "Tất cả người châu Âu phản ứng giống nhau.",
+        "Hòa ước Versailles được ký tại London.",
+        "Một đám đông tập trung ở một địa điểm vào ngày đình chiến."
+      ],
+      "answer": 2,
+      "why": "Một khung hình chỉ bao quát một nhóm người. Muốn hiểu phản ứng ở những nơi khác cần nhiều lời chứng độc lập."
+    },
+    "reason": {
+      "prompt": "Vì sao năm 1918 và năm 1919 đều xuất hiện trong hồ sơ kết thúc chiến tranh?",
+      "options": [
+        "Đình chiến và ký hòa ước là hai bước khác nhau.",
+        "Hai cách quy đổi lịch tạo ra hai năm.",
+        "Hòa ước Versailles có trước khi chiến tranh bùng nổ."
+      ],
+      "answer": 0,
+      "why": "Đình chiến ngày 11/11/1918 chấm dứt giao tranh trên Mặt trận phía Tây. Hòa ước Versailles năm 1919 quy định các điều khoản với Đức."
+    },
+    "reflection": "Thử viết hai chú thích phân biệt ngừng chiến sự và xác lập điều khoản hòa bình."
+  },
+  {
+    "id": "p9",
+    "title": "Đọc ngược những thế kỷ trước Công nguyên",
+    "media": "pyramids",
+    "events": [
+      "e105",
+      "e106",
+      "e108"
+    ],
+    "evidence": {
+      "prompt": "Ảnh Giza chụp năm 2006 giúp quan sát điều gì rõ nhất?",
+      "options": [
+        "Hình khối công trình còn lại khi chụp",
+        "Từng thao tác của người xây kim tự tháp",
+        "Ngày đặt viên đá đầu tiên"
+      ],
+      "answer": 0,
+      "why": "Ảnh hiện trạng cho biết hình khối còn thấy. Muốn phục dựng kỹ thuật xây dựng cần chứng cứ khảo cổ khác."
+    },
+    "reason": {
+      "prompt": "Vì sao khoảng năm 3200 TCN đứng trước thế kỷ XXVI TCN?",
+      "options": [
+        "Mọi niên đại ước tính đều phải đặt trước mốc chính xác.",
+        "Càng xa về trước Công nguyên, số năm TCN càng lớn.",
+        "Mốc ở Ai Cập luôn đứng sau mốc ở Lưỡng Hà."
+      ],
+      "answer": 1,
+      "why": "Khi đi từ quá khứ về hiện tại, số năm TCN giảm dần. Các con số ở đây là mốc ước định, không phải ngày khởi công chính xác."
+    },
+    "reflection": "Giải thích vì sao không thể sắp các mốc TCN như những số dương thông thường."
+  },
+  {
+    "id": "p10",
+    "title": "Máy móc thay đổi điều gì?",
+    "media": "gutenberg",
+    "events": [
+      "e111",
+      "e113",
+      "e116"
+    ],
+    "evidence": {
+      "prompt": "Cần thêm nguồn nào để so sánh tốc độ làm sách trước và sau kỹ thuật in chữ rời?",
+      "options": [
+        "Hai ảnh chụp cùng một trang sách",
+        "Số bản và thời gian sản xuất của các xưởng in và nơi chép tay",
+        "Địa chỉ thư viện trưng bày bản sách hôm nay"
+      ],
+      "answer": 1,
+      "why": "Một bản in còn lại cho thấy sản phẩm, không tự cho biết mất bao lâu để sản xuất cả loạt sách."
+    },
+    "reason": {
+      "prompt": "Điểm chung giữa in chữ rời và cải tiến máy hơi nước ở đây là gì?",
+      "options": [
+        "Cả hai đều do James Watt thực hiện.",
+        "Cả hai đều phục vụ riêng ngành hàng không.",
+        "Một kỹ thuật làm thay đổi cách nhân bản văn bản, kỹ thuật kia thay đổi nguồn động lực sản xuất."
+      ],
+      "answer": 2,
+      "why": "Đây là sự so sánh về tác động của kỹ thuật. Không có căn cứ từ thứ tự các mốc để kết luận Gutenberg trực tiếp tạo ra máy hơi nước."
+    },
+    "reflection": "Nêu cách một thay đổi về công cụ có thể làm thay đổi công việc của con người."
+  },
+  {
+    "id": "p11",
+    "title": "Một vệ tinh trong tủ kính",
+    "media": "sputnik",
+    "events": [
+      "e117",
+      "e121",
+      "e122"
+    ],
+    "evidence": {
+      "prompt": "Chú thích nào phản ánh đúng loại hiện vật trong ảnh?",
+      "options": [
+        "Vệ tinh đang bay trên quỹ đạo",
+        "Quả tên lửa rời bệ phóng năm 1957",
+        "Bản sao Sputnik 1 trưng bày tại bảo tàng"
+      ],
+      "answer": 2,
+      "why": "Bản sao cho phép tìm hiểu hình dáng thiết bị. Thời gian phóng phải kiểm tra bằng hồ sơ nhiệm vụ."
+    },
+    "reason": {
+      "prompt": "Từ Yalta, Sputnik và Maastricht, cách đọc nào có căn cứ?",
+      "options": [
+        "Ba mốc thuộc ba chủ đề: sắp xếp hậu chiến, khoa học vũ trụ và liên kết châu Âu.",
+        "Hội nghị Yalta thông qua Hiệp ước Maastricht.",
+        "Việc phóng vệ tinh trực tiếp thành lập Liên minh châu Âu."
+      ],
+      "answer": 0,
+      "why": "Ba mốc mở ra những lát cắt khác nhau của thế giới sau 1945. Trình tự thời gian không tự tạo nên một chuỗi nguyên nhân."
+    },
+    "reflection": "Tìm một điểm khác nhau giữa tư liệu dùng để nghiên cứu một hiệp ước và một chuyến phóng vệ tinh."
+  },
+  {
+    "id": "p12",
+    "title": "Từ đền tháp đến hợp tác khu vực",
+    "media": "angkor",
+    "events": [
+      "e123",
+      "e124",
+      "e126"
+    ],
+    "evidence": {
+      "prompt": "Muốn so sánh kiến trúc Angkor Wat và Borobudur, nên bổ sung tư liệu nào?",
+      "options": [
+        "Ảnh và sơ đồ mặt bằng của cả hai quần thể với tỉ lệ rõ ràng",
+        "Một bản sao có kích thước lớn hơn của ảnh Angkor Wat",
+        "Bản đồ các nước gia nhập ASEAN sau năm 1967"
+      ],
+      "answer": 0,
+      "why": "Hai bộ tư liệu cùng loại giúp đối chiếu bố cục và quy mô. Một góc chụp mặt trước chỉ cho thấy một phần của công trình."
+    },
+    "reason": {
+      "prompt": "Từ các công trình cổ và mốc thành lập ASEAN, có thể nói điều gì?",
+      "options": [
+        "ASEAN chỉ đạo xây dựng cả hai quần thể.",
+        "Di sản lâu đời và hợp tác hiện đại phản ánh những thời kỳ khác nhau của khu vực.",
+        "Các nước thành viên ASEAN đã tồn tại nguyên trạng từ thế kỷ VIII."
+      ],
+      "answer": 1,
+      "why": "Đền tháp là dấu tích của các nền văn minh. ASEAN là tổ chức hợp tác ra đời năm 1967, không thể dùng bản đồ thành viên hiện nay để mô tả ranh giới cổ."
+    },
+    "reflection": "Chọn một chi tiết kiến trúc để so sánh và nêu một giới hạn của ảnh chụp."
+  },
+  {
+    "id": "p13",
+    "title": "Những nền văn hóa cùng tồn tại",
+    "media": "bronze",
+    "events": [
+      "e130",
+      "e131",
+      "e132"
+    ],
+    "evidence": {
+      "prompt": "Điều gì cần thêm chứng cứ ngoài ảnh trống đồng?",
+      "options": [
+        "Hoa văn nhìn thấy trên mặt trống",
+        "Hình dáng phần thân trong ảnh",
+        "Cách cư dân sử dụng trống trong từng nghi lễ"
+      ],
+      "answer": 2,
+      "why": "Hoa văn là điều có thể quan sát. Chức năng nghi lễ là cách giải thích cần được kiểm tra với bối cảnh phát hiện và các hiện vật liên quan."
+    },
+    "reason": {
+      "prompt": "Óc Eo (thế kỷ I–VII) và Mỹ Sơn (thế kỷ IV–XIII) cho thấy điều gì?",
+      "options": [
+        "Hai khoảng thời gian có phần chồng lên nhau.",
+        "Một nền văn hóa phải biến mất trước khi nền khác xuất hiện.",
+        "Cả hai đều chỉ tồn tại trước Công nguyên."
+      ],
+      "answer": 0,
+      "why": "Khoảng thế kỷ IV–VII nằm trong cả hai khung niên đại. Xếp theo mốc bắt đầu không có nghĩa là các nền văn hóa lần lượt thay thế nhau."
+    },
+    "reflection": "Nêu một câu hỏi về giao lưu mà sự chồng lấn niên đại gợi ra, rồi đề xuất tư liệu cần tìm."
+  }
+]

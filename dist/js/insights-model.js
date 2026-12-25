@@ -1,4 +1,4 @@
-/** Pure calculations for the demonstration class report. No inferred trends. */
+import { forClass, deadline } from './classwork.js?v=5.0.0';
 const alive = (item) => item && !['archived', 'disabled', 'inactive', 'draft', 'cancelled'].includes(item.status);
 const round = (value) => Math.round(value * 10) / 10;
 const finite = (value) => value !== null && value !== '' && Number.isFinite(Number(value));
@@ -31,12 +31,12 @@ export function buildClassInsights(data, { className = null, now = Date.now() } 
     const progress = (data.progress || []).filter((item) => alive(item) && item.userId === student.id && item.completed && eventIds.has(item.eventId));
     const completed = new Set(progress.map((item) => item.eventId));
     const quizzes = (data.quizResults || []).filter((item) => item.userId === student.id && validQuiz(item));
-    const assigned = assignments.filter((item) => !item.className || item.className === student.className);
+    const assigned = assignments.filter(item => forClass(item, student));
     const assignedIds = new Set(assigned.map((item) => item.id));
     const submissions = (data.submissions || []).filter((item) => alive(item) && item.userId === student.id && assignedIds.has(item.assignmentId));
     const sent = submissions.filter((item) => ['submitted', 'pending', 'graded', 'completed'].includes(item.status));
     const sentIds = new Set(sent.map((item) => item.assignmentId));
-    const overdue = assigned.filter((item) => Number.isFinite(Date.parse(item.dueDate)) && Date.parse(item.dueDate) < clock && !sentIds.has(item.id)).length;
+    const overdue = assigned.filter((item) => deadline(item.dueDate) < clock && !sentIds.has(item.id)).length;
     const graded = sent.filter((item) => {
       const points = Number(assignmentMap.get(item.assignmentId)?.points);
       return item.status === 'graded' && finite(item.score) && points > 0 && Number(item.score) >= 0 && Number(item.score) <= points;

@@ -15,7 +15,7 @@ async function repository(store = new Map()) {
     ok: true,
     json: async () => structuredClone(seed),
   });
-  const url = new URL('../js/api.js', import.meta.url);
+  const url = new URL('./support/mock-repository.mjs', import.meta.url);
   url.searchParams.set('testInstance', String(++instance));
   const { api } = await import(url.href);
   await api.init();
@@ -24,6 +24,7 @@ async function repository(store = new Map()) {
 
 test('seed has complete collections, unique IDs, timestamps, valid references and answer keys', async () => {
   const { api } = await repository();
+  await api.importData(seed);
   const database = await api.exportData();
   const has = (collection, id) => database[collection].some((record) => record.id === id);
   assert.equal(database.events.length, 132);
@@ -144,7 +145,7 @@ test('validation rejects invalid fields, missing references and self-referential
   await assert.rejects(api.create('events', { name: 'Test', periodId: 'missing', year: 1945, description: 'Text' }));
   await assert.rejects(api.create('periods', { name: 'Bad range', startYear: 2000, endYear: 1900 }));
   await assert.rejects(api.create('users', { name: 'Test', email: 'not-an-email', role: 'student' }));
-  await assert.rejects(api.create('users', { name: 'Test', email: 'hocsinh1@timeline.demo', role: 'student' }));
+  await assert.rejects(api.create('users', { name: 'Test', email: 'student@device.invalid', role: 'student' }));
   await assert.rejects(api.create('causalityLinks', { fromEventId: 'e1', toEventId: 'e1', label: 'Invalid' }));
   await assert.rejects(api.create('quizQuestions', { prompt: 'Invalid key', options: ['a', 'b'], correctIndex: 8 }));
   await assert.rejects(api.update('events', 'missing', { name: 'Test' }));

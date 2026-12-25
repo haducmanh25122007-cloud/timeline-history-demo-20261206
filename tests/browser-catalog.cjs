@@ -1,4 +1,4 @@
-/* Upgrade the exact 96-event public edition in an isolated browser profile. */
+/* Keep the original 96-event public edition in an isolated browser profile. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -31,10 +31,8 @@ const base = process.env.TIMELINE_BASE || 'http://127.0.0.1:4189/';
       notes:JSON.parse(localStorage.getItem('timeline.study.notes.v1')),
       session:localStorage.getItem('timeline-demo-session-v1'),
     }));
-    assert.equal(result.db.events.length,132);
-    assert.equal(result.db.meta.catalogVersion,4);
-    assert.equal(result.db.periods.find(p => p.id === 'p8').startYear,1776);
-    assert.equal(result.db.periods.find(p => p.id === 'p8').name,'Lịch sử thế giới cận – hiện đại');
+    assert.deepEqual(result.db,old,'Local edits and the old session must stay isolated from server accounts.');
+    assert.equal(await page.locator('[data-account-open]').getAttribute('aria-label'),'Đăng nhập');
     assert.equal(result.db.events.find(e => e.id === 'e48').description,'Ghi chú hiệu đính riêng của giáo viên.');
     for(const collection of ['users','submissions','bookmarks','progress','quizResults']) assert.deepEqual(result.db[collection],old[collection]);
     assert.equal(result.notes[0].title,'Ghi chú cần giữ');
@@ -42,9 +40,9 @@ const base = process.env.TIMELINE_BASE || 'http://127.0.0.1:4189/';
     assert.match(await page.locator('[data-period-summary]').innerText(),/Văn minh thế giới cổ/);
     await page.reload();
     await page.locator('.study-period-tab').first().waitFor();
-    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('timeline-demo-database-v1')).events.length),132);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('timeline-demo-database-v1')).events.length),96);
     assert.deepEqual(errors,[]);
-    const report = {checkedAt:new Date().toISOString(),base,fromEvents:96,toEvents:132,periods:13,
+    const report = {checkedAt:new Date().toISOString(),base,preservedLocalEvents:96,serverEvents:132,periods:13,
       preserved:['teacher edit','users','submissions','bookmarks','progress','quizResults','notes','session'],idempotent:true,errors};
     await fs.mkdir(path.join(__dirname,'../.preview/catalog-verification'),{recursive:true});
     await fs.writeFile(path.join(__dirname,'../.preview/catalog-verification/report.json'),JSON.stringify(report,null,2));

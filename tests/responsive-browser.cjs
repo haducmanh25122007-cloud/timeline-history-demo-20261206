@@ -1,3 +1,4 @@
+const {signIn} = require('./support/school.cjs');
 /* Check responsive reading surfaces and the actual mobile navigation workflow. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -36,7 +37,7 @@ const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.previ
   try {
     for (const [width, height] of [[320, 900], [375, 812], [414, 896], [667, 375], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
       await page.setViewportSize({ width, height });
-      for (const route of ['index.html', 'museum.html?mode=exhibit', 'museum.html?mode=stars', 'museum.html?mode=compare', 'student-timeline.html', 'student-causality.html', 'student-quiz.html', 'gallery.html', 'login.html', 'settings.html']) {
+      for (const route of ['index.html', 'museum.html?mode=exhibit', 'museum.html?mode=stars', 'museum.html?mode=compare', 'student-timeline.html', 'student-causality.html', 'student-quiz.html', 'practice.html', 'practice.html?set=p9', 'gallery.html', 'login.html', 'settings.html']) {
         await go(route);
         await fit(`${width}×${height} ${route}`);
         if (route.includes('mode=exhibit')) {
@@ -103,13 +104,21 @@ const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.previ
 
     for (const [role, routes] of [
       ['student', ['student-dashboard.html', 'student-submission.html', 'notebook.html']],
-      ['teacher', ['teacher-dashboard.html', 'teacher-event-manage.html', 'teacher-assignment.html']],
+      ['teacher', ['teacher-dashboard.html', 'teacher-workshop.html', 'teacher-event-manage.html', 'teacher-assignment.html']],
       ['admin', ['admin-dashboard.html', 'admin-user-management.html', 'admin-config.html']],
     ]) {
-      await page.getByRole('button', { name: 'Bản demo', exact: true }).click();
-      await page.locator(`[data-role="${role}"]`).click();
+      await signIn(page,base,role);
       await page.waitForURL(`**/${role}-dashboard.html`);
       await page.locator('#main-content h1').first().waitFor();
+      if (role === 'student') {
+        await go('notebook.html');
+        assert.equal(await page.locator('.study-bookmark-card').count(), 0, 'New learners start with an empty notebook');
+        for (const event of ['e48', 'e59']) {
+          await go('museum.html?mode=exhibit&event=' + event);
+          await page.locator('[data-museum-save]').click();
+          await page.locator('[data-museum-save][aria-pressed=true]').waitFor();
+        }
+      }
       for (const [width, height] of [[320, 568], [667, 375], [768, 1024], [1024, 768]]) {
         await page.setViewportSize({ width, height });
         for (const route of routes) {

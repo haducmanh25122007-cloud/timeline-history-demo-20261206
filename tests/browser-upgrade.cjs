@@ -1,3 +1,4 @@
+const {signIn} = require('./support/school.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -65,8 +66,7 @@ const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.previ
     assert.match(await page.locator('[data-museum-media-label]').textContent(), /Ảnh|Tranh|Bản đồ|Đồ họa/);
     assert.match(await page.locator('.museum-footnote').innerText(), /Ảnh và phim có nguồn/);
     assert.doesNotMatch(await page.locator('[data-museum-credit]').innerText(), /Ngọ Môn/);
-    await page.getByRole('button',{name:'Bản demo',exact:true}).click();
-    await page.locator('[data-role="student"]').click();
+    await signIn(page,base,'student');
     await page.locator('.study-dashboard-hero').waitFor();
     await go('museum.html?event=e48&mode=exhibit');
     const save = page.locator('[data-museum-save]');
@@ -89,8 +89,7 @@ const out = process.env.TIMELINE_ARTIFACTS || path.resolve(__dirname, '../.previ
     checks.push({label:'student bookmark toggle, completion persistence and reading helper',pass:true});
     await go('student-quiz.html?period=p4');
     assert.equal(await page.locator('#quiz-setup select[name=period]').inputValue(),'p4');
-    await page.getByRole('button',{name:'Bản demo',exact:true}).click();
-    await page.locator('[data-role="teacher"]').click();
+    await signIn(page,base,'teacher');
     await page.locator('#insights-class').waitFor();
     await page.locator('#insights-class').selectOption('class-0');
     const rows = await page.locator('.insights-table tbody tr').count();

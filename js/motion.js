@@ -62,7 +62,7 @@ export function initMotion(root = document) {
   let frame = 0;
   let scanFrame = 0;
   let navTimer = 0;
-  let transitionTimer = 0;
+  let curtainEnd;
   let enterTimer = 0;
   let escapeTimer = 0;
   let navigating = false;
@@ -71,7 +71,6 @@ export function initMotion(root = document) {
   let previousFrame = 0;
   let revealObserver;
   let revealFallback = 0;
-  let viewTransition;
 
   const progress = doc.createElement('div');
   progress.className = 'motion-scroll-progress';
@@ -124,14 +123,13 @@ export function initMotion(root = document) {
 
   function clearNavigation() {
     navigationId++;
+    if (curtainEnd) curtain.removeEventListener('transitionend', curtainEnd);
+    curtainEnd = null;
     win.clearTimeout(navTimer);
-    win.clearTimeout(transitionTimer);
     win.clearTimeout(escapeTimer);
-    navTimer = transitionTimer = escapeTimer = 0;
+    navTimer = escapeTimer = 0;
     navigating = false;
     html.classList.remove('motion-leaving');
-    viewTransition?.skipTransition?.();
-    viewTransition = null;
   }
 
   function schedule() {
@@ -319,39 +317,23 @@ export function initMotion(root = document) {
     event.preventDefault();
     navigating = true;
     const requestId = ++navigationId;
-    let departureScheduled = false;
-    const isCurrent = () => requestId === navigationId && navigating && !destroyed && !suspended && !reduced;
-    const depart = () => { if (isCurrent()) html.classList.add('motion-leaving'); };
-    const scheduleDeparture = () => {
-      if (!isCurrent() || departureScheduled) return;
-      departureScheduled = true;
-      win.clearTimeout(transitionTimer);
-      transitionTimer = 0;
-      depart();
-      // A view-transition update may be delayed while the browser captures its
-      // old state. Only count the curtain's visible interval once it is ready.
-      navTimer = win.setTimeout(() => {
-        navTimer = 0;
-        if (!isCurrent()) return;
-        try { win.location.assign(href); }
-        catch { clearNavigation(); }
-      }, 220);
+    // Let the CSS curtain finish painting before leaving this document.
+    // A timeout covers background tabs where transitionend can be skipped.
+    const leave = () => {
+      if (requestId !== navigationId || !navigating || destroyed || suspended || reduced || !navTimer) return;
+      win.clearTimeout(navTimer);
+      navTimer = 0;
+      curtain.removeEventListener('transitionend', curtainEnd);
+      curtainEnd = null;
+      try { win.location.assign(href); }
+      catch { clearNavigation(); }
     };
-    const fallback = () => {
-      if (!isCurrent()) return;
-      viewTransition?.skipTransition?.();
-      scheduleDeparture();
+    curtainEnd = event => {
+      if (event.target === curtain && event.propertyName === 'opacity') leave();
     };
-    if (typeof doc.startViewTransition === 'function') {
-      // The optional API must not trap a click if its callback/ready promise
-      // stalls. Late callbacks are guarded by the navigation request identity.
-      transitionTimer = win.setTimeout(fallback, 300);
-      try {
-        viewTransition = doc.startViewTransition(depart);
-        viewTransition.ready.then(scheduleDeparture, fallback);
-        viewTransition.finished.catch(() => {});
-      } catch { fallback(); }
-    } else scheduleDeparture();
+    curtain.addEventListener('transitionend', curtainEnd);
+    html.classList.add('motion-leaving');
+    navTimer = win.setTimeout(leave, 650);
     // A denied or interrupted navigation must never leave a curtain over the UI.
     escapeTimer = win.setTimeout(clearNavigation, 1800);
   }

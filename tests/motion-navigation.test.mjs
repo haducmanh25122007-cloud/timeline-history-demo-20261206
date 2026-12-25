@@ -4,15 +4,13 @@ import { initMotion } from '../js/motion.js';
 
 // Exercise the engine's real event/lifecycle path with a deterministic clock.
 // No fake CSS or promise timing is used as evidence of visual browser output.
-function harness({ transition = 'pending' } = {}) {
+function harness() {
   const listeners = new Map();
   const timers = new Map();
   const navigations = [];
   let now = 0;
   let nextId = 1;
-  let update;
-  let ready;
-  let skipped = 0;
+  const created = [];
   const events = () => ({
     addEventListener(type, handler) { const handlers = listeners.get(this) || new Map(); handlers.set(type, [...(handlers.get(type) || []), handler]); listeners.set(this, handlers); },
     removeEventListener(type, handler) { const handlers = listeners.get(this); if (handlers) handlers.set(type, (handlers.get(type) || []).filter(item => item !== handler)); },
@@ -32,13 +30,9 @@ function harness({ transition = 'pending' } = {}) {
     requestAnimationFrame: () => nextId++, cancelAnimationFrame() {},
     MutationObserver: class { observe() {} disconnect() {} },
   };
-  const doc = { ...events(), nodeType: 9, defaultView: win, body, documentElement: html, createElement: element, querySelectorAll: () => [] };
-  if (transition !== 'absent') doc.startViewTransition = callback => {
-    if (transition === 'throw') throw new Error('Unavailable transition');
-    update = callback;
-    return { ready: new Promise(resolve => { ready = resolve; }), finished: new Promise(() => {}), skipTransition() { skipped++; } };
-  };
+  const doc = { ...events(), nodeType: 9, defaultView: win, body, documentElement: html, createElement() { const el = element(); created.push(el); return el; }, querySelectorAll: () => [] };
   const cleanup = initMotion(doc);
+  const curtain = created.find(el => el.className === 'motion-transition-screen');
   const dispatch = (target, type, event = {}) => (listeners.get(target)?.get(type) || []).forEach(handler => handler(event));
   const click = () => {
     const anchor = { getAttribute: name => name === 'href' ? './museum.html' : null, hasAttribute: () => false, closest: selector => selector === 'a[href]' ? anchor : null };
@@ -55,51 +49,52 @@ function harness({ transition = 'pending' } = {}) {
     }
     now = end;
   };
-  return { click, advance, cleanup, navigations, html, update: () => update?.(), ready: () => ready?.(), suspend: () => dispatch(win, 'pagehide'), get skipped() { return skipped; } };
+  function finish(propertyName = 'opacity', target = curtain) {
+    dispatch(curtain, 'transitionend', {propertyName, target});
+  }
+  return {click, advance, finish, cleanup, navigations, html, suspend: () => dispatch(win, 'pagehide')};
 }
 
-test('navigation waits for a delayed view-transition callback and ready state before the curtain interval', async () => {
+test('navigation waits for the curtain even if the browser paints late', () => {
   const h = harness();
-  h.click(); h.advance(200);
+  h.click();
+  h.advance(330);
   assert.equal(h.navigations.length, 0);
-  h.update();
   assert(h.html.classList.contains('motion-leaving'));
-  h.advance(40);
-  assert.equal(h.navigations.length, 0);
-  h.ready(); await Promise.resolve();
-  h.advance(219); assert.equal(h.navigations.length, 0);
-  h.advance(1); assert.deepEqual(h.navigations, [{ href: 'https://example.org/timeline/museum.html', at: 460, curtain: true }]);
+  h.finish();
+  assert.deepEqual(h.navigations, [{ href: 'https://example.org/timeline/museum.html', at: 330, curtain: true }]);
+  h.finish(); h.advance(2000);
+  assert.equal(h.navigations.length, 1);
   h.cleanup();
 });
 
-test('a stalled optional transition falls back to the curtain and still follows the link once', async () => {
+test('missing animation events still lead to one navigation within a second', () => {
   const h = harness();
-  h.click(); h.advance(300);
-  assert.equal(h.skipped, 1);
-  assert(h.html.classList.contains('motion-leaving'));
-  h.advance(220); assert.equal(h.navigations.length, 1);
-  h.update(); h.ready(); await Promise.resolve();
-  h.advance(500); assert.equal(h.navigations.length, 1);
+  h.click(); h.advance(1000);
+  assert.equal(h.navigations.length, 1);
+  assert.equal(h.navigations[0].curtain, true);
+  h.finish(); h.advance(1000);
+  assert.equal(h.navigations.length, 1);
   h.cleanup();
 });
 
-test('suspension or teardown cancels timers and invalidates a late transition callback', async () => {
+test('suspension or teardown cancels navigation and ignores late animation events', () => {
   for (const action of ['suspend', 'cleanup']) {
     const h = harness();
     h.click(); h.advance(100); h[action]();
-    h.update(); h.ready(); await Promise.resolve(); h.advance(2000);
+    h.finish(); h.advance(2000);
     assert.equal(h.navigations.length, 0, action);
     assert.equal(h.html.classList.contains('motion-leaving'), false, action);
     h.cleanup();
   }
 });
 
-test('unavailable or throwing view-transition APIs use the same 220ms curtain path', () => {
-  for (const transition of ['absent', 'throw']) {
-    const h = harness({ transition });
-    h.click(); h.advance(219); assert.equal(h.navigations.length, 0, transition);
-    h.advance(1); assert.equal(h.navigations.length, 1, transition);
-    assert.equal(h.navigations[0].curtain, true);
-    h.cleanup();
-  }
+test('a child animation or another CSS property cannot finish navigation early', () => {
+  const h = harness();
+  h.click(); h.advance(100);
+  h.finish('opacity', {}); h.finish('translate');
+  assert.equal(h.navigations.length, 0);
+  h.advance(120); h.finish();
+  assert.equal(h.navigations.length, 1);
+  h.cleanup();
 });

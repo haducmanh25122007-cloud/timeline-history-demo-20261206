@@ -1,15 +1,15 @@
-import { mountLearningHelper } from "./learning-helper.js?v=4.4.2";
+import { forClass, lockReason, pendingForStudent, recentActivity } from './classwork.js?v=5.0.0';
+import { mountLearningHelper } from "./learning-helper.js?v=5.0.0";
 /*
  * TimeLine learner workspace.
- * All writes below target the browser's demonstration database only.
+ * All writes below target this browser's workspace.
  * This module does not call or submit to an LMS.
  */
 
-import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=4.4.2';
-import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=4.4.2';
-import { eventVideo } from './curated-video.js?v=4.4.2';
+import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=5.0.0';
+import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=5.0.0';
+import { eventVideo } from './curated-video.js?v=5.0.0';
 
-const NOTES_KEY = 'timeline.study.notes.v1';
 const DRAFT_KEY = 'timeline.study.drafts.v1';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -18,7 +18,7 @@ function active(items) {
 }
 
 function userId(api) {
-  return api.currentUser()?.id || 'student-1';
+  return api.currentUser()?.id || null;
 }
 
 function getStorage(key, fallback) {
@@ -117,7 +117,7 @@ function bindEvents(container, selector, handler) {
 async function setEventCompleted(event, ctx, button) {
   const { api, ui } = ctx;
   if (!api.currentUser()) {
-    ui.toast('Chọn tài khoản học sinh demo để lưu tiến độ.', 'info');
+    ui.toast('Đăng nhập bằng tài khoản học sinh để lưu tiến độ.', 'info');
     return;
   }
   button.disabled = true;
@@ -140,7 +140,7 @@ async function setEventCompleted(event, ctx, button) {
 async function toggleBookmark(event, ctx, button) {
   const { api, ui } = ctx;
   if (!api.currentUser()) {
-    ui.toast('Chọn tài khoản học sinh demo để lưu sự kiện.', 'info');
+    ui.toast('Đăng nhập bằng tài khoản học sinh để lưu sự kiện.', 'info');
     return;
   }
   button.disabled = true;
@@ -233,12 +233,13 @@ async function renderDashboard(ctx) {
     api.list('submissions'),
   ]);
   const events = active(rawEvents);
-  const progress = allProgress.filter((item) => item.userId === userId(api) && item.completed);
+  const progress = allProgress.filter(item => item.userId === userId(api) && item.completed && events.some(event => event.id === item.eventId));
   const results = rawResults.filter((item) => item.userId === userId(api));
   const learned = new Set(progress.map((item) => item.eventId));
   const rate = events.length ? Math.round(learned.size / events.length * 100) : 0;
   const average = results.length ? (results.reduce((sum, item) => sum + Number(item.score || 0) / Math.max(1, Number(item.total || 1)) * 10, 0) / results.length).toFixed(1) : '—';
-  const pending = active(assignments).filter((assignment) => !submissions.some((submission) => submission.assignmentId === assignment.id && submission.userId === userId(api) && submission.status !== 'draft'));
+  const pending = pendingForStudent(assignments, submissions, api.currentUser());
+  const week = recentActivity(progress, results);
   const featuredPeriod = periods.find((period) => period.id === 'p4') || periods[0];
   const nextEvent = events.find((event) => event.periodId === featuredPeriod?.id && !learned.has(event.id)) || events[0];
   const recent = [...results].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 5);
@@ -265,7 +266,7 @@ async function renderDashboard(ctx) {
       <section>
         <div class="section-heading"><div><p class="eyebrow">MỞ BẢN ĐỒ TRI THỨC</p><h2>Hành trình theo giai đoạn</h2></div><a href="student-timeline.html">Xem tất cả ${ui.icon('arrow-right', 16)}</a></div>
         <div class="study-period-list">
-          ${periods.slice(0, 6).map((period, index) => {
+          ${periods.map((period, index) => {
             const total = events.filter((event) => event.periodId === period.id).length;
             const done = events.filter((event) => event.periodId === period.id && learned.has(event.id)).length;
             const percent = total ? Math.round(done / total * 100) : 0;
@@ -274,7 +275,13 @@ async function renderDashboard(ctx) {
         </div>
       </section>
       <aside class="study-side-stack">
-        <section class="card study-week-card"><div class="section-heading"><h3>Nhịp học của bạn</h3>${ui.icon('sun')}</div><p class="muted">Mỗi lần khám phá là một bước tiến.</p><div class="study-week-days">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((day, index) => `<div><span>${day}</span><i class="${index < Math.min(learned.size, 7) ? 'done' : ''}">${index < Math.min(learned.size, 7) ? ui.icon('check', 13) : '·'}</i></div>`).join('')}</div><div class="study-week-caption">Minh họa nhịp học từ số sự kiện đã hoàn thành.</div></section>
+        <section class="card study-week-card">
+          <div class="section-heading"><h3>7 ngày gần đây</h3>${ui.icon('sun')}</div>
+          <p class="muted">Sự kiện đã đánh dấu và lượt quiz hoàn thành.</p>
+          <div class="study-week-days">${week.map(day => `<div title="${ui.formatDate(day.start)}: ${day.count} hoạt động"><span>${ui.formatDate(day.start).slice(0,2)}</span><i class="${day.count ? 'done' : ''}">${day.count || '·'}</i></div>`).join('')}</div>
+          <div class="study-week-caption">${ui.formatDate(week[0].start)} – ${ui.formatDate(week[6].start)} · giờ Việt Nam</div>
+          <a class="text-link" href="./practice.html">Mở phòng thực hành ${ui.icon('arrow',16)}</a>
+        </section>
         <a class="study-quiz-promo" href="student-quiz.html"><span class="study-quiz-orbit">?</span><p class="eyebrow">THỬ THÁCH NHỎ</p><h3>Bạn nhớ được<br>bao nhiêu?</h3><p>5 câu hỏi. Một góc nhìn mới.</p><span class="btn study-btn-cream">Ôn tập ngay ${ui.icon('arrow-right', 16)}</span></a>
         <section class="card"><div class="section-heading"><h3>Bài tập cần hoàn thành</h3>${ui.icon('clipboard')}</div>${pending.slice(0, 3).map((assignment) => `<a class="study-assignment-mini" href="student-submission.html?assignment=${encodeURIComponent(assignment.id)}"><strong>${ui.escape(assignment.title)}</strong><small>${ui.icon('clock', 13)} ${ui.formatDate(assignment.dueDate)}</small></a>`).join('') || '<p class="muted">Bạn đã hoàn thành các bài tập hiện có.</p>'}</section>
       </aside>
@@ -298,7 +305,7 @@ async function renderTimeline(ctx, preview = false) {
   const completed = new Set(allProgress.filter((item) => item.userId === userId(api) && item.completed).map((item) => item.eventId));
   root.innerHTML = `
     ${heading(ui, preview ? 'Một chuyến ghé thăm lịch sử' : 'Khám phá lịch sử', 'Mỗi cột mốc, một câu chuyện.', 'Kéo dải thời gian, chạm vào sự kiện và khám phá những điều đã làm nên hôm nay.', `<a href="student-causality.html" class="btn btn-secondary">${ui.icon('git-branch')} Kết nối nhân quả</a>`)}
-    ${preview ? '<div class="study-preview-note">Bạn đang xem học liệu mẫu công khai. Chọn tài khoản demo để lưu tiến độ và sổ tay.</div>' : ''}
+    ${preview ? '<div class="study-preview-note">Bạn đang xem học liệu công khai. Mở không gian học sinh để lưu tiến độ và ghi chú.</div>' : ''}
     <div class="study-period-tabs" role="group" aria-label="Chọn giai đoạn">${periods.map((period) => `<button class="study-period-tab ${period.id === currentPeriod ? 'active' : ''}" data-period="${ui.escape(period.id)}"><span>${formatHistoricalYear(period.startYear)}–${formatHistoricalYear(period.endYear)}</span><strong>${ui.escape(period.name.replace(/^Lịch sử Việt Nam\s*/i, ''))}</strong></button>`).join('')}</div>
     <section class="study-timeline-summary" data-period-summary></section>
     <section class="card study-timeline-card">
@@ -536,14 +543,14 @@ async function renderQuiz(ctx) {
   let startedAt = 0;
   let saved = false;
   let saving = false;
-  const configuredLength = Number(getStorage('timeline-demo-admin-config-v1', {}).quizLength ?? 10);
+  const configuredLength = Number(api.settings().quizLength ?? 10);
   const defaultLength = Number.isInteger(configuredLength) && configuredLength >= 3 && configuredLength <= 30 ? configuredLength : 10;
   const requestedPeriod = new URLSearchParams(location.search).get('period');
   let quizSettings = { period: periods.some(p => p.id === requestedPeriod) ? requestedPeriod : '', count: defaultLength, difficulty: '' };
   root.innerHTML = heading(ui, 'Luyện tập chủ động', 'Một thử thách nhỏ. Một trí nhớ tốt hơn.', 'Chọn đáp án, đọc lời giải và kết nối kiến thức với các sự kiện bạn vừa khám phá.') + '<div data-quiz-stage></div>';
   const stage = root.querySelector('[data-quiz-stage]');
   function showSetup() {
-    stage.innerHTML = `<div class="study-quiz-setup"><section class="card study-quiz-setup-form"><span class="study-setup-icon">${ui.icon('sparkles', 32)}</span><p class="eyebrow">THIẾT KẾ LƯỢT ÔN TẬP CỦA BẠN</p><h2>Sẵn sàng kết nối các mảnh ghép?</h2><p class="muted">Không áp lực thời gian. Mỗi câu hỏi có giải thích để bạn hiểu sâu và ghi nhớ lâu hơn.</p><form id="quiz-setup"><label class="form-field">Giai đoạn lịch sử<select name="period">${periodOptions(periods, quizSettings.period, 'Khám phá tất cả giai đoạn')}</select></label><div class="form-grid"><label class="form-field">Số câu hỏi<select name="count"><option value="5">5 câu · Khởi động</option><option value="10">10 câu · Luyện tập</option><option value="15">15 câu · Thử thách</option></select></label><label class="form-field">Mức độ<select name="difficulty"><option value="">Tất cả mức độ</option><option value="easy">Nhận biết</option><option value="medium">Thông hiểu</option><option value="hard">Vận dụng</option></select></label></div><p class="study-form-error" aria-live="polite" data-quiz-setup-error></p><button class="btn btn-primary study-quiz-start" type="submit">Bắt đầu hành trình ôn tập ${ui.icon('arrow-right')}</button></form><div class="study-quiz-assurance">${ui.icon('shield-check', 16)} Kết quả chỉ lưu trong dữ liệu demo của trình duyệt.</div></section><aside class="study-quiz-setup-art"><div class="study-quiz-art-circle">?</div><span class="study-floating-date">1945</span><span class="study-floating-date second">1954</span><p>Không chỉ là<br><em>những con số.</em></p><div>Mỗi mốc thời gian đều có một câu chuyện.</div></aside></div><section class="grid-3 study-quiz-benefits"><article><span>01</span><h3>Nhớ bằng liên hệ</h3><p>Đặt sự kiện vào bối cảnh, thay vì ghi nhớ từng con số riêng lẻ.</p></article><article><span>02</span><h3>Hiểu qua giải thích</h3><p>Nhận lời giải ngay sau mỗi câu và biết vì sao đáp án phù hợp.</p></article><article><span>03</span><h3>Theo dõi tiến bộ</h3><p>Kết quả được ghi nhận để bạn tự quan sát hành trình học của mình.</p></article></section>`;
+    stage.innerHTML = `<div class="study-quiz-setup"><section class="card study-quiz-setup-form"><span class="study-setup-icon">${ui.icon('sparkles', 32)}</span><p class="eyebrow">THIẾT KẾ LƯỢT ÔN TẬP CỦA BẠN</p><h2>Sẵn sàng kết nối các mảnh ghép?</h2><p class="muted">Không áp lực thời gian. Mỗi câu hỏi có giải thích để bạn hiểu sâu và ghi nhớ lâu hơn.</p><form id="quiz-setup"><label class="form-field">Giai đoạn lịch sử<select name="period">${periodOptions(periods, quizSettings.period, 'Khám phá tất cả giai đoạn')}</select></label><div class="form-grid"><label class="form-field">Số câu hỏi<select name="count"><option value="5">5 câu · Khởi động</option><option value="10">10 câu · Luyện tập</option><option value="15">15 câu · Thử thách</option></select></label><label class="form-field">Mức độ<select name="difficulty"><option value="">Tất cả mức độ</option><option value="easy">Nhận biết</option><option value="medium">Thông hiểu</option><option value="hard">Vận dụng</option></select></label></div><p class="study-form-error" aria-live="polite" data-quiz-setup-error></p><button class="btn btn-primary study-quiz-start" type="submit">Bắt đầu hành trình ôn tập ${ui.icon('arrow-right')}</button></form><div class="study-quiz-assurance">${ui.icon('shield-check', 16)} Đăng nhập bằng tài khoản học sinh để lưu kết quả.</div></section><aside class="study-quiz-setup-art"><div class="study-quiz-art-circle">?</div><span class="study-floating-date">1945</span><span class="study-floating-date second">1954</span><p>Không chỉ là<br><em>những con số.</em></p><div>Mỗi mốc thời gian đều có một câu chuyện.</div></aside></div><section class="grid-3 study-quiz-benefits"><article><span>01</span><h3>Nhớ bằng liên hệ</h3><p>Đặt sự kiện vào bối cảnh, thay vì ghi nhớ từng con số riêng lẻ.</p></article><article><span>02</span><h3>Hiểu qua giải thích</h3><p>Nhận lời giải ngay sau mỗi câu và biết vì sao đáp án phù hợp.</p></article><article><span>03</span><h3>Theo dõi tiến bộ</h3><p>Kết quả được ghi nhận để bạn tự quan sát hành trình học của mình.</p></article></section>`;
     const setup = stage.querySelector('#quiz-setup');
     if (![5, 10, 15].includes(quizSettings.count)) {
       const configuredOption = document.createElement('option');
@@ -604,7 +611,7 @@ async function renderQuiz(ctx) {
     stage.querySelector('[data-quiz-event]')?.addEventListener('click', () => showEvent(associated, ctx, events));
   }
   async function persistResult() {
-    if (saved || saving || !api.currentUser()) return;
+    if (saved || saving || api.currentUser()?.role !== 'student') return;
     saving = true;
     try {
       await api.create('quizResults', {
@@ -633,7 +640,7 @@ async function renderQuiz(ctx) {
     const score = answers.filter((answer) => answer.correct).length;
     const percent = Math.round(score / Math.max(1, chosen.length) * 100);
     const seconds = Math.round((Date.now() - startedAt) / 1000);
-    stage.innerHTML = `<div class="study-quiz-result"><section class="card study-result-hero"><div class="study-result-laurel">${ui.icon(percent >= 80 ? 'award' : 'flag', 45)}</div><p class="eyebrow">THÊM MỘT BƯỚC TRÊN HÀNH TRÌNH</p><h2>${percent >= 80 ? 'Bạn đã kết nối rất tốt!' : 'Mỗi lần ôn tập là một lần hiểu sâu hơn.'}</h2><p class="muted">${percent >= 80 ? 'Tiếp tục mở rộng bản đồ tri thức của bạn nhé.' : 'Đọc lại những câu chưa đúng, rồi thử một lượt mới.'}</p><div class="study-result-numbers"><div><strong>${score}<small>/${chosen.length}</small></strong><span>Câu trả lời đúng</span></div><div><strong>${percent}<small>%</small></strong><span>Độ chính xác</span></div><div><strong>${Math.floor(seconds / 60)}<small>p ${seconds % 60}s</small></strong><span>Thời gian ôn tập</span></div></div><p class="study-result-save" data-result-save>${api.currentUser() ? 'Đang ghi nhận kết quả…' : 'Chọn tài khoản demo để lưu kết quả học tập.'}</p><div class="study-detail-actions"><button class="btn btn-primary" data-quiz-again>${ui.icon('rotate-ccw')} Ôn tập một lượt mới</button><a href="student-dashboard.html" class="btn btn-secondary">Về góc học tập</a></div></section><section class="study-quiz-review"><div class="section-heading"><h2>Cùng nhìn lại các câu trả lời</h2><span>${chosen.length} câu hỏi</span></div>${chosen.map((question, questionIndex) => {
+    stage.innerHTML = `<div class="study-quiz-result"><section class="card study-result-hero"><div class="study-result-laurel">${ui.icon(percent >= 80 ? 'award' : 'flag', 45)}</div><p class="eyebrow">THÊM MỘT BƯỚC TRÊN HÀNH TRÌNH</p><h2>${percent >= 80 ? 'Bạn đã kết nối rất tốt!' : 'Mỗi lần ôn tập là một lần hiểu sâu hơn.'}</h2><p class="muted">${percent >= 80 ? 'Tiếp tục mở rộng bản đồ tri thức của bạn nhé.' : 'Đọc lại những câu chưa đúng, rồi thử một lượt mới.'}</p><div class="study-result-numbers"><div><strong>${score}<small>/${chosen.length}</small></strong><span>Câu trả lời đúng</span></div><div><strong>${percent}<small>%</small></strong><span>Độ chính xác</span></div><div><strong>${Math.floor(seconds / 60)}<small>p ${seconds % 60}s</small></strong><span>Thời gian ôn tập</span></div></div><p class="study-result-save" data-result-save>${api.currentUser()?.role === 'student' ? 'Đang ghi nhận kết quả…' : 'Đăng nhập bằng tài khoản học sinh trước khi làm bài để ghi lại kết quả.'}</p><div class="study-detail-actions"><button class="btn btn-primary" data-quiz-again>${ui.icon('rotate-ccw')} Ôn tập một lượt mới</button><a href="student-dashboard.html" class="btn btn-secondary">Về góc học tập</a></div></section><section class="study-quiz-review"><div class="section-heading"><h2>Cùng nhìn lại các câu trả lời</h2><span>${chosen.length} câu hỏi</span></div>${chosen.map((question, questionIndex) => {
       const answer = answers[questionIndex];
       return `<details class="card study-review-item"><summary><span class="study-review-indicator ${answer.correct ? 'correct' : 'incorrect'}">${ui.icon(answer.correct ? 'check' : 'x', 17)}</span><div><small>CÂU ${questionIndex + 1}</small><strong>${ui.escape(question.prompt)}</strong></div>${ui.icon('chevron-down', 19)}</summary><div class="study-review-answer"><p>Bạn chọn: <strong>${ui.escape(question.options[answer.selectedIndex])}</strong></p><p>Đáp án: <strong>${ui.escape(question.options[Number(question.correctIndex)])}</strong></p><div>${ui.escape(question.explanation)}</div></div></details>`;
     }).join('')}</section></div>`;
@@ -648,17 +655,17 @@ async function renderSubmissions(ctx) {
   const [rawAssignments, rawSubmissions] = await Promise.all([
     api.list('assignments'), api.list('submissions'),
   ]);
-  const assignments = active(rawAssignments);
+  const assignments = rawAssignments.filter(item => forClass(item, api.currentUser()));
   let submissions = rawSubmissions.filter((submission) => submission.userId === userId(api) && submission.status !== 'archived');
   const params = new URLSearchParams(location.search);
   let current = assignments.find((assignment) => assignment.id === params.get('assignment')) || assignments[0];
-  root.innerHTML = `${heading(ui, 'Biến kiến thức thành lập luận', 'Viết nên góc nhìn của bạn.', 'Đọc yêu cầu, lập luận bằng dẫn chứng và nhận phản hồi từ giáo viên trong bản demo.')}<div class="study-demo-boundary">${ui.icon('info', 19)} Đây là khu thực hành nội bộ. Nút gửi chỉ lưu vào cơ sở dữ liệu demo của trình duyệt, không nộp lên hệ thống môn học.</div><div class="study-submission-layout"><aside class="card study-assignment-picker"><p class="eyebrow">BÀI TẬP CỦA BẠN</p><div data-assignment-list></div></aside><section data-assignment-detail></section></div>`;
+  root.innerHTML = `${heading(ui, 'Biến kiến thức thành lập luận', 'Viết nên góc nhìn của bạn.', 'Đọc yêu cầu, lập luận bằng dẫn chứng và nhận phản hồi từ giáo viên.')}<div class="study-demo-boundary">${ui.icon('info', 19)} Bấm Lưu bản nháp để viết tiếp trên thiết bị khác. Sau khi nộp, bạn sẽ nhận điểm và nhận xét tại đây. Nếu nhận liên kết Phiếu thực hành, hãy mở trực tiếp liên kết đó.</div><div class="study-submission-layout"><aside class="card study-assignment-picker"><p class="eyebrow">BÀI TẬP CỦA BẠN</p><div data-assignment-list></div></aside><section data-assignment-detail></section></div>`;
   function refreshList() {
     const list = root.querySelector('[data-assignment-list]');
     list.innerHTML = assignments.map((assignment) => {
       const submission = submissions.find((item) => item.assignmentId === assignment.id);
-      return `<button class="study-assignment-choice ${current?.id === assignment.id ? 'active' : ''}" data-assignment="${ui.escape(assignment.id)}"><span>${ui.escape(assignment.className || 'LỚP HỌC DEMO')}</span><strong>${ui.escape(assignment.title)}</strong><small>${ui.icon('clock', 13)} ${ui.formatDate(assignment.dueDate)}</small>${ui.badge(submission?.status || 'open')}</button>`;
-    }).join('') || '<p class="muted">Chưa có bài tập. Giáo viên có thể tạo bài mới trong bản demo.</p>';
+      return `<button class="study-assignment-choice ${current?.id === assignment.id ? 'active' : ''}" data-assignment="${ui.escape(assignment.id)}"><span>${ui.escape(assignment.className || 'MỌI LỚP')}</span><strong>${ui.escape(assignment.title)}</strong><small>${ui.icon('clock', 13)} ${ui.formatDate(assignment.dueDate)}</small>${submission ? ui.badge(submission.status) : ui.badge(lockReason(assignment) ? 'closed' : 'open')}</button>`;
+    }).join('') || '<p class="muted">Chưa có bài tập. Kiểm tra tên lớp trong hồ sơ của bạn.</p>';
     list.querySelectorAll('[data-assignment]').forEach((button) => button.addEventListener('click', () => {
       current = assignments.find((assignment) => assignment.id === button.dataset.assignment);
       refreshList();
@@ -668,15 +675,22 @@ async function renderSubmissions(ctx) {
   function showCurrent() {
     const detail = root.querySelector('[data-assignment-detail]');
     if (!current) {
-      detail.innerHTML = ui.empty('Chưa có bài tập', 'Chọn vai trò giáo viên để tạo một đề bài cho lớp.');
+      detail.innerHTML = ui.empty('Chưa có bài tập', 'Bài tập sẽ xuất hiện ở đây khi giáo viên giao bài cho lớp của bạn.');
       return;
     }
     const submission = submissions.find((item) => item.assignmentId === current.id);
     const drafts = getStorage(DRAFT_KEY, {});
     const draftId = `${userId(api)}:${current.id}`;
-    const content = drafts[draftId]?.content ?? submission?.content ?? '';
-    const locked = submission && ['pending', 'submitted', 'graded'].includes(submission.status);
-    detail.innerHTML = `<article class="card study-assignment-detail"><div class="study-assignment-meta">${chip(ui, current.className || 'Lớp học demo')}${chip(ui, `${current.points || 10} điểm`, 'sage')}${ui.badge(submission?.status || 'pending')}</div><h2>${ui.escape(current.title)}</h2><p class="muted">Hạn thực hành: ${ui.formatDate(current.dueDate)}</p><section class="study-assignment-prompt"><p class="eyebrow">YÊU CẦU BÀI TẬP</p><p>${ui.escape(current.description)}</p></section><div class="study-writing-tips"><strong>${ui.icon('lightbulb', 18)} Một lập luận tốt có gì?</strong><span>Luận điểm rõ ràng</span><span>Dẫn chứng lịch sử</span><span>Giải thích mối liên hệ</span></div>${submission?.status === 'graded' ? `<section class="study-grade-card"><div><p class="eyebrow">PHẢN HỒI TỪ GIÁO VIÊN DEMO</p><h3>Bài viết của bạn đã được nhận xét</h3><p>${ui.escape(submission.feedback || 'Giáo viên đã ghi nhận bài thực hành của bạn.')}</p></div><strong>${Number(submission.score || 0)}<small>/${current.points || 10}</small></strong></section>` : ''}<form id="submission-form"><label class="form-field" for="assignment-writing">Bài viết của bạn<textarea id="assignment-writing" name="content" rows="13" minlength="80" maxlength="20000" placeholder="Bắt đầu bằng luận điểm của bạn. Sau đó bổ sung mốc thời gian và dẫn chứng phù hợp…" ${locked ? 'readonly' : ''}>${ui.escape(content)}</textarea></label><div class="study-writing-status"><span data-draft-status>${locked ? 'Bản đã gửi trong demo' : drafts[draftId] ? 'Bản nháp đã lưu trên thiết bị' : 'Nội dung được tự lưu trên thiết bị'}</span><span data-word-count>${content.trim() ? content.trim().split(/\s+/).length : 0} từ</span></div><p class="study-form-error" data-submission-error aria-live="polite"></p><div class="study-submission-actions">${locked ? `<div class="study-sent-note">${ui.icon('check-circle', 19)} ${submission.status === 'graded' ? 'Đã hoàn thành vòng nhận xét trong demo.' : 'Đang chờ giáo viên demo nhận xét.'}</div><button class="btn btn-secondary" type="button" data-revise>${ui.icon('pencil', 17)} Mở lại bản nháp</button>` : `<button class="btn btn-secondary" type="button" data-save-draft>${ui.icon('save', 17)} Lưu bản nháp demo</button><button class="btn btn-primary" type="submit">Gửi vào bản demo ${ui.icon('arrow-right', 17)}</button>`}</div></form></article>`;
+    const newerDraft = drafts[draftId] && (!submission || (submission.status === 'draft' && drafts[draftId].updatedAt > submission.updatedAt));
+    const content = newerDraft ? drafts[draftId].content : submission?.content || '';
+    const reason = lockReason(current, submission);
+    const locked = Boolean(reason);
+    detail.innerHTML = `<article class="card study-assignment-detail"><div class="study-assignment-meta">${chip(ui, current.className || 'Mọi lớp')}${chip(ui, `${Number(current.points || 10)} điểm`, 'sage')}${ui.badge(submission?.status || (locked ? 'closed' : 'open'))}</div><h2>${ui.escape(current.title)}</h2><p class="muted">Hạn nộp: ${ui.formatDate(current.dueDate)} · giờ Việt Nam</p><section class="study-assignment-prompt"><p class="eyebrow">YÊU CẦU BÀI TẬP</p><p>${ui.escape(current.description)}</p></section><div class="study-writing-tips"><strong>${ui.icon('lightbulb', 18)} Một lập luận tốt có gì?</strong><span>Luận điểm rõ ràng</span><span>Dẫn chứng lịch sử</span><span>Giải thích mối liên hệ</span></div>${submission?.status === 'graded' ? `<section class="study-grade-card"><div><p class="eyebrow">PHẢN HỒI TỪ GIÁO VIÊN</p><h3>Bài viết của bạn đã được nhận xét</h3><p>${ui.escape(submission.feedback || 'Giáo viên đã ghi nhận bài thực hành của bạn.')}</p></div><strong>${Number(submission.score || 0)}<small>/${Number(current.points || 10)}</small></strong></section>` : ''}<form id="submission-form"><label class="form-field" for="assignment-writing">Bài viết của bạn<textarea id="assignment-writing" name="content" rows="13" minlength="80" maxlength="20000" placeholder="Bắt đầu bằng luận điểm của bạn. Sau đó bổ sung mốc thời gian và dẫn chứng phù hợp…" ${locked ? 'readonly' : ''}>${ui.escape(content)}</textarea></label><div class="study-writing-status"><span data-draft-status>${locked ? reason : newerDraft ? 'Nháp tự lưu trên máy' : submission ? 'Nháp đã lưu vào tài khoản' : 'Nháp tự lưu trên máy · Bấm Lưu bản nháp để xem trên máy khác'}</span><span data-word-count>${content.trim() ? content.trim().split(/\s+/).length : 0} từ</span></div><p class="study-form-error" data-submission-error aria-live="polite"></p><div class="study-submission-actions">
+          ${locked ? `<div class="study-sent-note">${ui.icon('info', 19)} ${reason === 'Đã nộp' ? 'Đã gửi tới giáo viên. Bạn có thể xem phản hồi tại đây.' : reason + ' · Chỉ xem'}</div>` : `
+          <button class="btn btn-secondary" type="button" data-save-draft>${ui.icon('save', 17)} Lưu bản nháp</button>
+          <button class="btn btn-primary" type="submit">Nộp cho giáo viên ${ui.icon('arrow-right', 17)}</button>`}
+        </div>
+      </form></article>`;
     const textarea = detail.querySelector('#assignment-writing');
     const form = detail.querySelector('#submission-form');
     textarea.addEventListener('input', () => {
@@ -692,12 +706,17 @@ async function renderSubmissions(ctx) {
     });
     async function save(status) {
       if (!api.currentUser()) {
-        ui.toast('Chọn tài khoản học sinh demo để lưu bài viết.', 'info');
+        ui.toast('Đăng nhập bằng tài khoản học sinh để lưu bài viết.', 'info');
+        return;
+      }
+      const reasonNow = lockReason(current, submission);
+      if (reasonNow) {
+        detail.querySelector('[data-submission-error]').textContent = reasonNow + '. Bạn vẫn có thể sao chép bài viết.';
         return;
       }
       const text = textarea.value.trim();
-      if (!text || (status === 'pending' && text.length < 80)) {
-        detail.querySelector('[data-submission-error]').textContent = status === 'pending' ? 'Hãy viết ít nhất 80 ký tự trước khi gửi bản thực hành.' : 'Bản nháp cần có nội dung trước khi lưu.';
+      if (text.length < 10 || (status === 'pending' && text.length < 80)) {
+        detail.querySelector('[data-submission-error]').textContent = status === 'pending' ? 'Hãy viết ít nhất 80 ký tự trước khi gửi bản thực hành.' : 'Bản nháp cần có ít nhất 10 ký tự.';
         textarea.focus();
         return;
       }
@@ -706,10 +725,15 @@ async function renderSubmissions(ctx) {
       try {
         const data = { assignmentId: current.id, userId: userId(api), content: text, status, score: null, feedback: '', submittedAt: status === 'pending' ? new Date().toISOString() : null };
         const result = submission ? await api.update('submissions', submission.id, data) : await api.create('submissions', data);
+        try {
+          const local = getStorage(DRAFT_KEY, {});
+          delete local[draftId];
+          setStorage(DRAFT_KEY, local);
+        } catch { /* Bản trên máy chủ đã lưu. */ }
         const found = submissions.findIndex((item) => item.id === result.id);
         if (found >= 0) submissions[found] = result;
         else submissions.push(result);
-        ui.toast(status === 'pending' ? 'Đã gửi trong bản demo. Không có bài nào được nộp lên LMS.' : 'Đã lưu bản nháp demo.');
+        ui.toast(status === 'pending' ? 'Đã nộp bài cho giáo viên.' : 'Đã lưu bản nháp.');
         refreshList();
         showCurrent();
       } catch (error) {
@@ -718,16 +742,6 @@ async function renderSubmissions(ctx) {
       }
     }
     detail.querySelector('[data-save-draft]')?.addEventListener('click', () => save('draft'));
-    detail.querySelector('[data-revise]')?.addEventListener('click', async () => {
-      try {
-        const updated = await api.update('submissions', submission.id, { status: 'draft' });
-        submissions = submissions.map((item) => item.id === updated.id ? updated : item);
-        refreshList();
-        showCurrent();
-      } catch (error) {
-        ui.toast(error.message || 'Chưa thể mở lại bản nháp.', 'error');
-      }
-    });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (locked) return;
@@ -766,19 +780,14 @@ async function renderNotebook(ctx) {
   const [rawEvents, rawBookmarks] = await Promise.all([api.list('events'), api.list('bookmarks')]);
   const events = active(rawEvents);
   let bookmarks = rawBookmarks.filter((item) => item.userId === userId(api) && item.status !== 'archived');
-  let notes = getStorage(NOTES_KEY, []).filter((item) => item.userId === userId(api));
+  let notes = await api.list('notes');
   let tab = 'bookmarks';
   let query = '';
   root.innerHTML = `${heading(ui, 'Bản đồ tri thức của riêng bạn', 'Sổ tay của người khám phá.', 'Lưu lại cột mốc đáng nhớ, tự viết lại kiến thức và kết nối các ý tưởng.', `<button class="btn btn-secondary" data-export-notes>${ui.icon('download')} Xuất sổ tay</button><button class="btn btn-primary" data-new-note>${ui.icon('plus')} Viết ghi chú</button>`)}<section class="study-notebook-banner"><span>${ui.icon('notebook-pen', 50)}</span><div><p class="eyebrow">GHI LẠI ĐỂ HIỂU SÂU HƠN</p><h2>Điều bạn tự diễn đạt,<br>là điều bạn thực sự ghi nhớ.</h2></div><div><strong data-notebook-total>${bookmarks.length + notes.length}</strong><small>MẢNH GHÉP ĐÃ LƯU</small></div></section><div class="study-notebook-toolbar"><div class="study-view-switch"><button data-note-tab="bookmarks" class="active">${ui.icon('bookmark', 17)} Sự kiện đã lưu <span data-bookmark-count>${bookmarks.length}</span></button><button data-note-tab="notes">${ui.icon('pencil', 17)} Ghi chú của tôi <span data-notes-count>${notes.length}</span></button></div><div class="study-search-wrap">${ui.icon('search', 18)}<input class="search-input" id="notebook-search" type="search" placeholder="Tìm trong sổ tay…" aria-label="Tìm trong sổ tay"/></div></div><div data-notebook-content></div>`;
-  function saveNotes(updated) {
-    const all = getStorage(NOTES_KEY, []).filter((item) => item.userId !== userId(api));
-    setStorage(NOTES_KEY, [...all, ...updated]);
-    notes = updated;
-  }
   function editNote(note = null) {
     const dialog = ui.modal(note ? 'Chỉnh sửa ghi chú' : 'Thêm một mảnh ghép tri thức', `<form id="note-form" class="study-note-form"><label class="form-field">Tiêu đề<input name="title" required maxlength="150" placeholder="Điều mình muốn ghi nhớ…" value="${ui.escape(note?.title || '')}"/></label><label class="form-field">Gắn với sự kiện<select name="eventId"><option value="">Ghi chú chung</option>${events.map((event) => `<option value="${ui.escape(event.id)}" ${note?.eventId === event.id ? 'selected' : ''}>${ui.escape(`${event.year} · ${event.name}`)}</option>`).join('')}</select></label><label class="form-field">Ý tưởng của bạn<textarea name="content" rows="8" required minlength="10" maxlength="12000" placeholder="Thử giải thích bằng lời của chính bạn…">${ui.escape(note?.content || '')}</textarea></label><p class="study-form-error" data-note-error aria-live="polite"></p><div class="study-detail-actions"><button type="button" class="btn btn-secondary" data-cancel-note>Hủy</button><button type="submit" class="btn btn-primary">${ui.icon('save', 17)} Lưu ghi chú</button></div></form>`);
     dialog.querySelector('[data-cancel-note]').addEventListener('click', ui.closeModal);
-    dialog.querySelector('#note-form').addEventListener('submit', (event) => {
+    dialog.querySelector('#note-form').addEventListener('submit', async (event) => {
       event.preventDefault();
       const form = new FormData(event.target);
       const title = String(form.get('title')).trim();
@@ -787,15 +796,20 @@ async function renderNotebook(ctx) {
         dialog.querySelector('[data-note-error]').textContent = 'Nhập tiêu đề và ít nhất 10 ký tự nội dung.';
         return;
       }
-      const record = { id: note?.id || ui.uid('note'), userId: userId(api), title, content, eventId: form.get('eventId') || null, createdAt: note?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() };
+      const fields = {title,content,eventId:form.get('eventId') || null};
+      const saveButton = event.target.querySelector('[type=submit]');
+      if (saveButton.disabled) return;
+      saveButton.disabled = true;
       try {
-        saveNotes(note ? notes.map((item) => item.id === note.id ? record : item) : [record, ...notes]);
+        const record = note ? await api.update('notes',note.id,fields) : await api.create('notes',fields);
+        notes = [record,...notes.filter(item=>item.id !== record.id)];
         ui.closeModal();
-        ui.toast('Đã lưu ghi chú trên thiết bị.');
+        ui.toast('Đã lưu ghi chú vào tài khoản.');
         tab = 'notes';
         refresh();
-      } catch {
-        dialog.querySelector('[data-note-error]').textContent = 'Bộ nhớ trình duyệt đã đầy. Hãy xuất sổ tay trước khi thêm ghi chú.';
+      } catch (failure) {
+        saveButton.disabled = false;
+        dialog.querySelector('[data-note-error]').textContent = failure.message;
       }
     });
   }
@@ -830,9 +844,10 @@ async function renderNotebook(ctx) {
       content.querySelector('[data-empty-note]')?.addEventListener('click', () => editNote());
       content.querySelectorAll('[data-edit-note]').forEach((button) => button.addEventListener('click', () => editNote(notes.find((note) => note.id === button.dataset.editNote))));
       content.querySelectorAll('[data-remove-note]').forEach((button) => button.addEventListener('click', () => {
-        ui.confirm('Xóa ghi chú này?', 'Ghi chú sẽ được gỡ khỏi sổ tay trên thiết bị. Bạn có thể xuất sổ tay trước khi xóa.', () => {
+        ui.confirm('Xóa ghi chú này?', 'Ghi chú sẽ được gỡ khỏi sổ tay trên các thiết bị.', async () => {
           try {
-            saveNotes(notes.filter((note) => note.id !== button.dataset.removeNote));
+            await api.archive('notes',button.dataset.removeNote);
+            notes = notes.filter(note=>note.id !== button.dataset.removeNote);
             refresh();
             ui.toast('Đã xóa ghi chú.');
           } catch {
@@ -848,7 +863,7 @@ async function renderNotebook(ctx) {
   root.querySelector('#notebook-search').addEventListener('input', (event) => { query = event.target.value; refresh(); });
   root.querySelector('[data-export-notes]').addEventListener('click', () => {
     const selected = bookmarks.map((bookmark) => events.find((event) => event.id === bookmark.eventId)).filter(Boolean);
-    const markdown = [`# Sổ tay TimeLine`, ``, `Xuất ngày ${new Date().toLocaleDateString('vi-VN')}. Dữ liệu học tập từ bản demo.`, ``, `## Sự kiện đã lưu`, ``, ...selected.flatMap((event) => [`### ${event.year} — ${event.name}`, '', event.description || '', '', event.significance || '', '']), `## Ghi chú của tôi`, '', ...notes.flatMap((note) => [`### ${note.title}`, '', note.content, '', `Cập nhật: ${note.updatedAt}`, ''])].join('\n');
+    const markdown = [`# Sổ tay TimeLine`, ``, `Xuất ngày ${new Date().toLocaleDateString('vi-VN')}. Dữ liệu sổ tay cá nhân.`, ``, `## Sự kiện đã lưu`, ``, ...selected.flatMap((event) => [`### ${event.year} — ${event.name}`, '', event.description || '', '', event.significance || '', '']), `## Ghi chú của tôi`, '', ...notes.flatMap((note) => [`### ${note.title}`, '', note.content, '', `Cập nhật: ${note.updatedAt}`, ''])].join('\n');
     const url = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;

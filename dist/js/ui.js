@@ -141,7 +141,7 @@ const statusNames = {
   archived: "Đã lưu trữ",
   pending: "Chờ phản hồi",
   graded: "Đã chấm",
-  submitted: "Đã gửi demo",
+  submitted: "Đã nộp",
   completed: "Hoàn thành",
   rejected: "Bị từ chối",
   cancelled: "Đã hủy",

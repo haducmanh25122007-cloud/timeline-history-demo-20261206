@@ -8,3 +8,7 @@ qoder-dist/
 !.env.example
 Thumbs.db
 .DS_Store
+.timeline-data/
+.test-results-local.txt
+*.key
+TimeLine-private-*/

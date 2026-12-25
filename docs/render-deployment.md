@@ -1,66 +1,35 @@
-# Render deployment — 06/12/2026
+# Triển khai TimeLine 5 trên Render
 
-Deploy the complete website and AI gateway from branch `codex/render-ai`.
+Dịch vụ web [timeline-edu](https://timeline-edu.onrender.com/) và cơ sở dữ liệu PostgreSQL nằm tại Singapore. Dùng dịch vụ hiện có; không tạo bản sao từ Blueprint nếu chỉ cần phát hành phiên bản mới.
 
-## Current service connection
-
-The public website is `https://timeline-edu.onrender.com` (Singapore,
-`srv-dcanvf0jo6nc73c2e8g0`). Gemini rejected calls from that service with HTTP 400,
-`FAILED_PRECONDITION`, and an unsupported-location message. Its configured status
-does not mean generated answers work.
-
-Reuse the existing Free Oregon service at
-`https://timeline-history-ai-us.onrender.com` (`srv-dcakvjgjo6nc73bomu3g`) as the AI
-gateway. A real browser question there returned a generated answer about Apollo 11
-in 1969 on 06/12/2026. Its server environment contains the existing Gemini secret;
-no secret belongs in the frontend.
-
-`AI_SITE_GATEWAYS` in `js/ai-config.js` maps only the exact public website origin to
-that gateway. Local previews and the gateway's own site keep same-origin requests.
-Explicit `AI_API_BASE_URL` settings still take precedence. Set the Oregon service's
-`AI_ALLOWED_ORIGINS=https://timeline-edu.onrender.com` and redeploy it before
-publishing the frontend mapping. The gateway does not receive website cookies.
-
-If changing the website hostname, update both the mapping and the gateway's allowed
-origin. To roll back the connection, remove this mapping and rebuild. The Singapore
-service's direct `/api/ai/chat` still uses its local provider configuration; the
-website uses the mapped Oregon endpoint. Unsupported-location failures now return
-`PROVIDER_LOCATION_UNSUPPORTED` with a specific message rather than a generic
-provider error.
-
-| Setting | Value |
+| Thiết lập | Giá trị |
 | --- | --- |
-| Service | `timeline-history-ai` |
-| Runtime | Node 22 |
-| Region | Singapore |
-| Compute | Free, $0/month |
-| Build | `node build.mjs` |
+| Nhánh GitHub | `codex/render-ai` |
+| Môi trường | Node.js 22, `HOST=0.0.0.0`, cổng do Render cấp |
+| Build | `npm ci --omit=dev && node build.mjs` |
 | Start | `node server.mjs --dist` |
-| Health check | `/api/ai/status` |
-| Environment | `HOST=0.0.0.0`, `AI_PROVIDER=gemini`, `GEMINI_MODEL=gemini-3.1-flash-lite` |
-| Secret | `GEMINI_API_KEY`, entered only in Render |
+| Kiểm tra dữ liệu | `GET /api/school/health` → HTTP 200, `{"ready":true}` |
+| Biến riêng | `DATABASE_URL` là Internal Database URL của Postgres cùng vùng; `TIMELINE_SETUP_HASH` chỉ dùng khi khởi tạo |
 
-Keep `AI_API_BASE_URL = ''` to serve the website and API at the same origin.
-Render provides `PORT` and `RENDER_EXTERNAL_URL`; no local `.env` is included.
-Free instances sleep when inactive. Gemini API usage follows the provider account's separate quota.
+## Khởi tạo lần đầu trên một cơ sở dữ liệu mới
 
-## Verified before deployment
+1. Tạo mã ngẫu nhiên 32 byte và băm SHA-256 trên máy chủ sở hữu. Lưu mã ngoài thư mục dự án. Ví dụ sau chạy trong thư mục riêng và không ghi đè mã hiện có:
 
-- Node v24.22.1: `npm test` passed 115 tests, with no failures or skipped tests.
-- Pinned deployment runtime Node v22.23.5: all 115 tests passed and `node build.mjs` succeeded.
-- `npm run build` succeeded: 28 pages, 132 events, 132 questions, 119 files in `dist`.
-- Exact configured credentials and common credential patterns were absent from all 322 publication candidate files. `.env` is ignored.
-- Render's public-repository form was prepared with Free compute and Singapore region.
+```sh
+node -e "const c=require('node:crypto'),code=c.randomBytes(32).toString('hex');require('node:fs').writeFileSync('setup.key',code,{flag:'wx',mode:0o600});console.log(c.createHash('sha256').update(code).digest('hex'))"
+```
 
-These checks establish local readiness. A successful Render deployment and real public chat still require observation after deployment.
+2. Chỉ nhập chuỗi băm vào `TIMELINE_SETUP_HASH`. Với máy cục bộ, dùng `.env` và chạy lại Node. Với Render, đặt biến môi trường trên dịch vụ web và triển khai. Không ghi thông tin kết nối, mật khẩu hay mã gốc vào Git hoặc nội dung tĩnh.
+3. Trên máy của chủ sở hữu, mở `/login.html?setup=1` tại website vừa cài. Nhập họ tên, email chưa đăng ký, mã trong `setup.key` và mật khẩu từ 10 đến 128 ký tự. Chỉ điền mã vào biểu mẫu, không đặt trên URL. Lưu riêng mã khôi phục hiện một lần. Máy chủ từ chối khởi tạo lần hai. Gỡ biến khởi tạo sau khi xác nhận đăng nhập.
+4. Từ đây, vào **Đăng nhập → Quản lý tài khoản** để duyệt giáo viên, gán lớp và tạo thêm quản trị viên. Không đăng ký quyền quản trị bằng biểu mẫu công khai.
 
-## Check the deployed service
+## Kiểm tra và vận hành
 
-1. Open the service's actual HTTPS URL from Render.
-2. Read `/api/ai/status`; expect `configured: true` and no credential fields.
-3. Open **Hỏi AI**, ask about Apollo 11, then ask a follow-up question.
-4. Confirm both responses and the source links, including at a narrow viewport.
+- Kiểm tra commit đang Live trùng với nhánh phát hành. Xem health, sau đó kiểm tra phiên khách ở `/api/school/session`, đăng ký học sinh và đăng nhập lại trên trình duyệt khác. Không dùng dữ liệu học sinh thật trong kiểm thử tự động.
+- Bản dựng chỉ sao chép tài nguyên và giao diện. Bảng được tạo trong PostgreSQL khi Node khởi động; học liệu công khai chỉ được khởi tạo một lần. Không đưa tài khoản và bài làm mẫu vào PostgreSQL.
+- Gói miễn phí có thể ngủ khi không sử dụng. Theo dõi ngày hết hạn của Postgres trong Dashboard, chủ động sao lưu và chuyển sang cơ sở dữ liệu hoạt động trước thời hạn. Xuất JSON trong giao diện không thay thế sao lưu PostgreSQL.
+- Khi cần quay lại bản trước, chọn commit tương thích trong Deploys của dịch vụ web. Giữ nguyên cơ sở dữ liệu. Bản 4.x không đọc các tài khoản 5.x; không dùng làm bản thay thế lâu dài.
 
-## Stop or roll back
+## Gateway AI
 
-Suspend the service in Render to stop handling requests. To roll back, deploy the last known working commit using Render's manual deployment controls. To disable generated answers while retaining local lookup, remove `GEMINI_API_KEY` from the service environment and redeploy.
+`js/ai-config.js` ánh xạ đúng nguồn `https://timeline-edu.onrender.com` đến `https://timeline-history-ai-us.onrender.com` ở Oregon. Giữ nguyên cấu hình riêng và `AI_ALLOWED_ORIGINS` của gateway. Không sao chép biến PostgreSQL, khóa AI hoặc cookie của ứng dụng sang phía trình duyệt. Trạng thái AI không thay cho kiểm tra cơ sở dữ liệu. Xem [cấu hình AI](ai-setup.md).

@@ -5,12 +5,13 @@ const http = require('node:http');
 const net = require('node:net');
 const path = require('node:path');
 
+const {schoolEnv,prepare} = require('./support/school.cjs');
 const root = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
 const motion = args.includes('--motion');
 const only = args.find(arg => arg.startsWith('--only='))?.slice(7).split(',');
 const forwarded = args.filter(arg => arg !== '--motion' && !arg.startsWith('--only='));
-const allowedFiles = ['browser-upgrade.cjs', 'browser-media.cjs', 'browser-curated.cjs', 'browser-catalog.cjs', 'curriculum-browser.cjs', 'responsive-browser.cjs', 'browser-archive5.cjs', 'ai-chat-browser.cjs', 'exam-browser.cjs'];
+const allowedFiles = ['browser-upgrade.cjs', 'browser-media.cjs', 'browser-curated.cjs', 'browser-catalog.cjs', 'curriculum-browser.cjs', 'responsive-browser.cjs', 'browser-archive5.cjs', 'ai-chat-browser.cjs', 'exam-browser.cjs', 'practice-browser.cjs', 'school-browser.cjs'];
 if (only?.some(file => !allowedFiles.includes(file))) throw new Error('Unknown browser suite requested.');
 const files = motion ? ['motion-browser.cjs'] : only || allowedFiles;
 let server;
@@ -60,12 +61,12 @@ async function startServer() {
     let output = '';
     let spawnError;
     server = spawn(process.execPath, ['server.mjs', '--dist', '--port', String(port)], {
-      cwd: root, env: process.env, stdio: ['ignore', 'pipe', 'pipe'],
+      cwd: root, env: {...process.env,...schoolEnv}, stdio: ['ignore', 'pipe', 'pipe'],
     });
     server.once('error', error => { spawnError = error; });
     server.stdout.on('data', data => { output += data; });
     server.stderr.on('data', data => { output += data; });
-    const deadline = Date.now() + 10000;
+    const deadline = Date.now() + 30000;
     while (Date.now() < deadline && !interrupted) {
       if (spawnError) throw spawnError;
       if (server.exitCode !== null || server.signalCode !== null) break;
@@ -119,6 +120,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
     }
     console.log(`Browser test target: ${base}`);
     const env = { ...process.env, TIMELINE_BASE: base };
+    if (server && !motion) env.TIMELINE_TEST_PASSWORD = await prepare(base);
     for (const file of files) {
       if (interrupted) throw new Error(`Browser tests interrupted by ${interrupted}.`);
       await runTest(file, env);

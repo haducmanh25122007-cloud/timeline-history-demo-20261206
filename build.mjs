@@ -8,6 +8,7 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { publicCatalog } from './server/school-db.mjs';
 import { routes } from "./js/routes.js";
 import { buildExamCatalog } from "./tools/build-exam-catalog.mjs";
 
@@ -35,6 +36,7 @@ const html = (title, page) => `<!doctype html>
   <link rel="stylesheet" href="./css/motion.css?v=${version}">
   <link rel="stylesheet" href="./css/ai-chat.css?v=${version}">
   <link rel="stylesheet" href="./css/exam-prep.css?v=${version}">
+  <link rel="stylesheet" href="./css/practice.css?v=${version}">
   <script type="module" src="./js/app.js?v=${version}"></script>
 </head>
 <body data-page="${page}">
@@ -72,13 +74,14 @@ for (const route of routes)
   );
 await cp(path.join(root, "assets/data/seed.json"), path.join(root, "db.json"));
 const db = JSON.parse(await readFile(path.join(root, "db.json"), "utf8"));
+await writeFile(path.join(destination, 'assets/data/seed.json'), JSON.stringify(publicCatalog(db), null, 2));
 if (!Array.isArray(db.events) || !db.events.length)
   throw new Error("Missing event records");
 let lines = 0;
 let files = 0;
 async function count(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
-    if (["dist", "node_modules", ".git", ".preview"].includes(item.name)) continue;
+    if (["dist", "node_modules", ".git", ".preview", ".timeline-data", "qoder-dist"].includes(item.name)) continue;
     const full = path.join(dir, item.name);
     if (item.isDirectory()) await count(full);
     else if (

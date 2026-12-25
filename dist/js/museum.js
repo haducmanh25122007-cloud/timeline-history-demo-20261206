@@ -1,4 +1,4 @@
-import { formatHistoricalYear } from './history.js?v=4.4.2';
+import { formatHistoricalYear } from './history.js?v=5.0.0';
 import {
   exhibitionEvents,
   resolveExhibitionSelection,
@@ -7,11 +7,11 @@ import {
   comparePair,
   safeSource,
   isExhibited,
-} from './museum-model.js?v=4.4.2';
-import { searchCommonsMedia } from './commons-media.js?v=4.4.2';
-import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt } from './event-media.js?v=4.4.2';
-import { groundedHistoryAnswer } from './history-assistant.js?v=4.4.2';
-import { eventVideo } from './curated-video.js?v=4.4.2';
+} from './museum-model.js?v=5.0.0';
+import { searchCommonsMedia } from './commons-media.js?v=5.0.0';
+import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt } from './event-media.js?v=5.0.0';
+import { groundedHistoryAnswer } from './history-assistant.js?v=5.0.0';
+import { eventVideo } from './curated-video.js?v=5.0.0';
 
 const STORAGE_KEY = 'timeline-museum-v2';
 const AUTOPLAY_DELAY_MS = 14000;
@@ -47,7 +47,7 @@ export async function renderMuseum(ctx) {
     root.innerHTML = ui.empty(
       'Phòng triển lãm đang được chuẩn bị',
       'Chưa có sự kiện đã xuất bản để trưng bày.',
-      '<a href="./settings.html" class="btn btn-secondary">Kiểm tra dữ liệu demo</a>',
+      '<a href="./settings.html" class="btn btn-secondary">Kiểm tra dữ liệu</a>',
     );
     return;
   }
@@ -93,7 +93,7 @@ export async function renderMuseum(ctx) {
       </div>
       <div id="museum-stage" class="museum-stage" role="tabpanel" tabindex="0"></div>
       <details class="museum-history-assistant"><summary><span><strong>Tra cứu học liệu cục bộ</strong><small>Tìm trong ${events.length} hồ sơ · không cần khóa API</small></span>${ui.icon('search', 17)}</summary><div class="museum-history-assistant-body"><p>Phần tra cứu này lấy trích đoạn đã biên tập, không sinh câu trả lời bằng AI. Để trò chuyện và nhờ giải thích bài, mở Trợ lý TimeLine.</p><button class="museum-button" type="button" data-museum-ask-ai>${ui.icon('sparkles', 16)}Hỏi AI về hồ sơ đang xem</button><form data-history-assistant-form><label class="museum-sr-only" for="museum-history-question">Câu hỏi lịch sử</label><input id="museum-history-question" name="question" maxlength="180" placeholder="Ví dụ: Apollo 11 đã mở ra điều gì?" required><button class="museum-button" type="submit">Tra cứu ${ui.icon('arrow', 15)}</button></form><div class="museum-history-answer" data-history-answer aria-live="polite"></div></div></details>
-      <footer class="museum-footnote"><span>${ui.icon('info', 14)} Ảnh và phim có nguồn, giấy phép và chú thích riêng; tranh tái hiện không phải ảnh chụp trực tiếp sự kiện.</span><a href="./student-quiz.html">Kiểm tra cách hiểu ${ui.icon('arrow', 15)}</a></footer>
+      <footer class="museum-footnote"><span>${ui.icon('info', 14)} Ảnh và phim có nguồn, giấy phép và chú thích riêng; tranh tái hiện không phải ảnh chụp trực tiếp sự kiện.</span><a data-lesson href="./practice.html">Thực hành theo giai đoạn ${ui.icon('arrow', 15)}</a></footer>
       <details class="museum-credit"><summary>Nguồn ảnh & giấy phép</summary><div data-museum-credit><p>Bộ ảnh tuyển chọn được lưu cùng website; tác giả, giấy phép, nguồn và bản chất tư liệu hiển thị cạnh ảnh. Tìm thêm qua Wikimedia Commons chỉ dùng khi chưa có ảnh tuyển chọn.</p></div></details>
       <p class="museum-announcement museum-sr-only" aria-live="polite" aria-atomic="true"></p>
     </section>`;
@@ -303,7 +303,7 @@ export async function renderMuseum(ctx) {
 
   function sourceMarkup(event) {
     const source = safeSource(event.source);
-    return `${source ? `<a class="museum-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${ui.icon('external-link', 14)} ${escapeHtml(event.sourceLabel || 'Mở nguồn tham khảo')}</a>` : '<span class="museum-source">Chưa có đường dẫn nguồn tham khảo.</span>'}<p class="museum-source-note">${escapeHtml(event.sourceNote || 'Học liệu tóm lược cho demo. Đối chiếu nguồn trước khi sử dụng chính thức.')}</p>`;
+    return `${source ? `<a class="museum-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${ui.icon('external-link', 14)} ${escapeHtml(event.sourceLabel || 'Mở nguồn tham khảo')}</a>` : '<span class="museum-source">Chưa có đường dẫn nguồn tham khảo.</span>'}<p class="museum-source-note">${escapeHtml(event.sourceNote || 'Học liệu tóm lược. Đối chiếu nguồn trước khi sử dụng chính thức.')}</p>`;
   }
 
   function actionMarkup(event) {
@@ -843,6 +843,8 @@ export async function renderMuseum(ctx) {
     syncTabIndicator();
     stage.setAttribute('aria-labelledby', `museum-tab-${mode}`);
     stage.dataset.mode = mode;
+    const lessonId = selected()?.periodId;
+    root.querySelector('[data-lesson]').href = /^p([1-9]|1[0-3])$/.test(lessonId) ? './practice.html?set=' + lessonId : './practice.html';
     if (!filtered.length) {
       stage.innerHTML =
         '<div class="museum-empty-copy museum-compare-empty"><h2>Giai đoạn này chưa có hồ sơ đã xuất bản.</h2><p>Chọn giai đoạn khác để tiếp tục khám phá.</p></div>';

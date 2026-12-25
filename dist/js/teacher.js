@@ -1,5 +1,6 @@
-import { renderTeacherInsights } from "./insights.js?v=4.4.2";
-import { parseHistoricalDate } from './history.js?v=4.4.2';
+import { periodForm } from './admin.js?v=5.0.0';
+import { renderTeacherInsights } from "./insights.js?v=5.0.0";
+import { parseHistoricalDate } from './history.js?v=5.0.0';
 
 const eventFilters = { search: '', periodId: '', status: '' };
 const assignmentFilters = { search: '', status: '', tab: 'assignments' };
@@ -130,7 +131,7 @@ async function dashboard(ctx) {
   const maxClass = Math.max(1, ...classData.map((item) => item.count));
   const bars = classData.slice(0, 6).map((item, index) => `<g><text x="0" y="${index * 43 + 19}" class="manage-chart-label">${ui.escape(item.name)}</text><rect x="68" y="${index * 43 + 3}" width="${(item.count / maxClass) * 270}" height="24" rx="5" fill="${index % 2 ? '#b8824d' : '#9a3c3a'}"/><text x="${78 + (item.count / maxClass) * 270}" y="${index * 43 + 20}" class="manage-chart-value">${item.count} HS</text></g>`).join('');
   root.innerHTML = `<div class="manage-page">
-    ${heading(ui, 'KHÔNG GIAN GIÁO VIÊN', 'Mỗi bài học, một hành trình.', 'Kết nối học liệu, học sinh và những câu chuyện lịch sử.', `<button class="btn btn-primary" data-go="teacher-event-manage">${ui.icon('plus')} Tạo học liệu</button>`)}
+    ${heading(ui, 'KHÔNG GIAN GIÁO VIÊN', 'Mỗi bài học, một hành trình.', 'Kết nối học liệu, học sinh và những câu chuyện lịch sử.', `<a class="btn btn-secondary" href="./teacher-workshop.html">Giao bài qua liên kết</a><button class="btn btn-primary" data-go="teacher-event-manage">${ui.icon('plus')} Tạo học liệu</button>`)}
     <section class="grid-4 manage-stats" aria-label="Tổng quan giảng dạy">
       ${countStat(ui, 'users', 'Học sinh', students.length, `${classes.length} lớp học đang đồng hành`)}
       ${countStat(ui, 'book', 'Sự kiện trong thư viện', live(events).length, `${live(timelines).length} trục thời gian`)}
@@ -145,14 +146,14 @@ async function dashboard(ctx) {
           return `<article class="manage-review-row"><span class="avatar">${ui.escape((student?.name || 'HS').split(' ').slice(-1)[0].slice(0, 2).toUpperCase())}</span><div><strong>${ui.escape(student?.name || 'Học sinh')}</strong><p>${ui.escape(assignment?.title || 'Bài tập đã lưu trữ')}</p><small>${ui.escape(student?.className || 'Chưa có lớp')} · ${ui.formatDate(submission.createdAt)}</small></div><button class="btn btn-secondary" data-grade="${ui.escape(submission.id)}">Chấm bài</button></article>`;
         }).join('')}</div>` : ui.empty('Đã phản hồi tất cả!', 'Học sinh đã nhận đủ phản hồi cho các bài đã nộp.')}
       </section>
-      <section class="card manage-panel"><p class="eyebrow">LỚP HỌC CỦA BẠN</p><h2>Học sinh theo lớp</h2><p class="muted">Số tài khoản học sinh trong dữ liệu demo</p>${classData.length ? `<svg class="manage-bar-chart" viewBox="0 0 410 ${Math.max(100, classData.slice(0, 6).length * 43)}" role="img" aria-label="Biểu đồ số học sinh theo lớp">${bars}</svg>` : ui.empty('Chưa có lớp', 'Quản trị viên có thể gán lớp cho học sinh.')}<div class="manage-chart-footer"><span class="manage-dot"></span> Dữ liệu được tính trực tiếp từ tài khoản</div></section>
+      <section class="card manage-panel"><p class="eyebrow">LỚP HỌC CỦA BẠN</p><h2>Học sinh theo lớp</h2><p class="muted">Số học sinh đang hoạt động trong lớp phụ trách</p>${classData.length ? `<svg class="manage-bar-chart" viewBox="0 0 410 ${Math.max(100, classData.slice(0, 6).length * 43)}" role="img" aria-label="Biểu đồ số học sinh theo lớp">${bars}</svg>` : ui.empty('Chưa có lớp', 'Quản trị viên có thể gán lớp cho học sinh.')}<div class="manage-chart-footer"><span class="manage-dot"></span> Dữ liệu được tính trực tiếp từ tài khoản</div></section>
     </div>
     <section class="card manage-panel"><div class="section-heading"><div><p class="eyebrow">ĐI TỪ Ý TƯỞNG ĐẾN BÀI HỌC</p><h2>Bàn làm việc của giáo viên</h2></div></div><div class="grid-3">${[
       ['calendar', 'Thư viện sự kiện', 'Thêm bối cảnh, ý nghĩa và tư liệu cho từng cột mốc.', 'teacher-event-manage', `${live(events).length} sự kiện`],
       ['timeline', 'Dựng trục thời gian', 'Kết nối các cột mốc thành một câu chuyện có trình tự.', 'teacher-timeline-build', `${live(timelines).length} trục thời gian`],
       ['network', 'Sơ đồ nhân quả', 'Làm rõ vì sao sự kiện xảy ra và điều gì tiếp nối.', 'teacher-causality-build', 'Nối sự kiện · kiểm tra chu trình'],
     ].map(([icon, title, detail, page, footer]) => `<button class="manage-work-card" data-go="${page}"><span class="manage-work-icon">${ui.icon(icon, 26)}</span><h3>${title}</h3><p>${detail}</p><span>${footer} ${ui.icon('arrow-right')}</span></button>`).join('')}</div></section>
-    <div class="manage-disclosure">${ui.icon('info')} Dữ liệu lớp học và học sinh là minh họa. Bài nộp trong bản demo chỉ được lưu trên trình duyệt này.</div>
+    <div class="manage-disclosure">${ui.icon('info')} Bài tự luận và điểm được lưu theo lớp. Mục tiêu trả bài: ${api.settings().feedbackDays} ngày. Phiếu thực hành dùng liên kết và mã kết quả riêng.</div>
   </div>`;
   root.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => navigate(button.dataset.go)));
   root.querySelectorAll('[data-grade]').forEach((button) => button.addEventListener('click', () => openGrade(ctx, submissions.find((item) => item.id === button.dataset.grade), assignments, users, () => dashboard(ctx))));
@@ -179,7 +180,7 @@ function openEvent(ctx, event, periods, refresh) {
     ${field('Từ khóa (ngăn cách bằng dấu phẩy)', input(ui, 'tags', (value.tags || []).join(', '), 'maxlength="500"'))}
     ${field('Nguồn tham khảo', input(ui, 'source', value.source, 'type="url" maxlength="1000" placeholder="https://baotanglichsu.vn/…"'), true)}
     ${field('Trạng thái', `<select name="status">${statusOptions(value.status)}</select>`)}
-    <p class="manage-form-note">Ảnh minh họa trong bản demo dùng chung bộ tranh di sản. Ngày tháng cần được đối chiếu với nguồn trước khi dùng giảng dạy.</p>
+    <p class="manage-form-note">Sự kiện mới dùng tranh di sản minh họa. ${api.settings().sourceReminder ? 'Ngày tháng cần được đối chiếu với nguồn trước khi dùng giảng dạy.' : ''}</p>
   </div>${formActions(event ? 'Lưu sự kiện' : 'Tạo sự kiện')}`, async (data) => {
     const year = Number(data.get('year'));
     const period = periods.find((item) => item.id === data.get('periodId'));
@@ -221,7 +222,7 @@ async function eventManage(ctx) {
     (!eventFilters.status || (event.status || 'published') === eventFilters.status),
   ).sort((a, b) => a.year - b.year);
   root.innerHTML = `<div class="manage-page">
-    ${heading(ui, 'BIÊN SOẠN HỌC LIỆU', 'Thư viện sự kiện', 'Mỗi mốc thời gian đều có bối cảnh, nhân vật và ý nghĩa riêng.', `<button class="btn btn-primary" id="add-event">${ui.icon('plus')} Thêm sự kiện</button>`)}
+    ${heading(ui, 'BIÊN SOẠN HỌC LIỆU', 'Thư viện sự kiện', 'Mỗi mốc thời gian đều có bối cảnh, nhân vật và ý nghĩa riêng.', `<button class="btn btn-secondary" id="add-teacher-period">Thêm giai đoạn</button><button class="btn btn-primary" id="add-event">${ui.icon('plus')} Thêm sự kiện</button>`)}
     <section class="card manage-panel"><div class="toolbar manage-filter-bar">
       <label class="manage-search">${ui.icon('search')}<input class="search-input" id="event-search" placeholder="Tìm sự kiện, năm, địa điểm…" aria-label="Tìm sự kiện" value="${ui.escape(eventFilters.search)}"></label>
       <select id="event-period" aria-label="Lọc giai đoạn"><option value="">Tất cả giai đoạn</option>${periodOptions(ui, periods, eventFilters.periodId)}</select>
@@ -231,6 +232,7 @@ async function eventManage(ctx) {
     ${filtered.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Sự kiện</th><th>Giai đoạn</th><th>Trạng thái</th><th><span class="sr-only">Thao tác</span></th></tr></thead><tbody>${filtered.map((event) => eventRow(ui, event, periods)).join('')}</tbody></table></div>` : ui.empty('Chưa tìm thấy sự kiện', 'Thử một từ khóa khác, bỏ bộ lọc hoặc tạo sự kiện mới.', '<button class="btn btn-secondary" id="clear-event-filters">Bỏ bộ lọc</button>')}
     </section><p class="manage-disclosure">${ui.icon('archive')} Lưu trữ giúp giữ lại dữ liệu liên quan. Các trục thời gian cũ vẫn giữ tham chiếu đến sự kiện đã được lưu trữ.</p>
   </div>`;
+  root.querySelector('#add-teacher-period').onclick = () => periodForm(ctx,null,periods,()=>eventManage(ctx));
   root.querySelector('#add-event').addEventListener('click', () => openEvent(ctx, null, periods, () => eventManage(ctx)));
   const search = root.querySelector('#event-search');
   let timer;
@@ -396,11 +398,11 @@ async function causalityBuild(ctx) {
 
 function assignmentForm(ctx, assignment, classes, refresh) {
   const { api, ui } = ctx;
-  const item = assignment || { status: 'published', points: 10, className: classes[0] || '11A1', dueDate: localDate(7) };
+  const item = assignment || { status: 'published', points: 10, className: api.currentUser().className, dueDate: localDate(7) };
   openForm(ctx, assignment ? 'Biên tập bài tập' : 'Giao một nhiệm vụ học tập', `<div class="form-grid">
     ${field('Tên bài tập *', input(ui, 'title', item.title, 'required minlength="5" maxlength="180" placeholder="Phân tích một bước ngoặt lịch sử"'), true)}
     ${field('Đề bài & yêu cầu *', textarea(ui, 'description', item.description, 'required minlength="30" maxlength="6000" rows="6" placeholder="Nêu câu hỏi, yêu cầu lập luận và nguồn tham khảo…"'), true)}
-    ${field('Lớp được giao *', input(ui, 'className', item.className, 'required maxlength="30" list="assignment-classes"'))}
+    ${field('Lớp được giao *', input(ui, 'className', item.className, 'required readonly maxlength="30" list="assignment-classes"'))}
     ${field('Hạn nộp *', input(ui, 'dueDate', String(item.dueDate || '').slice(0, 10), 'type="date" required'))}
     ${field('Điểm tối đa (thang 10)', input(ui, 'points', 10, 'type="number" min="10" max="10" readonly required'))}
     ${field('Trạng thái', `<select name="status">${statusOptions(item.status, ['draft', 'published', 'closed'])}</select>`)}
@@ -411,7 +413,7 @@ function assignmentForm(ctx, assignment, classes, refresh) {
     if (title.length < 5 || description.length < 30 || !className) throw new Error('Hãy nhập đầy đủ tên, lớp và đề bài có nội dung.');
     const dueDate = String(data.get('dueDate'));
     if (!assignment && dueDate < localDate()) throw new Error('Hạn nộp của bài mới không thể ở trong quá khứ.');
-    const payload = { title, description, className, dueDate, points: 10, status: String(data.get('status')), teacherId: api.currentUser()?.id || 'teacher-1' };
+    const payload = { title, description, className, dueDate, points: 10, status: String(data.get('status')), teacherId: api.currentUser().id };
     if (assignment) await api.update('assignments', assignment.id, payload);
     else await api.create('assignments', payload);
     ui.toast('Đã lưu bài tập.');
@@ -433,9 +435,8 @@ function openGrade(ctx, submission, assignments, users, refresh) {
     const score = Number(data.get('score'));
     if (!Number.isFinite(score) || score < 0 || score > 10) throw new Error('Điểm phải nằm từ 0 đến 10.');
     if (feedback.length < 10) throw new Error('Phản hồi cần ít nhất 10 ký tự để học sinh có thể cải thiện.');
-    await api.update('submissions', submission.id, { score, feedback, status: 'graded', gradedAt: new Date().toISOString(), gradedBy: api.currentUser()?.id || 'teacher-1' });
-    await api.create('notifications', { userId: submission.userId, title: 'Bạn có phản hồi mới', message: `Bài “${assignment?.title || 'Tự luận'}” đã được chấm ${score}/10.`, read: false });
-    ui.toast('Đã gửi điểm và phản hồi trong bản demo.');
+    await api.update('submissions', submission.id, { score, feedback, status: 'graded' });
+    ui.toast('Đã lưu điểm và thông báo cho học sinh.');
     await refresh();
   });
 }

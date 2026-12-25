@@ -1,9 +1,9 @@
 {
   "name": "timeline-history-lab",
-  "version": "4.4.2",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
-  "description": "TimeLine — Vietnamese history teaching and learning frontend demo",
+  "description": "TimeLine — Vietnamese history teaching and learning workspace",
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
@@ -15,9 +15,13 @@
     "test:motion": "node tests/run-browser.cjs --motion"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "playwright": "1.62.1"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
   }
 }
