@@ -72,6 +72,7 @@ export function renderAccount(root,page,artwork) {
   const reset = page === 'forgot-password';
   const setup = page === 'login' && new URLSearchParams(location.search).get('setup') === '1';
   const login = !signup && !reset && !setup;
+  const useIdentifier = login || reset;
   const action = setup ? 'setup' : reset ? 'recover' : page;
   const label = setup ? 'Khởi tạo quản trị viên' : signup ? 'Tạo tài khoản' : reset ? 'Đặt lại mật khẩu' : 'Đăng nhập';
   const summary = setup ? 'Chỉ chủ website có mã khởi tạo mới tạo được tài khoản quản trị đầu tiên. Nếu đã có tài khoản, hãy quay lại đăng nhập.'
@@ -82,7 +83,8 @@ export function renderAccount(root,page,artwork) {
     <div class="eyebrow">TIMELINE · TÀI KHOẢN</div><h1>${label}</h1><p class="muted tiny">${summary}</p>
     <form id="auth-form">
       ${(signup || setup) ? '<div class="form-field"><label for="auth-name">Họ và tên</label><input id="auth-name" name="name" required autocomplete="name" minlength="2" maxlength="100"></div>' : ''}
-      <div class="form-field"><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" required autocomplete="username" maxlength="180" placeholder="ban@example.com"></div>
+      <div class="form-field"><label for="auth-email">${useIdentifier ? 'Email hoặc tên đăng nhập' : 'Email'}</label>
+        <input id="auth-email" name="email" type="${useIdentifier ? 'text' : 'email'}" required autocapitalize="none" spellcheck="false" autocomplete="username" maxlength="180" placeholder="${useIdentifier ? 'Email hoặc tên đăng nhập' : 'ban@example.com'}"></div>
       ${setup ? '<div class="form-field"><label for="auth-setup">Mã khởi tạo</label><input id="auth-setup" name="code" type="password" required maxlength="128" autocomplete="off"></div>' : ''}
       ${reset ? '<div class="form-field"><label for="auth-code">Mã khôi phục</label><input id="auth-code" name="code" required maxlength="128" autocomplete="one-time-code"></div>' : ''}
       ${passwordField('password',reset ? 'Mật khẩu mới' : 'Mật khẩu',login)}

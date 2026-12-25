@@ -21,7 +21,8 @@ node -e "const c=require('node:crypto'),code=c.randomBytes(32).toString('hex');r
 
 2. Chỉ nhập chuỗi băm vào `TIMELINE_SETUP_HASH`. Với máy cục bộ, dùng `.env` và chạy lại Node. Với Render, đặt biến môi trường trên dịch vụ web và triển khai. Không ghi thông tin kết nối, mật khẩu hay mã gốc vào Git hoặc nội dung tĩnh.
 3. Trên máy của chủ sở hữu, mở `/login.html?setup=1` tại website vừa cài. Nhập họ tên, email chưa đăng ký, mã trong `setup.key` và mật khẩu từ 10 đến 128 ký tự. Chỉ điền mã vào biểu mẫu, không đặt trên URL. Lưu riêng mã khôi phục hiện một lần. Máy chủ từ chối khởi tạo lần hai. Gỡ biến khởi tạo sau khi xác nhận đăng nhập.
-4. Từ đây, vào **Đăng nhập → Quản lý tài khoản** để duyệt giáo viên, gán lớp và tạo thêm quản trị viên. Không đăng ký quyền quản trị bằng biểu mẫu công khai.
+4. Quản trị viên đầu tiên có thể dùng `admin` hoặc email của mình khi đăng nhập và khôi phục mật khẩu. Tên `admin` gắn với tài khoản đã khởi tạo và chỉ có hiệu lực khi tài khoản còn quyền quản trị. Các tài khoản khác dùng email.
+5. Vào **Đăng nhập → Quản lý tài khoản** để duyệt giáo viên, gán lớp và tạo thêm quản trị viên. Không đăng ký quyền quản trị bằng biểu mẫu công khai.
 
 ## Kiểm tra và vận hành
 

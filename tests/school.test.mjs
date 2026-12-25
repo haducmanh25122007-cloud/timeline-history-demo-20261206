@@ -35,16 +35,21 @@ test('school accounts, classwork and personal records use the same PostgreSQL ru
   };
   const admin = client(), student = client(), second = client(), teacher = client(), other = client();
   const credentials = person('student');
-  let learner, recoveryCode, teacherId, task, submission;
+  const ownerPassword = secret();
+  let owner, ownerRecovery, learner, recoveryCode, teacherId, task, submission;
   await t.test('fresh catalogue, isolated sessions, unique registration and first administrator', async()=>{
     assert.equal((await admin.list('events')).length,132);
     assert.equal((await student.session()).user,null);
     await student.list('users',401);
-    await admin.call('setup',{...person('admin'),code:setup});
+    const createdOwner = await admin.call('setup',{...person('admin'),code:setup});
+    owner = createdOwner.user;
+    ownerRecovery = createdOwner.recoveryCode;
+    assert.equal(owner.username,'admin');
     await admin.call('setup',{...person('admin'),code:setup},409);
     assert.equal((await admin.list('users')).length,1);
-    const created = await student.call('register',credentials);
+    const created = await student.call('register',{...credentials,username:'admin'});
     learner = created.user;
+    assert.equal(learner.username,undefined);
     recoveryCode = created.recoveryCode;
     await other.call('register',{...credentials,email:credentials.email.toUpperCase()},409);
     await other.call('register',person('student','11B2'));
@@ -53,6 +58,23 @@ test('school accounts, classwork and personal records use the same PostgreSQL ru
     assert.equal((await student.list('quizResults')).length,0);
     assert.equal((await student.list('users')).length,1);
     assert.equal((await student.call('register',person('admin','11B2'),400)).error.message,'Lựa chọn không hợp lệ.');
+  });
+  await t.test('only the original administrator can sign in and recover with the reserved name',async()=>{
+    const browser = client();
+    const login = {email:'  AdMiN ',password};
+    await browser.call('login',{...login,password:secret()},401);
+    assert.equal((await browser.session()).user,null);
+    assert.equal((await browser.call('login',login)).user.id,owner.id);
+    await browser.call('logout',{});
+    assert.equal((await browser.call('login',person('admin'))).user.id,owner.id);
+    await browser.call('recover',{email:'admin',code:ownerRecovery,password:ownerPassword});
+    assert.equal((await admin.session()).user,null);
+    await browser.call('recover',{email:'admin',code:ownerRecovery,password:secret()},400);
+    assert.equal((await admin.call('login',{email:'admin',password:ownerPassword})).user.id,owner.id);
+    owner = await admin.save('users',{name:'Chủ lớp',email:'changed@example.invalid',username:'other'},owner.id);
+    assert.equal(owner.username,'admin');
+    assert.equal((await browser.call('login',{email:'admin',password:ownerPassword})).user.email,owner.email);
+    await browser.call('logout',{});
   });
   await t.test('teacher approval, class isolation and server permissions',async()=>{
     assert.equal((await teacher.call('register',person('teacher'))).pending,true);
@@ -119,5 +141,19 @@ test('school accounts, classwork and personal records use the same PostgreSQL ru
     await student.list('submissions',401);
     await admin.call('logout',{});
     assert.equal((await admin.session()).user,null);
+  });
+  await t.test('later admins cannot take the alias and it never authenticates a demoted owner',async()=>{
+    const oldOwner = client(), manager = client();
+    const current = secret();
+    const nextAdmin = {...person('admin','99C'),username:'admin',status:'active',password:current};
+    const primary = client();
+    await primary.call('login',{email:owner.email,password:ownerPassword});
+    const added = await primary.save('users',nextAdmin);
+    assert.equal(added.username,undefined);
+    await manager.call('login',nextAdmin);
+    await manager.save('users',{role:'student',className:'12A1'},owner.id);
+    await oldOwner.call('login',{email:'admin',password:ownerPassword},401);
+    await oldOwner.call('login',{email:'admin',password:current},401);
+    assert.equal((await oldOwner.call('login',{email:owner.email,password:ownerPassword})).user.role,'student');
   });
 });

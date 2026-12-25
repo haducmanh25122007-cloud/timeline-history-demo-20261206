@@ -2,7 +2,6 @@
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const { randomBytes } = require('node:crypto');
 const assert = require('node:assert/strict');
-const { signIn } = require('./support/school.cjs');
 const base = new URL(process.env.TIMELINE_BASE);
 assert(['localhost', '127.0.0.1'].includes(base.hostname) && process.env.TIMELINE_TEST_PASSWORD,
   'The school suite requires the test runner’s isolated database.');
@@ -57,7 +56,12 @@ async function login(page, role, pending = false) {
     await register(teacher, 'teacher');
     await login(teacher, 'teacher', true);
     await register(phone, 'student');
-    await signIn(admin, base.href, 'admin');
+    await go(admin, 'login');
+    await admin.getByLabel('Email hoặc tên đăng nhập', {exact:true}).fill('admin');
+    await admin.fill('#auth-password', process.env.TIMELINE_TEST_PASSWORD);
+    await submit(admin, '#auth-form');
+    await admin.waitForURL('**/admin-dashboard.html');
+    await admin.locator('main h1').first().waitFor();
     await go(admin, 'admin-user-management');
     const row = admin.locator('tbody tr').filter({hasText:email('teacher')});
     await row.locator('[data-decision=active]').click();
@@ -99,7 +103,7 @@ async function login(page, role, pending = false) {
     await go(phone, 'notifications');
     await phone.getByText('Bạn có phản hồi mới', {exact:true}).first().waitFor();
     assert.deepEqual(errors, []);
-    console.log('Passed: registration, teacher approval, classroom assignment, cross-device draft, submission, grade and notification.');
+    console.log('Passed: admin alias, registration, teacher approval, classroom assignment, cross-device draft, submission, grade and notification.');
   } finally {
     await browser.close();
   }

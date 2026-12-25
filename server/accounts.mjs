@@ -79,16 +79,22 @@ async function issueSession(sql, user, previousKey) {
   await sql('INSERT INTO tl_sessions VALUES ($1,$2,$3)', [digest(token), user.id, new Date(Date.now()+lifetime*1000).toISOString()]);
   return {token, data:{user}};
 }
-async function insertAccount(sql, input, hash, status, recoveryHash) {
+async function insertAccount(sql, input, hash, status, recoveryHash, firstAdmin = false) {
   const now = new Date().toISOString();
   const profile = {id: randomUUID(), ...accountFields(input), status, createdAt: now, updatedAt: now};
+  // Only the one-time setup transaction may assign the reserved login name.
+  if (firstAdmin) profile.username = 'admin';
   await sql('INSERT INTO tl_accounts VALUES ($1,$2,$3,$4,$5)',
     [profile.id, profile.email, JSON.stringify(profile), hash, recoveryHash]);
   return profile;
 }
 
-async function lookup(sql, email) {
-  return (await sql('SELECT * FROM tl_accounts WHERE email=$1', [email])).rows[0];
+async function lookup(sql, identifier) {
+  if (identifier === 'admin') {
+    return (await sql(`SELECT * FROM tl_accounts WHERE profile->>'username'='admin'
+      AND profile->>'role'='admin'`)).rows[0];
+  }
+  return (await sql('SELECT * FROM tl_accounts WHERE email=$1', [identifier])).rows[0];
 }
 export async function authenticate(db, key, action, body, setupHash) {
   if (action === 'logout') {
@@ -109,7 +115,7 @@ export async function authenticate(db, key, action, body, setupHash) {
         const result = await sql(`SELECT 1 FROM tl_accounts WHERE profile->>'role'='admin' LIMIT 1`);
         check(!result.rows.length, 'Quản trị viên đã được khởi tạo.', 409);
       }
-      const user = await insertAccount(sql, fields, hash, status, backup.hash);
+      const user = await insertAccount(sql, fields, hash, status, backup.hash, setup);
       const result = status === 'active' ? await issueSession(sql,user,key) : {data:{pending:true}};
       result.data.recoveryCode = backup.code;
       return result;
@@ -118,18 +124,19 @@ export async function authenticate(db, key, action, body, setupHash) {
   const changing = action === 'password';
   const current = changing ? await who(db.sql,key) : null;
   if (changing) required(current);
-  const email = current?.email || emailOf(body.email);
-  const previous = await lookup(db.sql,email);
+  const value = current?.email ?? text(body.email, 5).toLowerCase();
+  const identifier = value === 'admin' ? value : emailOf(value);
+  const previous = await lookup(db.sql,identifier);
   if (action === 'recover') {
     const code = text(body.code, 1, 128).toLowerCase();
-    check(previous && previous.recovery_hash === digest(code), 'Email hoặc mã khôi phục không đúng.', 400);
+    check(previous && previous.recovery_hash === digest(code), 'Tài khoản hoặc mã khôi phục không đúng.', 400);
   } else {
     const valid = await matches(changing ? body.currentPassword : body.password, previous?.password_hash);
-    check(valid, 'Email hoặc mật khẩu không đúng.', 401);
+    check(valid, 'Tên đăng nhập, email hoặc mật khẩu không đúng.', 401);
   }
   const hash = action === 'login' ? null : await passwordHash(body.password);
   return db.write(async sql => {
-    const row = await lookup(sql, email);
+    const row = await lookup(sql, identifier);
     check(row && row.id === previous.id && row.password_hash === previous.password_hash &&
       row.recovery_hash === previous.recovery_hash, 'Thông tin đã thay đổi. Hãy thử lại.', 409);
     if (changing) check((await who(sql,key))?.id === row.id,'Phiên đăng nhập đã hết hạn.',401);

@@ -23,6 +23,8 @@ const schema = [
   `CREATE TABLE IF NOT EXISTS tl_accounts (
      id text PRIMARY KEY, email text UNIQUE NOT NULL, profile jsonb NOT NULL,
      password_hash text NOT NULL, recovery_hash text)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS tl_account_username ON tl_accounts
+   ((profile->>'username')) WHERE profile->>'username' IS NOT NULL`,
   `CREATE TABLE IF NOT EXISTS tl_sessions (
      digest text PRIMARY KEY, user_id text NOT NULL REFERENCES tl_accounts(id) ON DELETE CASCADE,
      expires_at timestamptz NOT NULL)`,
