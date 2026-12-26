@@ -1362,7 +1362,7 @@
 .study-connection-list button > span {
   display: block;
   font-size: 9px;
-  font-style: italic;
+  font-style: normal;
   color: #af8d5f;
   margin-bottom: 7px;
 }
@@ -1538,7 +1538,7 @@
   padding: 13px 17px;
   border-radius: 5px;
   font-family: TimelineSerif, Georgia, serif;
-  color: #b18a4c;
+  color: #805b29;
   font-size: 24px;
   transform: rotate(11deg);
 }
@@ -1566,7 +1566,7 @@
 
 .study-quiz-setup-art > div:last-child {
   font-size: 10px;
-  color: #95a07d;
+  color: #48533e;
   text-align: center;
 }
 
