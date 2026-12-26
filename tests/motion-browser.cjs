@@ -162,7 +162,7 @@ async function recordDemo(browser) {
       });
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     });
-    await page.locator('.ed-actions .ed-primary').click();
+    await page.getByRole('link', {name: 'Khám phá bảo tàng', exact: true}).click();
     await page.waitForURL(/museum\.html/);
     await page.locator('#museum-stage').waitFor();
     const transition = await page.evaluate(() => JSON.parse(sessionStorage.getItem('motion-qa-transition')));
