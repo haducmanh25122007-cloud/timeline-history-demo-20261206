@@ -37,11 +37,11 @@ export async function renderEditorialHome(ctx) {
       <div class="ed-hero-image-wrap"><img class="ed-hero-photo" data-parallax="32" src="./assets/museum-editorial.webp" alt="Ngọ Môn, Huế trong ảnh kiến trúc đương đại của Lưu Ly" fetchpriority="high" width="2400" height="792"></div>
       <div class="ed-hero-shade" aria-hidden="true"></div>
       <div class="ed-hero-grid" aria-hidden="true"></div>
-      <div class="ed-kicker"><span><i></i> TIMELINE / BẢO TÀNG KÝ ỨC</span><span>TRẢI NGHIỆM SỐ · VIỆT NAM</span></div>
+      <div class="ed-kicker"><span><i></i> TIMELINE / BẢO TÀNG KÝ ỨC</span><button class="ed-preview-link" type="button" data-tour-preview>${ui.icon("play",12)} Xem trước hành trình</button></div>
       <div class="ed-hero-copy">
         <p class="ed-eyebrow" data-reveal><span>KHÔNG GIAN 01</span><i></i> BƯỚC QUA NHỮNG TẦNG THỜI GIAN</p>
         <h1 id="ed-title" aria-label="Lịch sử, từ một góc nhìn khác."><span class="ed-title-line" data-reveal>Lịch sử,</span><span class="ed-title-line ed-title-middle" data-reveal>từ một góc nhìn</span><span class="ed-title-line ed-title-final" data-reveal><em>khác.</em><span class="ed-title-star" aria-hidden="true">✳</span></span></h1>
-        <div class="ed-hero-bottom" data-reveal><p class="ed-lead">Những câu chuyện đã định hình đất nước.<br>Được mở ra, theo một cách mới.</p><div class="ed-actions"><a class="btn ed-primary" data-magnetic href="./museum.html"><span>Bước vào triển lãm</span><span class="ed-button-arrow">${ui.icon('arrow', 19)}</span></a><button class="ed-preview-link" type="button" data-tour-preview><span class="ed-play">${ui.icon('play', 12)}</span> Xem trước hành trình</button></div></div>
+        <div class="ed-hero-bottom" data-reveal><p class="ed-lead">Khám phá ${events.length} sự kiện qua trục thời gian, sơ đồ nhân quả và bài tập tương tác.</p><div class="ed-actions"><a class="btn ed-primary" href="./visitor-preview.html?period=p4&amp;event=e46">Học thử 3 phút ${ui.icon('arrow',17)}</a><a class="ed-preview-link" href="./museum.html">Khám phá bảo tàng ${ui.icon('arrow',16)}</a></div></div>
       </div>
       <aside class="ed-hero-aside" aria-label="Thông tin hành trình"><span class="ed-vertical-label">HỒ SƠ DI SẢN / NGỌ MÔN, HUẾ</span><span class="ed-aside-cross" aria-hidden="true">+</span><p>QUÁ KHỨ<br>VẪN ĐANG<br><em>LÊN TIẾNG.</em></p><a href="#ed-experience-title" class="ed-scroll-cue">CUỘN ĐỂ KHÁM PHÁ <span>↓</span></a></aside>
       <span class="ed-ghost-year" aria-hidden="true" data-parallax="-20">938</span>

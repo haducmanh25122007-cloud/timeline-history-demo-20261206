@@ -1,14 +1,14 @@
-import { forClass, lockReason, pendingForStudent, recentActivity } from './classwork.js?v=5.0.0';
-import { mountLearningHelper } from "./learning-helper.js?v=5.0.0";
+import { forClass, lockReason, pendingForStudent, recentActivity } from './classwork.js?v=5.0.1';
+import { mountLearningHelper } from "./learning-helper.js?v=5.0.1";
 /*
  * TimeLine learner workspace.
  * All writes below target this browser's workspace.
  * This module does not call or submit to an LMS.
  */
 
-import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=5.0.0';
-import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=5.0.0';
-import { eventVideo } from './curated-video.js?v=5.0.0';
+import { compareEvents, formatHistoricalYear, historicalDateLabel } from './history.js?v=5.0.1';
+import { loadMediaManifest, curatedEventMedia, eventImage, eventImageAlt, imageCreditMarkup } from './event-media.js?v=5.0.1';
+import { eventVideo } from './curated-video.js?v=5.0.1';
 
 const DRAFT_KEY = 'timeline.study.drafts.v1';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -173,9 +173,9 @@ async function showEvent(event, ctx, allEvents = []) {
     <article class="study-event-detail">
       <div class="study-detail-art">
         <img src="${ui.escape(eventImage(event))}" alt="${ui.escape(eventImageAlt(event))}" />
-        <span>${ui.escape(dateLabel(event))}</span>
       </div>
-      <p class="eyebrow">${ui.escape(event.location || 'Tư liệu học tập')}</p>
+      ${imageCreditMarkup(event, ui.escape)}
+      <p class="eyebrow">${ui.escape(dateLabel(event))} · ${ui.escape(event.location || 'Tư liệu học tập')}</p>
       <h2>${ui.escape(event.name)}</h2>
       <p class="study-detail-lead">${ui.escape(event.description)}</p>
       ${film ? `<section class="study-insight"><h3>${ui.icon('play',17)} Phim đi cùng hồ sơ</h3><p>${ui.escape(film.caption)}</p><div class="study-detail-actions"><a class="btn btn-secondary" href="./museum.html?event=${encodeURIComponent(event.id)}&period=${encodeURIComponent(event.periodId || 'all')}&mode=exhibit">${ui.icon('play',16)}Mở phim trong bảo tàng</a>${/^https:\/\//.test(film.source || '') ? `<a class="study-source" href="${ui.escape(film.source)}" target="_blank" rel="noopener noreferrer">Nguồn phim ${ui.icon('external-link',14)}</a>` : ''}</div></section>` : ''}
@@ -188,7 +188,6 @@ async function showEvent(event, ctx, allEvents = []) {
         <button class="btn btn-primary" data-complete>${ui.icon('check')} Đánh dấu đã học</button>
         <button class="btn btn-secondary" data-bookmark aria-pressed="false">${ui.icon('bookmark')} Lưu vào sổ tay</button>
       </div>
-      ${imageCreditMarkup(event, ui.escape)}
       ${event.source && /^https?:\/\//i.test(event.source) ? `<a class="study-source" href="${ui.escape(event.source)}" target="_blank" rel="noopener noreferrer">${ui.icon('external-link', 15)} Mở nguồn tham khảo</a>` : ''}
       ${related.length ? `<section><h3>Khám phá tiếp cùng giai đoạn</h3><div class="study-related">${related.map((item) => `<button data-related="${ui.escape(item.id)}"><strong>${ui.escape(item.year)}</strong><span>${ui.escape(item.name)}</span>${ui.icon('arrow-right', 16)}</button>`).join('')}</div></section>` : ''}
     </article>

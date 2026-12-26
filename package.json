@@ -1,6 +1,6 @@
 {
   "name": "timeline-history-lab",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "private": true,
   "type": "module",
   "description": "TimeLine — Vietnamese history teaching and learning workspace",

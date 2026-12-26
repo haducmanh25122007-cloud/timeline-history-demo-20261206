@@ -1,5 +1,5 @@
-import { loadMediaManifest } from './event-media.js?v=5.0.0';
-import { isCode, makeTasks, makeTopics, pickTopics, readReceipt, receiptText, validAnswer } from './practice-model.js?v=5.0.0';
+import { loadMediaManifest } from './event-media.js?v=5.0.1';
+import { isCode, makeTasks, makeTopics, pickTopics, readReceipt, receiptText, validAnswer } from './practice-model.js?v=5.0.1';
 
 export async function loadTopics(api) {
   const [response, events] = await Promise.all([

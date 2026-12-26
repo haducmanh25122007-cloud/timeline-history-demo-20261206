@@ -44,9 +44,7 @@
       "height": 1075,
       "bytes": 84902,
       "dateRecorded": "Taken on 2 September 1945",
-      "eventIds": [
-        "e48"
-      ],
+      "eventIds": [],
       "periodIds": [
         "p4"
       ],
@@ -824,6 +822,69 @@
       "dateRecorded": "2022-04-02 08:25:16",
       "periodIds": [],
       "changes": "Thu nhỏ theo tỷ lệ tối đa 1280 × 1024 px, chuyển WebP chất lượng 79; giữ đầy đủ khung ảnh. CSS có thể cắt khung hiển thị."
+    },
+    {
+      "id": "hanoi-august",
+      "title": "Mít tinh chào mừng Cách mạng Tháng Tám năm 1945 thành công tại Nhà hát Lớn Hà Nội.jpg",
+      "type": "image",
+      "kind": "Ảnh minh họa bối cảnh",
+      "caption": "Mít tinh mừng Cách mạng Tháng Tám tại Nhà hát Lớn Hà Nội vào cuối tháng 8/1945. Ảnh minh họa, không xác nhận chụp ngày 19/8.",
+      "author": "Không rõ tác giả",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:M%C3%ADt_tinh_ch%C3%A0o_m%E1%BB%ABng_C%C3%A1ch_m%E1%BA%A1ng_Th%C3%A1ng_T%C3%A1m_n%C4%83m_1945_th%C3%A0nh_c%C3%B4ng_t%E1%BA%A1i_Nh%C3%A0_h%C3%A1t_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i.jpg",
+      "url": "./assets/history-media/hanoi-august.webp",
+      "width": 1000,
+      "height": 541,
+      "bytes": 137324,
+      "dateRecorded": "1945-08",
+      "eventIds": [
+        "e46"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ và chuyển WebP."
+    },
+    {
+      "id": "vietminh",
+      "title": "1945 Aug 16 Deer Team train Vietminh.png",
+      "type": "image",
+      "kind": "Ảnh minh họa bối cảnh",
+      "caption": "Đội Deer huấn luyện chiến sĩ Việt Minh ngày 16/8/1945. Ảnh minh họa hoạt động của Việt Minh sau khi thành lập năm 1941.",
+      "author": "OSS, Quân đội Hoa Kỳ",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:1945_Aug_16_Deer_Team_train_Vietminh.png",
+      "url": "./assets/history-media/vietminh.webp",
+      "width": 784,
+      "height": 534,
+      "bytes": 114356,
+      "dateRecorded": "1945-08-16",
+      "eventIds": [
+        "e43"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ và chuyển WebP."
+    },
+    {
+      "id": "badinh",
+      "title": "Toàn cảnh lễ đài tại Quảng trường Ba Đình - Hà Nội, ngày 02-09-1945.jpg",
+      "type": "image",
+      "kind": "Ảnh tư liệu",
+      "caption": "Toàn cảnh lễ đài tại Quảng trường Ba Đình, Hà Nội, ngày 2/9/1945 trong lễ Tuyên ngôn Độc lập.",
+      "author": "Chính phủ Việt Nam · Cục Văn thư và Lưu trữ nhà nước",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:To%C3%A0n_c%E1%BA%A3nh_l%E1%BB%85_%C4%91%C3%A0i_t%E1%BA%A1i_Qu%E1%BA%A3ng_tr%C6%B0%E1%BB%9Dng_Ba_%C4%90%C3%ACnh_-_H%C3%A0_N%E1%BB%99i%2C_ng%C3%A0y_02-09-1945.jpg",
+      "url": "./assets/history-media/badinh.webp",
+      "width": 1120,
+      "height": 746,
+      "bytes": 58984,
+      "dateRecorded": "1945-09-02",
+      "eventIds": [
+        "e48"
+      ],
+      "periodIds": [],
+      "changes": "Thu nhỏ theo tỷ lệ và chuyển WebP."
     }
   ]
 }

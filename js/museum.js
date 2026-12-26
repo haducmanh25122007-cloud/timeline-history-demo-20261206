@@ -620,14 +620,16 @@ export async function renderMuseum(ctx) {
     const nodeLimit = matchMedia('(max-width:640px)').matches ? 9 : 18;
     const graph = constellation(filtered, links, event.id, nodeLimit);
     const positions = new Map(graph.nodes.map((node) => [node.id, node]));
-    const related = graph.links.filter(
+    const ids = new Set(filtered.map(item => item.id));
+    const inPeriod = links.filter(l => ids.has(l.fromEventId) && ids.has(l.toEventId));
+    const related = inPeriod.filter(
       (link) => link.fromEventId === event.id || link.toEventId === event.id,
     );
     const neighbors = new Set(related.flatMap((link) => [link.fromEventId, link.toEventId]));
     stage.innerHTML = `
       <div class="museum-stars-layout">
         <section class="museum-starfield" aria-label="Bản đồ liên hệ sự kiện">
-          <div class="museum-starfield-heading"><div><p class="museum-kicker">CONSTELLATION / ${graph.nodes.length} NÚT</p><h2>Một dấu mốc.<br>Nhiều mạch kết nối.</h2></div><span class="museum-live-dot">${graph.links.length} LIÊN HỆ</span></div>
+          <div class="museum-starfield-heading"><div><p class="museum-kicker">CONSTELLATION / ${graph.nodes.length} NÚT</p><h2>Một dấu mốc.<br>Nhiều mạch kết nối.</h2></div><span class="museum-live-dot">${inPeriod.length} LIÊN HỆ TRONG BỘ LỌC</span></div>
           <svg class="museum-constellation" viewBox="0 0 760 480" role="group" aria-label="Chòm sao sự kiện; chọn một nút để xem liên hệ">
             <defs><marker id="museum-arrow" viewBox="0 0 10 10" refX="20" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="currentColor"/></marker><pattern id="museum-star-dots" width="37" height="37" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".65" fill="#b6c4bd" opacity=".35"/></pattern></defs>
             <rect width="760" height="480" fill="url(#museum-star-dots)"/>
@@ -645,7 +647,7 @@ export async function renderMuseum(ctx) {
           <div class="museum-star-legend"><span><i></i>Hồ sơ đang chọn</span><span><i></i>Liên hệ được biên soạn</span><span>${graph.truncated ? `Đang hiển thị tối đa ${nodeLimit}/${filtered.length} sự kiện. Chọn hồ sơ bên dưới để đổi tâm.` : 'Mỗi nút là một hồ sơ trong giai đoạn.'}</span></div>
           <label class="museum-jump"><span>CHỌN TÂM CHÒM SAO</span><select aria-label="Chọn sự kiện trung tâm" data-museum-center>${eventOptions(event.id)}</select></label>
         </section>
-        <article class="museum-star-detail">${eventCopy(event, true)}<div class="museum-actions">${actionMarkup(event)}</div><h3 class="museum-relations-title">Những mạch liên hệ</h3><div class="museum-relations">${
+        <article class="museum-star-detail">${eventCopy(event, true)}<div class="museum-actions">${actionMarkup(event)}</div><h3 class="museum-relations-title">Liên hệ trực tiếp · ${related.length}</h3><div class="museum-relations">${
           related.length
             ? related
                 .map((link) => {
@@ -657,7 +659,9 @@ export async function renderMuseum(ctx) {
                   return `<button data-museum-related="${escapeHtml(next.id)}"><span>${link.fromEventId === event.id ? 'DẪN TỚI' : 'TỪ BỐI CẢNH'} / ${escapeHtml(next.year)}</span><strong>${escapeHtml(next.name)}</strong><em>${escapeHtml(link.label)}</em><small>${escapeHtml(link.description || '')}</small>${ui.icon('arrow', 16)}</button>`;
                 })
                 .join('')
-            : '<p class="museum-empty-copy">Chưa có liên hệ được biên soạn trong giai đoạn này. Vị trí gần nhau trên bản đồ không tự tạo ra quan hệ nhân quả.</p>'
+            : inPeriod.length
+              ? `<p class="museum-empty-copy">Mốc này chưa có liên hệ trực tiếp trong bộ lọc đang chọn.</p><button data-museum-related="${escapeHtml(inPeriod[0].fromEventId)}"><span>XEM MỐC CÓ LIÊN HỆ</span><strong>${escapeHtml(filtered.find(item => item.id === inPeriod[0].fromEventId).name)}</strong></button>`
+              : '<p class="museum-empty-copy">Chưa có liên hệ giữa các mốc trong bộ lọc này. Hãy mở rộng phạm vi tìm kiếm.</p>'
         }</div></article>
       </div>
       <p class="museum-instruction">Các đường nối lấy từ bộ sơ đồ nhân quả của học liệu; chúng gợi mở thảo luận, không khẳng định một nguyên nhân duy nhất. Vị trí nút là bố cục trực quan, không phải bản đồ địa lý.</p>`;

@@ -1,3 +1,5 @@
+import { activityWindow } from './admin-activity.js?v=5.0.1';
+import { curatedEventMedia, loadMediaManifest } from './event-media.js?v=5.0.1';
 const userFilters = { search: '', role: '', status: '', className: '' };
 
 function live(items) {
@@ -76,36 +78,32 @@ async function act(ctx, job, message) {
   }
 }
 
-function stat(ui, icon, label, value, note) {
-  return `<article class="stat-card"><div class="manage-stat-icon">${ui.icon(icon)}</div><p class="muted">${label}</p><strong>${value}</strong><small>${note}</small></article>`;
-}
-
-async function exportDatabase(ctx) {
+async function exportDatabase(ctx, report) {
   return act(ctx, async () => {
-    const data = await ctx.api.exportData();
+    const data = report ?? await ctx.api.exportData();
     const json = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
     const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
     const href = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = href;
-    anchor.download = `timeline-${new Date().toISOString().slice(0, 10)}.json`;
+    anchor.download = `timeline-${report ? "report" : "backup"}-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(href), 1000);
-  }, 'Đã xuất dữ liệu học tập thành tệp JSON.');
+  }, report ? 'Đã xuất báo cáo JSON.' : 'Đã xuất dữ liệu học tập thành tệp JSON.');
 }
 
 async function dashboard(ctx) {
   const { api, ui, root, navigate } = ctx;
-  const [allUsers, allEvents, allPeriods, allTimelines, submissions, quizResults] = await Promise.all([
-    api.list('users'), api.list('events'), api.list('periods'), api.list('timelines'), api.list('submissions'), api.list('quizResults'),
+  const [allUsers, allEvents, allPeriods, links, submissions, quizResults] = await Promise.all([
+    api.list('users'), api.list('events'), api.list('periods'), api.list('causalityLinks'), api.list('submissions'), api.list('quizResults'), loadMediaManifest(),
   ]);
   const users = live(allUsers);
   const events = live(allEvents);
   const periods = live(allPeriods);
-  const timelines = live(allTimelines);
-  const active = users.filter((user) => user.status !== 'disabled');
+
+  const active = users.filter((user) => (user.status || 'active') === 'active');
   const roleCounts = ['student', 'teacher', 'admin'].map((role) => ({ role, count: users.filter((user) => user.role === role).length }));
   const totalRoles = Math.max(1, users.length);
   const colors = ['#9a3c3a', '#bd8c52', '#4e6c61'];
@@ -123,30 +121,78 @@ async function dashboard(ctx) {
     if (angle >= 359.99) return `<circle cx="100" cy="100" r="71" fill="none" stroke="${colors[index]}" stroke-width="22"/>`;
     return `<path d="M${startX} ${startY} A71 71 0 ${angle > 180 ? 1 : 0} 1 ${endX} ${endY}" fill="none" stroke="${colors[index]}" stroke-width="22"/>`;
   }).join('');
-  const activity = [
-    ...allUsers.map((user) => ({ type: 'Tài khoản', title: user.name, detail: `${roleName(user.role)} · ${user.className || 'Toàn hệ thống'}`, timestamp: user.updatedAt || user.createdAt, icon: 'users' })),
-    ...allEvents.map((event) => ({ type: 'Học liệu', title: event.name, detail: `Sự kiện năm ${event.year}`, timestamp: event.updatedAt || event.createdAt, icon: 'book' })),
-    ...submissions.map((submission) => ({ type: 'Bài nộp', title: submission.status === 'graded' ? 'Bài tự luận đã nhận phản hồi' : 'Học sinh đã lưu bài tự luận', detail: `${ui.escape(submission.status === 'graded' ? `${submission.score}/10` : 'Chờ phản hồi')}`, timestamp: submission.updatedAt || submission.createdAt, icon: 'clipboard' })),
-  ].filter((item) => item.timestamp).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp))).slice(0, 6);
-  const periodStats = periods.map((period) => ({ period, count: events.filter((event) => event.periodId === period.id).length }));
-  const maxEvents = Math.max(1, ...periodStats.map((item) => item.count));
-  root.innerHTML = `<div class="manage-page">
-    ${header('Một góc nhìn toàn cảnh.', 'Theo dõi học liệu, người dùng và hoạt động của TimeLine.', `<button class="btn btn-secondary" id="admin-export">${ui.icon('download')} Xuất dữ liệu</button><button class="btn btn-primary" data-admin-go="admin-user-management">${ui.icon('users')} Quản lý người dùng</button>`)}
+  const attempts = [
+    ...live(quizResults).map(q => ({type:'Trắc nghiệm', time:q.completedAt || q.createdAt, user:q.userId})),
+    ...submissions.filter(s => ['submitted','graded'].includes(s.status)).map(s => ({type:'Tự luận', time:s.submittedAt || s.createdAt, user:s.userId})),
+  ];
+  const linked = new Set(live(links).flatMap(l => [l.fromEventId,l.toEventId]));
+  const lists = {
+    pending: ['Giáo viên chờ duyệt',users.filter(u=>u.role==='teacher' && u.status==='pending')],
+    events: ['Sự kiện lịch sử', events],
+    photos: ['Mốc chưa có ảnh riêng', events.filter(e => { const m = curatedEventMedia(e); return !m || m.contextual; })],
+    missing: ['Mốc chưa có liên hệ', events.filter(e => !linked.has(e.id))],
+    grading: ['Bài tự luận chờ chấm', submissions.filter(s => s.status === 'submitted')],
+  };
+  const periodStats = periods.map(period => {
+    const rows = events.filter(e => e.periodId === period.id);
+    lists['period-'+period.id] = [period.name, rows];
+    return {period, count:rows.length};
+  });
+  const maxEvents = Math.max(1, ...periodStats.map(item => item.count));
+  const person = id => users.find(u => u.id === id)?.name || 'Tài khoản đã lưu trữ';
+  function draw(days) {
+    const {rows, bins, includes} = activityWindow(attempts, days);
+    const range = days ? days+' ngày qua' : 'Toàn thời gian';
+    lists.attempts = ['Lượt làm bài · '+range, rows];
+    const activity = [
+      ...rows.map(r => ({type:r.type, title:person(r.user), detail:'Đã hoàn thành', timestamp:r.time, icon:'clipboard'})),
+      ...allUsers.map(u => ({type:'Tài khoản',title:u.name,detail:roleName(u.role),timestamp:u.updatedAt || u.createdAt,icon:'users'})),
+      ...allEvents.map(e => ({type:'Học liệu',title:e.name,detail:'Năm '+e.year,timestamp:e.updatedAt || e.createdAt,icon:'book'})),
+    ].filter(a => a.timestamp && includes(a.timestamp)).sort((a,b) => Date.parse(b.timestamp)-Date.parse(a.timestamp)).slice(0,5);
+    const peak = Math.max(1,...bins.map(b => b.count));
+    const metric = (key,icon,label,value,note) => `<button class="stat-card" data-list="${key}"><span class="manage-stat-icon">${ui.icon(icon)}</span><span class="muted">${label}</span><strong>${value}</strong><small>${note}</small></button>`;
+    root.innerHTML = `<div class="manage-page overview">
+    ${header('Tổng quan hệ thống', 'Tài khoản và học liệu hiện có trên hệ thống.', `<select id="report-range" aria-label="Thời gian hoạt động">${[7,30,0].map(n=>`<option value="${n}"${selected(n,days)}>${n?n+' ngày qua':'Toàn thời gian'}</option>`).join('')}</select><button class="btn btn-primary" id="admin-export">${ui.icon('download')} Xuất báo cáo</button>`)}
     <section class="grid-4 manage-stats" aria-label="Số liệu hệ thống">
-      ${stat(ui, 'users', 'Tài khoản', users.length, `${active.length} đang hoạt động`)}
-      ${stat(ui, 'book', 'Sự kiện lịch sử', events.length, `${periods.length} giai đoạn`)}
-      ${stat(ui, 'timeline', 'Trục thời gian', timelines.length, `${timelines.filter((timeline) => timeline.status === 'published').length} đã công bố`)}
-      ${stat(ui, 'award', 'Lượt ôn tập', quizResults.length, `${submissions.length} bài tự luận được lưu`)}
+      ${roleCounts.slice(0,2).map(({role,count},i)=>metric(role,i?'users':'graduation',roleName(role),count,active.filter(u=>u.role===role).length+' đang hoạt động')).join('')}
+      ${metric('events','book','Sự kiện',events.length,periods.length+' giai đoạn')}
+      ${metric('attempts','award','Lượt làm bài',rows.length,range)}
     </section>
     <div class="manage-dashboard-grid">
-      <section class="card manage-panel"><div class="section-heading"><div><p class="eyebrow">NỘI DUNG ĐƯỢC PHÂN BỔ RA SAO?</p><h2>Thư viện theo giai đoạn</h2></div><button class="btn btn-icon" data-admin-go="admin-config" aria-label="Quản lý giai đoạn">${ui.icon('arrow-right')}</button></div>${periodStats.length ? `<div class="manage-period-bars">${periodStats.map(({ period, count }) => `<div><div><span>${ui.escape(period.name)}</span><strong>${count}</strong></div><div class="manage-progress-track"><span style="width:${(count / maxEvents) * 100}%;background:${/^#[0-9a-f]{3,8}$/i.test(period.color || '') ? period.color : '#9a3c3a'}"></span></div><small>${period.startYear}–${period.endYear}</small></div>`).join('')}</div>` : ui.empty('Chưa có giai đoạn', 'Thêm các giai đoạn để tổ chức nội dung học tập.')}</section>
+      <section class="card manage-panel"><p class="eyebrow">${range}</p><h2>Hoạt động học tập</h2>
+      ${bins.length ? `<div class="day-chart">${bins.map(b=>`<div><b>${b.count}</b><i style="height:${b.count/peak*96}px"></i><small>${b.label}</small></div>`).join('')}</div>` : '<p class="muted chart-empty">Chưa có lượt làm bài có ngày hoàn thành trong khoảng này.</p>'}
+      <p class="muted">${rows.filter(r=>r.type==='Trắc nghiệm').length} lượt trắc nghiệm · ${rows.filter(r=>r.type==='Tự luận').length} bài tự luận đã nộp</p></section>
+      <section class="card manage-panel tasks"><p class="eyebrow">Hiện tại</p><h2>Cần xử lý</h2>${['pending','photos','missing','grading'].map(k=>`<button data-list="${k}">${lists[k][0]}<b>${lists[k][1].length}</b>${ui.icon('arrow',16)}</button>`).join('')}</section>
+    </div>
+
+    <div class="manage-dashboard-grid">
+      <section class="card manage-panel"><div class="section-heading"><div><p class="eyebrow">HỌC LIỆU</p><h2>Thư viện theo giai đoạn</h2></div><button class="btn btn-icon" data-admin-go="admin-config" aria-label="Quản lý giai đoạn">${ui.icon('arrow-right')}</button></div>${periodStats.length ? `<div class="manage-period-bars">${periodStats.map(({ period, count }) => `<div><div><button class="period-open" data-list="period-${ui.escape(period.id)}">${ui.escape(period.name)}</button><strong>${count}</strong></div><div class="manage-progress-track"><span style="width:${(count / maxEvents) * 100}%;background:${/^#[0-9a-f]{3,8}$/i.test(period.color || '') ? period.color : '#9a3c3a'}"></span></div><small>${period.startYear}–${period.endYear}</small></div>`).join('')}</div>` : ui.empty('Chưa có giai đoạn', 'Thêm các giai đoạn để tổ chức nội dung học tập.')}</section>
       <section class="card manage-panel"><p class="eyebrow">CỘNG ĐỒNG HỌC TẬP</p><h2>Người dùng theo vai trò</h2><div class="manage-role-chart"><svg viewBox="0 0 200 200" role="img" aria-label="Phân bố người dùng: ${roleCounts.map((item) => `${roleName(item.role)} ${item.count}`).join(', ')}"><circle cx="100" cy="100" r="71" fill="none" stroke="#eee6d9" stroke-width="22"/>${segments}<text x="100" y="99" text-anchor="middle" class="manage-donut-total">${users.length}</text><text x="100" y="120" text-anchor="middle" class="manage-donut-caption">tài khoản</text></svg></div><div class="manage-role-legend">${roleCounts.map((item, index) => `<div><span class="manage-dot" style="background:${colors[index]}"></span><span>${roleName(item.role)}</span><strong>${item.count}</strong></div>`).join('')}</div></section>
     </div>
-    <section class="card manage-panel"><div class="section-heading"><div><p class="eyebrow">HOẠT ĐỘNG LỚP HỌC</p><h2>Cập nhật gần đây</h2></div><span class="pill">Theo thời gian cập nhật</span></div>${activity.length ? `<div class="manage-activity-list">${activity.map((item) => `<article><span class="manage-activity-icon">${ui.icon(item.icon)}</span><div><strong>${ui.escape(item.title)}</strong><p>${ui.escape(item.type)} · ${ui.escape(item.detail)}</p></div><time>${ui.formatDate(item.timestamp)}</time></article>`).join('')}</div>` : ui.empty('Chưa có hoạt động', 'Các bản ghi có thời gian cập nhật sẽ xuất hiện ở đây.')}</section>
-    <div class="manage-disclosure">${ui.icon('shield')} ${users.filter(item=>item.status==='pending').length} yêu cầu giáo viên chờ duyệt. <a href="./admin-user-management.html" class="text-link">Quản lý tài khoản</a></div>
+    <section class="card manage-panel"><div class="section-heading"><div><p class="eyebrow">${range}</p><h2>Cập nhật gần đây</h2></div><span class="pill">Tối đa 5 cập nhật</span></div>${activity.length ? `<div class="manage-activity-list">${activity.map((item) => `<article><span class="manage-activity-icon">${ui.icon(item.icon)}</span><div><strong>${ui.escape(item.title)}</strong><p>${ui.escape(item.type)} · ${ui.escape(item.detail)}</p></div><time>${ui.formatDate(item.timestamp)}</time></article>`).join('')}</div>` : ui.empty('Chưa có hoạt động', 'Các bản ghi có thời gian cập nhật sẽ xuất hiện ở đây.')}</section>
   </div>`;
-  root.querySelector('#admin-export').addEventListener('click', () => exportDatabase(ctx));
-  root.querySelectorAll('[data-admin-go]').forEach((button) => button.addEventListener('click', () => navigate(button.dataset.adminGo)));
+    root.querySelector('#report-range').onchange = e => {
+      draw(Number(e.target.value));
+      root.querySelector('#report-range').focus();
+    };
+    root.querySelector('#admin-export').onclick = () => exportDatabase(ctx, {
+      range, generatedAt:new Date().toISOString(), roleCounts, events: events.length,
+      periods:periodStats.map(({period,count})=>({name:period.name,count})),
+      attempts:rows.length, bins, tasks:['pending','photos','missing','grading'].map(k=>({name:lists[k][0],count:lists[k][1].length})),
+    });
+    root.querySelector('[data-admin-go]').onclick = () => navigate('admin-config');
+    root.querySelectorAll('[data-list]').forEach(button => button.onclick = () => {
+      const key = button.dataset.list;
+      if(key==='pending') return navigate('admin-user-management',{role:'teacher',status:'pending'});
+      if (['student','teacher'].includes(key)) return navigate('admin-user-management',{role:key});
+      const [title,items] = lists[key];
+      ui.modal(title,items.length ? `<div class="review-list">${items.map(item=>{
+        if(key==='attempts' || key==='grading') return `<p>${ui.escape(person(item.user || item.userId))} · ${item.type || 'Tự luận'} · ${ui.formatDate(item.time || item.submittedAt)}</p>`;
+        return `<a href="./student-timeline.html?period=${encodeURIComponent(item.periodId)}&event=${encodeURIComponent(item.id)}"><span>${ui.escape(item.year)}</span>${ui.escape(item.name)}${ui.icon('arrow',15)}</a>`;
+      }).join('')}</div>` : '<p>Không có bản ghi phù hợp.</p>');
+    });
+  }
+  draw(0);
 }
 
 function userForm(ctx, user, users, refresh) {
@@ -188,6 +234,12 @@ async function userManage(ctx) {
   const allUsers = await api.list('users');
   const users = live(allUsers);
   const currentUser = api.currentUser();
+  const url = new URL(location.href);
+  if (userFilters.role) url.searchParams.set('role',userFilters.role);
+  else url.searchParams.delete('role');
+  if(userFilters.status) url.searchParams.set('status',userFilters.status);
+  else url.searchParams.delete('status');
+  history.replaceState(null,'',url);
   const classes = [...new Set(users.map((user) => user.className).filter(Boolean))].sort();
   const filtered = users.filter((user) =>
     (!userFilters.search || normalize(`${user.name} ${user.email}`).includes(normalize(userFilters.search))) &&
@@ -196,8 +248,8 @@ async function userManage(ctx) {
     (!userFilters.className || user.className === userFilters.className),
   );
   root.innerHTML = `<div class="manage-page">
-    ${header('Những người cùng học lịch sử.', 'Quản lý vai trò, lớp học và quyền truy cập hệ thống.', `<button class="btn btn-primary" id="new-user">${ui.icon('plus')} Thêm tài khoản</button>`)}
-    <section class="grid-3 manage-user-summary">${['student', 'teacher', 'admin'].map((role) => `<article class="card"><span class="manage-stat-icon">${ui.icon(role === 'student' ? 'graduation' : role === 'teacher' ? 'book' : 'shield')}</span><div><strong>${users.filter((user) => user.role === role).length}</strong><p>${roleName(role)}</p></div></article>`).join('')}</section>
+    ${header('Quản lý tài khoản', 'Quản lý vai trò, lớp học và quyền truy cập hệ thống.', `<button class="btn btn-primary" id="new-user">${ui.icon('plus')} Thêm tài khoản</button>`)}
+    <section class="grid-3 manage-user-summary">${['student', 'teacher', 'admin'].map((role) => `<button class="card" data-role-filter="${role}" aria-pressed="${userFilters.role === role}"><span class="manage-stat-icon">${ui.icon(role === 'student' ? 'graduation' : role === 'teacher' ? 'book' : 'shield')}</span><div><strong>${users.filter((user) => user.role === role).length}</strong><p>${roleName(role)}</p></div></button>`).join('')}</section>
     <section class="card manage-panel"><div class="toolbar manage-filter-bar">
       <label class="manage-search">${ui.icon('search')}<input id="user-search" class="search-input" aria-label="Tìm tài khoản" placeholder="Tìm họ tên hoặc email…" value="${ui.escape(userFilters.search)}"></label>
       <select id="user-role" aria-label="Lọc vai trò"><option value="">Tất cả vai trò</option>${['student', 'teacher', 'admin'].map((role) => `<option value="${role}"${selected(role, userFilters.role)}>${roleName(role)}</option>`).join('')}</select>
@@ -216,6 +268,12 @@ async function userManage(ctx) {
         await userManage(ctx);
       }, approve ? 'Đã cấp quyền giáo viên.' : 'Đã từ chối yêu cầu.'));
     };
+  });
+  root.querySelectorAll('[data-role-filter]').forEach(button => button.onclick = async () => {
+    const role = button.dataset.roleFilter;
+    userFilters.role = userFilters.role === role ? '' : role;
+    await userManage(ctx);
+    root.querySelector(`[data-role-filter="${role}"]`).focus();
   });
   root.querySelector('#new-user').addEventListener('click', () => userForm(ctx, null, users, () => userManage(ctx)));
   let timer;
@@ -289,7 +347,7 @@ async function config(ctx) {
   const events = live(allEvents);
   const settings = api.settings();
   root.innerHTML = `<div class="manage-page">
-    ${header('Sắp xếp những chương lịch sử.', 'Tổ chức giai đoạn, thiết lập cách dạy và quản lý dữ liệu lớp học.', `<button class="btn btn-primary" id="add-period">${ui.icon('plus')} Thêm giai đoạn</button>`)}
+    ${header('Giai đoạn và cấu hình', 'Tổ chức giai đoạn, thiết lập cách dạy và quản lý dữ liệu lớp học.', `<button class="btn btn-primary" id="add-period">${ui.icon('plus')} Thêm giai đoạn</button>`)}
     <section class="card manage-panel"><div class="section-heading"><div><p class="eyebrow">CẤU TRÚC NỘI DUNG</p><h2>Giai đoạn & chủ đề</h2></div><span class="pill">${periods.length} giai đoạn</span></div>${periods.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Giai đoạn</th><th>Khoảng năm</th><th>Khối lớp</th><th>Sự kiện</th><th><span class="sr-only">Thao tác</span></th></tr></thead><tbody>${periods.map((period) => `<tr><td><div class="manage-period-cell"><span class="manage-period-color" style="background:${/^#[0-9a-f]{3,8}$/i.test(period.color || '') ? period.color : '#9a3c3a'}"></span><div><strong>${ui.escape(period.name)}</strong><small>${ui.escape(period.description || '').slice(0, 105)}${String(period.description || '').length > 105 ? '…' : ''}</small></div></div></td><td><span class="manage-year">${period.startYear}–${period.endYear}</span></td><td>${ui.escape(period.grade || 'Liên khối')}</td><td>${events.filter((event) => event.periodId === period.id).length}</td><td><div class="manage-row-actions"><button class="btn btn-icon" data-period-edit="${ui.escape(period.id)}" aria-label="Sửa ${ui.escape(period.name)}">${ui.icon('edit')}</button><button class="btn btn-icon" data-period-archive="${ui.escape(period.id)}" aria-label="Lưu trữ ${ui.escape(period.name)}">${ui.icon('archive')}</button></div></td></tr>`).join('')}</tbody></table></div>` : ui.empty('Chưa có giai đoạn đang hoạt động', 'Thêm giai đoạn đầu tiên để giáo viên phân loại sự kiện.')}</section>
     <div class="manage-config-grid">
       <section class="card manage-panel"><p class="eyebrow">THIẾT LẬP HỌC TẬP</p><h2>Quy ước lớp học</h2><p class="muted">Lưu quy ước chung cho các lớp. Thay đổi áp dụng khi người học mở lại trang.</p><form id="admin-settings" class="manage-form"><div class="form-grid">
@@ -341,6 +399,8 @@ export async function renderAdmin(page, ctx) {
     case 'admin-dashboard':
       return dashboard(ctx);
     case 'admin-user-management':
+      userFilters.role = ['student','teacher','admin'].find(role => role === new URLSearchParams(location.search).get('role')) || '';
+      userFilters.status = ['active','disabled','pending','rejected'].find(status => status === new URLSearchParams(location.search).get('status')) || '';
       return userManage(ctx);
     case 'admin-config':
       return config(ctx);

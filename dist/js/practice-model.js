@@ -1,4 +1,4 @@
-import { historicalDateLabel, formatHistoricalYear } from './history.js?v=5.0.0';
+import { historicalDateLabel, formatHistoricalYear } from './history.js?v=5.0.1';
 
 export const skills = ['Đọc tư liệu', 'Xếp mốc', 'Giải thích'];
 export const maxTopics = 5;

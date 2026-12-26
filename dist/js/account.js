@@ -1,6 +1,6 @@
-import { api } from './api.js?v=5.0.0';
-import { dashboardFor } from './routes.js?v=5.0.0';
-import { escape, icon } from './ui.js?v=5.0.0';
+import { api } from './api.js?v=5.0.1';
+import { dashboardFor } from './routes.js?v=5.0.1';
+import { escape, icon } from './ui.js?v=5.0.1';
 
 function passwordField(name,label,existing = false) {
   const hint = existing ? '' : '<small>Từ 10 đến 128 ký tự.</small>';

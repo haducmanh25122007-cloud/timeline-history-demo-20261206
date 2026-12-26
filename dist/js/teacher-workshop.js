@@ -1,6 +1,6 @@
-import { escape as html, icon, empty, toast } from './ui.js?v=5.0.0';
-import { addReceipts, isCode, lessonUrl, makeTasks, maxTopics, pickTopics, skills, tally } from './practice-model.js?v=5.0.0';
-import { activityStore, loadTopics, validSheets } from './practice-store.js?v=5.0.0';
+import { escape as html, icon, empty, toast } from './ui.js?v=5.0.1';
+import { addReceipts, isCode, lessonUrl, makeTasks, maxTopics, pickTopics, skills, tally } from './practice-model.js?v=5.0.1';
+import { activityStore, loadTopics, validSheets } from './practice-store.js?v=5.0.1';
 
 function report(sheet, tasks) {
   if (!sheet.rows.length) return empty('Chưa có phiếu', 'Khi học sinh làm xong, nhận phiếu qua kênh của lớp rồi dán vào ô nhận bài.');

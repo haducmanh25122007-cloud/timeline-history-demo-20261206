@@ -257,3 +257,71 @@ body:is([data-page=index],[data-page=museum]) .rail-edition{display:flex}
   .sidebar-bottom{padding-top:16px}
   .sidebar-note{display:none}
 }
+
+/* Admin workspace */
+body[data-page^="admin-"] .manage-page {gap:20px;grid-template-columns:minmax(0,1fr)}
+body[data-page^="admin-"] .manage-page .page-heading h1 {font-size:clamp(32px,3.5vw,46px);line-height:1.2;letter-spacing:-.035em}
+.overview .page-heading {flex-wrap:wrap;gap:16px}
+.overview #report-range {min-height:46px;width:auto;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);padding:0 12px;border:1px solid var(--line);border-radius:10px}
+.overview .manage-stats .stat-card {text-align:left;cursor:pointer;color:inherit;font:inherit;padding:18px 20px;justify-content:center;transition:border-color .18s}
+.overview .stat-card .manage-stat-icon {position:absolute;right:15px;top:15px;width:34px;height:34px}
+.overview .manage-stats .stat-card>.muted {margin:0 0 6px;font-size:15px}
+.overview .manage-stats .stat-card>strong {font-size:40px;font-variant-numeric:lining-nums}
+.overview .stat-card:hover {border-color:var(--accent)}
+.overview .manage-panel {padding:22px;border-radius:14px}
+.overview .manage-dashboard-grid {gap:20px;align-items:start}
+.overview .manage-dashboard-grid:first-of-type {align-items:stretch}
+.overview .eyebrow {text-transform:uppercase}
+.overview .tasks button,.period-open,.review-list a {display:flex;align-items:center;gap:12px;min-height:48px;text-align:left;font:inherit;font-size:14px;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.overview .tasks button,.review-list a,.review-list p {width:100%;border-top:1px solid var(--line);padding:12px 0}
+.overview .tasks b,.review-list svg {margin-left:auto;color:var(--accent)}
+.review-list span {color:var(--accent);min-width:50px}
+.overview .tasks button:hover,.period-open:hover,.review-list a:hover {color:var(--accent);text-decoration:underline}
+.overview .manage-period-bars {max-height:365px;overflow:auto;padding-right:12px;gap:14px}
+.overview .period-open {min-height:32px}
+.day-chart {display:flex;gap:5px;margin:16px 0;align-items:flex-end}
+.day-chart>div {flex:1;min-width:0;display:flex;align-items:center;flex-direction:column;gap:5px;font-size:14px}
+.day-chart i {width:64%;max-width:42px;background:var(--accent);border-radius:5px 5px 0 0;min-height:2px}
+.day-chart small {font-size:12px;text-align:center;color:var(--muted);min-height:38px;line-height:1.5}
+.chart-empty {padding:38px 0}
+.overview .manage-panel>.muted {font-size:14px}
+@media(max-width:1150px){.overview .manage-stats.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .overview .manage-stats.grid-4 {gap:10px}
+ .overview .manage-stats .stat-card,.overview .manage-panel {padding:15px}
+ .overview .stat-card .manage-stat-icon {display:none}
+ .overview .manage-actions {display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .overview .manage-actions>* {min-width:0;padding-inline:6px!important;font-size:13px!important}
+ .day-chart small {font-size:10px;overflow-wrap:anywhere;min-height:48px}
+}
+/* Keep the first lesson within the opening view. */
+.editorial-home .ed-hero {min-height:max(750px,100svh)}
+.ed-hero .ed-hero-copy {padding-top:155px;padding-bottom:115px}
+.ed-hero #ed-title {font-size:clamp(78px,8vw,116px);margin-top:22px}
+.ed-hero .ed-hero-bottom {flex-direction:column;align-items:start;margin-top:26px;gap:18px}
+.ed-hero .ed-lead {font-size:16px;line-height:1.65;max-width:490px}
+.ed-hero .ed-actions {display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ed-hero .ed-actions a {font-size:14px;min-height:46px}
+.ed-hero .ed-kicker {z-index:3;align-items:center;top:94px}
+@media(max-width:600px){
+ .editorial-home .ed-hero {min-height:max(780px,100svh)}
+ .ed-hero .ed-hero-copy {padding-block:150px 156px;width:96%}
+ .ed-hero #ed-title {font-size:clamp(44px,14vw,64px)}
+ .ed-hero .ed-actions {align-items:start;flex-direction:column;gap:8px}
+ .ed-hero .ed-kicker button {font-size:11px;letter-spacing:0}
+ .ed-hero .ed-kicker {gap:8px;letter-spacing:.04em}
+}
+.manage-user-summary button.card {text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.manage-user-summary button.card:is(:hover,[aria-pressed=true]) {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+@media(max-width:680px){
+ .manage-page .manage-user-summary.grid-3 {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .manage-user-summary button.card {padding:12px 3px;justify-content:center;text-align:center;min-width:0;align-items:start}
+ .manage-user-summary .manage-stat-icon {display:none}
+ .manage-user-summary button strong {font-size:26px}
+}
+.study-event-detail .study-detail-art {margin-bottom:10px}
+.study-event-detail p.study-source-note {margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.study-event-detail .study-source-note a {color:var(--accent);text-decoration:underline}
+.study-event-detail p.study-detail-lead,.study-event-detail section>p {color:var(--ink);font-size:16px;line-height:1.7}
+.study-event-detail h3 {color:var(--ink);font-size:16px}
+.study-event-detail .study-insight {background:color-mix(in srgb,var(--accent) 8%,var(--surface))}

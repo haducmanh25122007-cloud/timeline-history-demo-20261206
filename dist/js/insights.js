@@ -1,4 +1,4 @@
-import { buildClassInsights, classReportCSV } from './insights-model.js?v=5.0.0';
+import { buildClassInsights, classReportCSV } from './insights-model.js?v=5.0.1';
 
 export async function renderTeacherInsights(ctx) {
   const { root, api, ui } = ctx;

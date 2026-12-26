@@ -1,7 +1,7 @@
-import { escape as html, icon, empty, confirm as ask } from './ui.js?v=5.0.0';
-import { mediaById } from './event-media.js?v=5.0.0';
-import { skills, dateOf, pickTopics, makeTasks, isCode, validAnswer, tally, lessonUrl, receiptText } from './practice-model.js?v=5.0.0';
-import { loadTopics, activityStore, newAttempt, validAttempt } from './practice-store.js?v=5.0.0';
+import { escape as html, icon, empty, confirm as ask } from './ui.js?v=5.0.1';
+import { mediaById } from './event-media.js?v=5.0.1';
+import { skills, dateOf, pickTopics, makeTasks, isCode, validAnswer, tally, lessonUrl, receiptText } from './practice-model.js?v=5.0.1';
+import { loadTopics, activityStore, newAttempt, validAttempt } from './practice-store.js?v=5.0.1';
 
 function cover(topic) {
   const media = mediaById(topic.media);

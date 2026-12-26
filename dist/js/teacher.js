@@ -1,6 +1,6 @@
-import { periodForm } from './admin.js?v=5.0.0';
-import { renderTeacherInsights } from "./insights.js?v=5.0.0";
-import { parseHistoricalDate } from './history.js?v=5.0.0';
+import { periodForm } from './admin.js?v=5.0.1';
+import { renderTeacherInsights } from "./insights.js?v=5.0.1";
+import { parseHistoricalDate } from './history.js?v=5.0.1';
 
 const eventFilters = { search: '', periodId: '', status: '' };
 const assignmentFilters = { search: '', status: '', tab: 'assignments' };

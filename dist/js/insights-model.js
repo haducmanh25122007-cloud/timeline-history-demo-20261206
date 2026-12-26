@@ -1,4 +1,4 @@
-import { forClass, deadline } from './classwork.js?v=5.0.0';
+import { forClass, deadline } from './classwork.js?v=5.0.1';
 const alive = (item) => item && !['archived', 'disabled', 'inactive', 'draft', 'cancelled'].includes(item.status);
 const round = (value) => Math.round(value * 10) / 10;
 const finite = (value) => value !== null && value !== '' && Number.isFinite(Number(value));
